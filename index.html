@@ -2513,10 +2513,26 @@ function pickUK(){
   }catch(e){}
 }
 try{ pickUK(); speechSynthesis.addEventListener('voiceschanged',pickUK) }catch(e){}
-function speak(text){
-  try{ if(!ukVoice) pickUK(); const u=new SpeechSynthesisUtterance(String(text).replace(/\((?:sb|sth|sb\/sth|sth\/sb)\)/gi,' ').replace(/[()]/g,'')); u.lang='en-GB'; if(ukVoice) u.voice=ukVoice; u.rate=VOICE_RATE; u.pitch=VOICE_PITCH; speechSynthesis.cancel(); speechSynthesis.speak(u) }
+/* Giọng đọc cố định: Alba (nữ, Anh-Anh), file âm thanh tạo sẵn trong assets/voice */
+const VOICE={}, VOICE_LOADING={}; let voiceAudio=null;
+const voiceKey = t => String(t).replace(/\((?:sb|sth|sb\/sth|sth\/sb)\)/gi,' ').replace(/[()]/g,'').replace(/\s+/g,' ').trim();
+function voicePack(){ const h=location.hash.slice(1); if(h==='dong-tu-bat-quy-tac') return 'verbs'; const m=h.match(/^(?:lop|bai|review)-(\d+)/); return m?m[1]:null }
+function loadVoice(pk){ if(!pk) return Promise.resolve(); if(VOICE_LOADING[pk]) return VOICE_LOADING[pk];
+  return VOICE_LOADING[pk]=fetch(`assets/voice/${pk}.json`).then(r=>r.ok?r.json():{}).then(d=>{ Object.assign(VOICE,d) }).catch(()=>{}) }
+function ttsSpeak(text){
+  try{ if(!ukVoice) pickUK(); const u=new SpeechSynthesisUtterance(voiceKey(text)); u.lang='en-GB'; if(ukVoice) u.voice=ukVoice; u.rate=VOICE_RATE; u.pitch=1; speechSynthesis.cancel(); speechSynthesis.speak(u) }
   catch(e){ toast('Trình duyệt này chưa hỗ trợ phát âm.') }
 }
+function playVoice(b64){ try{ speechSynthesis.cancel() }catch(e){} try{ voiceAudio?.pause() }catch(e){}
+  voiceAudio=new Audio('data:audio/mpeg;base64,'+b64); return voiceAudio.play() }
+function speak(text){
+  const k=voiceKey(text);
+  if(VOICE[k]){ playVoice(VOICE[k]).catch(()=>ttsSpeak(text)); return }
+  const pk=voicePack();
+  if(pk && !VOICE_LOADING[pk]){ loadVoice(pk).then(()=>{ if(VOICE[k]) playVoice(VOICE[k]).catch(()=>ttsSpeak(text)); else ttsSpeak(text) }); return }
+  ttsSpeak(text);
+}
+addEventListener('hashchange',()=>loadVoice(voicePack())); loadVoice(voicePack());
 let toastT;
 function toast(msg){ let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)} t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2600) }
 
