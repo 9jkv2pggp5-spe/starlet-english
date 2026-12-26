@@ -483,6 +483,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .vno{font-weight:700;color:var(--navy-2)}
 .vpos{font-style:italic;color:var(--navy-2)}
 .vipa{font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode",var(--body);color:var(--navy-2)}
+.spk-nums{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.spk-n{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font:800 18px var(--display);color:var(--navy);cursor:pointer}
+.spk-n.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.spk-n.ok{border-color:#3f8f5b;background:#dcefe2;color:#2b6b41}.spk-n.ok.on{background:#3f8f5b;color:#fff}
+.spk-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.spk-pic{position:relative}.spk-pic img{width:100%;border-radius:14px;display:block;aspect-ratio:16/9;object-fit:cover}
+.spk-badge{position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font:800 18px var(--display)}
+.spk-body{display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-width:0}
+.spk-teacher{display:flex;gap:10px;align-items:center}.spk-teacher img{width:64px;height:64px;object-fit:contain;flex:none}
+.spk-bubble{background:var(--blue-soft);border-radius:16px 16px 16px 4px;padding:10px 16px}.spk-bubble small{display:block;color:var(--navy-2)}.spk-bubble b{font:800 21px var(--display)}
+.spk-body .btn svg{width:18px;height:18px;flex:none}
+.spk-tip{margin:0;color:var(--navy-2)}.spk-hint{background:var(--sand-soft);border-radius:10px;padding:10px 14px}
+@media (max-width:760px){.spk-card{grid-template-columns:minmax(0,1fr)}}
 .g-rich{max-width:860px}
 .g-rich h3{font-size:22px;margin-top:6px}
 .g-rich h3:not(:first-child){margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
@@ -718,7 +731,7 @@ img[src*="mascot"]{background:none!important;border-radius:0!important;box-shado
 <script type="application/json" class="starlet-learn" data-unit="4-8">{"vocab": [["June", "n", "/dʒuːn/", "tháng Sáu"], ["July", "n", "/dʒuˈlaɪ/", "tháng Bảy"], ["August", "n", "/ˈɔːɡəst/", "tháng Tám"], ["September", "n", "/sepˈtembə/", "tháng Chín"], ["October", "n", "/ɒkˈtəʊbə/", "tháng Mười"], ["November", "n", "/nəʊˈvembə/", "tháng Mười Một"], ["December", "n", "/dɪˈsembə/", "tháng Mười Hai"], ["sports day", "n", "/ˈspɔːts deɪ/", "ngày hội thể thao"]], "grammar": "<h3>1. Hỏi Có / Không về ngày hội thể thao</h3><div class=\"formula\">Is your sports day in + tháng? – Yes, it is. / No, it isn't. It's in + tháng.</div><p class=\"ex\"><b>Ex:</b> Is your sports day in June? – Yes, it is.</p><p class=\"ex\"><b>Ex:</b> Is your sports day in May? – No, it isn't. It's in July.</p><h3>2. Hỏi và trả lời khi nào có ngày hội thể thao</h3><div class=\"formula\">When's your sports day? – It's in + tháng.</div><p class=\"ex\"><b>Ex:</b> When's your sports day? – It's in November.</p><h3>Ghi nhớ</h3><ul><li><b>isn't</b> = is not. Trước tháng dùng giới từ <b>in</b>.</li></ul><h3>Phát âm</h3><ul><li>Chữ <b>y</b> có hai cách đọc: Februar<b>y</b> /ˈfebruəri/ đọc là /i/, Jul<b>y</b> /dʒuˈlaɪ/ đọc là /aɪ/.</li></ul>"}</script>
 <script type="application/json" class="starlet-learn" data-unit="4-9">{"vocab": [["beach", "n", "/biːtʃ/", "bãi biển"], ["campsite", "n", "/ˈkæmpsaɪt/", "địa điểm cắm trại"], ["countryside", "n", "/ˈkʌntrisaɪd/", "nông thôn, vùng quê"], ["Bangkok", "n", "/bæŋˈkɒk/", "Băng Cốc (thủ đô của Thái Lan)"], ["London", "n", "/ˈlʌndən/", "Luân Đôn (thủ đô của nước Anh)"], ["Sydney", "n", "/ˈsɪdni/", "Xít-ni (thành phố của Ô-xtrây-li-a)"], ["Tokyo", "n", "/ˈtəʊkiəʊ/", "Tô-ki-ô (thủ đô của Nhật Bản)"], ["last", "adj", "/lɑːst/", "trước, lần trước"], ["yesterday", "adv", "/ˈjestədeɪ/", "hôm qua"], ["weekend", "n", "/ˌwiːkˈend/", "cuối tuần"]], "grammar": "<h3>1. Hỏi Có / Không về nơi ai đó đã ở trong quá khứ</h3><div class=\"formula\">Were you + at / in + nơi chốn + last weekend / yesterday? – Yes, I was. / No, I wasn't.</div><p class=\"ex\"><b>Ex:</b> Were you at the beach last weekend? – Yes, I was.</p><p class=\"ex\"><b>Ex:</b> Were you in the countryside yesterday? – No, I wasn't.</p><h3>2. Hỏi và trả lời bạn đã ở đâu</h3><div class=\"formula\">Where were you last summer? – I was + at / in + nơi chốn.</div><p class=\"ex\"><b>Ex:</b> Where were you last summer? – I was in London.</p><h3>Ghi nhớ</h3><ul><li><b>was / were</b> là quá khứ của <b>be</b>: I was, you were. <b>wasn't</b> = was not. Giới từ chỉ nơi chốn: <b>at</b> the beach, <b>at</b> the campsite, <b>in</b> the countryside, <b>in</b> London.</li></ul><h3>Phát âm</h3><ul><li><b>were</b> /wɜː/ và <b>where</b> /weə/ viết gần giống nhau nhưng đọc khác nhau.</li></ul>"}</script>
 <script type="text/x-starlet" data-unit="4-0">
-@sections Gõ; Từ vựng; Ngữ pháp
+@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -738,6 +751,12 @@ Where ___ you from? – I'm from Japan.|are|is|am|0|Đáp án đúng: are.
 – Where are you from? – ___|I'm from Viet Nam.|It's Viet Nam.|She's from Viet Nam.|0|Đáp án đúng: I'm from Viet Nam..
 Mary is from Britain. ___ is from Britain.|He|She|I|1|Đáp án đúng: She.
 ___ is Tom from? – He's from America.|When|Where|What|1|Đáp án đúng: Where.
+## Luyện nói
+# speak Nghe cô giáo hỏi, nhìn tranh rồi ghi âm câu trả lời.
+assets/l4u1/noi-1.webp|Where are you from?|I'm from Australia./I am from Australia.|
+assets/l4u1/noi-2.webp|Where are you from?|I'm from Viet Nam./I am from Viet Nam./I'm from Vietnam.|
+assets/l4u1/noi-3.webp|Where are you from?|I'm from America./I am from America.|
+assets/l4u1/noi-4.webp|Where are you from?|I'm from Britain./I am from Britain.|
 === Luyện tập 2
 ## Từ vựng
 # blank Viết từ tiếng Anh có nghĩa sau.
@@ -759,7 +778,7 @@ Where ___ Linh from? – She's from Viet Nam.|is|Đáp án: is.
 – Where are you from? – I'm from ___. (nước Anh)|Britain|Đáp án: Britain.
 </script>
 <script type="text/x-starlet" data-unit="4-1">
-@sections Gõ; Từ vựng; Ngữ pháp
+@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -802,7 +821,7 @@ I get ___ at six o'clock.|up|Đáp án: up.
 5:45 → It's five ___.|forty-five/forty five|Đáp án: forty-five.
 </script>
 <script type="text/x-starlet" data-unit="4-2">
-@sections Gõ; Từ vựng; Ngữ pháp
+@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -849,7 +868,7 @@ The day before Sunday is ___.|Saturday|Đáp án: Saturday.
 It's ___ today. (thứ Năm)|Thursday|Đáp án: Thursday.
 </script>
 <script type="text/x-starlet" data-unit="4-3">
-@sections Gõ; Từ vựng; Ngữ pháp
+@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -900,7 +919,7 @@ What do you ___ to eat? – I want some grapes.|want|Đáp án: want.
 The first month of the year is ___.|January|Đáp án: January.
 </script>
 <script type="text/x-starlet" data-unit="4-4">
-@sections Gõ; Từ vựng; Ngữ pháp
+@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -945,7 +964,7 @@ Can you ___ a horse? – Yes, I can.|ride|Đáp án: ride.
 – Can she cook? – Yes, she ___.|can|Đáp án: can.
 </script>
 <script type="text/x-starlet" data-unit="4-5">
-@sections Gõ; Từ vựng; Ngữ pháp
+@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -986,7 +1005,7 @@ My school is in the ___. (vùng núi)|mountains|Đáp án: mountains.
 How ___ playgrounds are there? – There is one.|many|Đáp án: many.
 </script>
 <script type="text/x-starlet" data-unit="4-6">
-@sections Gõ; Từ vựng; Ngữ pháp
+@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -1027,7 +1046,7 @@ What subjects do you have today? – I ___ English and science.|have|Đáp án: 
 I have ___ today. (môn Toán)|maths|Đáp án: maths.
 </script>
 <script type="text/x-starlet" data-unit="4-7">
-@sections Gõ; Từ vựng; Ngữ pháp
+@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -1068,7 +1087,7 @@ What's your favourite subject? – ___ maths.|It's/It is|Đáp án: It's.
 Why do you ___ maths? – Because I want to be a maths teacher.|like|Đáp án: like.
 </script>
 <script type="text/x-starlet" data-unit="4-8">
-@sections Gõ; Từ vựng; Ngữ pháp
+@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -1109,7 +1128,7 @@ The month after September is ___.|October|Đáp án: October.
 ___ your sports day in August? – Yes, it is.|Is|Đáp án: Is.
 </script>
 <script type="text/x-starlet" data-unit="4-9">
-@sections Gõ; Từ vựng; Ngữ pháp
+@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -2823,6 +2842,7 @@ function parsePractice(txt){
     if(grp.type==='mcq'||grp.type==='err'){ const k=p.findIndex((x,j)=>j>1&&/^\d$/.test(x)); const opts=p.slice(1,k); grp.items.push({q:p[0], opts, a:opts[+p[k]], ex:p[k+1]||''}) }
     else if(grp.type==='fill') grp.items.push({q:p[0], ans:p[1].split('/').map(x=>x.trim()), ex:p[2]||''});
     else if(grp.type==='blank') grp.items.push({q:p[0], ans:p[1].split('/').map(x=>x.trim()), ex:p[2]||''});
+    else if(grp.type==='speak') grp.items.push({img:p[0], q:p[1], ans:p[2].split('/').map(x=>x.trim()), ex:p[3]||''});
     else if(grp.type==='rewrite') grp.items.push({q:p[0], start:p[1], ans:p[2].split('/').map(x=>x.trim()), ex:p[3]||''});
   });
   return out;
@@ -3115,6 +3135,100 @@ function renderGo(g,i,n,items){
   show();
 }
 
+/* ===== LUYỆN NÓI: cô giáo hỏi, học sinh ghi âm câu trả lời ===== */
+function dictRecord(targets, btn, lab, fb, heard, done){
+  let text='', partial='', timer=null, unsubs=[];
+  const cleanup=()=>{ unsubs.forEach(u=>{ try{u()}catch(e){} }); unsubs=[]; clearTimeout(timer) };
+  const grade=()=>{
+    const said=(text+' '+partial).trim(); cleanup(); btn.classList.remove('on'); lab.textContent='Ghi âm lại';
+    if(!said){ fb.className='feedback no'; fb.textContent='Web chưa nghe thấy gì. Bấm Ghi âm và nói rõ hơn nhé.'; return }
+    const sc=Math.max(...targets.map(t=>similarity(said,t))); heard.hidden=false;
+    heard.innerHTML=`Web nghe được: <b>“${esc(said)}”</b> · Điểm: <b class="tnum">${sc}%</b>`;
+    done(sc>=75, sc);
+  };
+  btn.onclick=()=>{
+    if(btn.classList.contains('on')){ DICT.stop().catch(()=>{}); return }
+    text=''; partial=''; fb.textContent=''; heard.hidden=true;
+    const pr=DICT.start(dictLang?{language:dictLang}:undefined);
+    unsubs.push(DICT.onFinal(e=>{ text+=e.text }), DICT.onPartial(e=>{ partial=e.text; heard.hidden=false; heard.innerHTML='Đang nghe: <i>'+esc(partial||'…')+'</i>' }),
+      DICT.onState(e=>{ if(e.state==='listening'){ btn.classList.add('on'); lab.textContent='Dừng'; clearTimeout(timer); timer=setTimeout(()=>DICT.stop().catch(()=>{}),7000) }
+        if(e.state==='idle'){ if(['not_granted','unavailable'].includes(e.reason)){ cleanup(); btn.classList.remove('on'); fb.className='feedback no'; fb.textContent='Không dùng được micro. Hãy cho phép micro cho trang này.'; return } grade() } }));
+    pr.catch(err=>{ LAST_ERR.dictation=(err?.code||'lỗi')+(err?.message?': '+err.message:''); if(err?.code==='stopped') return; cleanup(); btn.classList.remove('on'); lab.textContent='Ghi âm';
+      fb.className='feedback no'; fb.textContent = err?.code==='not_granted'?'Bạn chưa cho phép dùng micro cho trang này.':err?.code==='unavailable'?(dictLang?(dictLang=null,'Bấm Ghi âm thêm một lần nữa để thử lại.'):'Thiết bị này chưa dùng được ghi âm.'):err?.code==='dismissed'?'Bạn đã đóng hộp hỏi quyền micro. Bấm Ghi âm lần nữa và chọn Cho phép.':'Chưa ghi âm được, thử lại sau giây lát.' });
+  };
+}
+function srAnswer(targets, btn, lab, fb, heard, done, show){
+  const SR = window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null;
+  btn.onclick=()=>{
+    if(rec){ try{ rec.stop() }catch(e){} return }
+    fb.textContent=''; heard.hidden=false; heard.innerHTML='Đang nghe…';
+    try{ rec=new SR() }catch(e){ SR_BLOCKED=true; show(); return }
+    rec.lang='en-GB'; rec.interimResults=true; rec.maxAlternatives=3; let best='', bestSc=0;
+    const score=t=>Math.max(...targets.map(x=>similarity(t,x)));
+    rec.onresult=e=>{ for(const r of e.results) for(const alt of r){ const sc=score(alt.transcript); if(sc>=bestSc){ bestSc=sc; best=alt.transcript } } heard.innerHTML='Đang nghe: <i>'+esc(best||'…')+'</i>' };
+    rec.onerror=e=>{ if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){ SR_BLOCKED=true; rec=null; btn.classList.remove('on'); fb.className='feedback no'; fb.textContent='Thiết bị này không cho trang dùng micro.'; setTimeout(show,1500) } };
+    rec.onend=()=>{ btn.classList.remove('on'); lab.textContent='Ghi âm lại'; const said=best.trim(); rec=null; if(SR_BLOCKED) return;
+      if(!said){ fb.className='feedback no'; fb.textContent='Web chưa nghe thấy gì. Bấm Ghi âm và nói rõ hơn nhé.'; return }
+      const sc=score(said); heard.innerHTML=`Web nghe được: <b>“${esc(said)}”</b> · Điểm: <b class="tnum">${sc}%</b>`; done(sc>=75, sc) };
+    try{ rec.start(); btn.classList.add('on'); lab.textContent='Dừng'; setTimeout(()=>{ try{ rec&&rec.stop() }catch(e){} },7000) }catch(e){ SR_BLOCKED=true; show() }
+  };
+}
+function renderSpeak(g,i,n,sec,gr){
+  const P=$('#panel'), items=gr.items, st=items.map(()=>({done:false,tries:0})); let cur=0;
+  const answers=it=>it.ans.map(plainWord);
+  const total=items.length, right=()=>st.filter(s=>s.done&&!s.tries).length, doneN=()=>st.filter(s=>s.done).length;
+  const go=k=>{ try{ DICT?.stop() }catch(e){} cur=k; show() };
+  const nextOpen=()=>{ for(let d=1; d<=total; d++){ const k=(cur+d)%total; if(!st[k].done) return k } return -1 };
+  const finish=()=>{
+    const r=right(), sc=Math.round(r/total*100); saveSec(g,i,n,sec,sc);
+    P.innerHTML=`<div class="quiz result"><img src="${STK(sc===100?'reo-mung':sc>=70?'like':'suy-nghi')}" alt=""><h3>${sc===100?'Xuất sắc!':sc>=70?'Làm tốt lắm!':'Cố gắng thêm nhé!'}</h3><div class="score tnum">${r}/${total}</div><p>Số câu trả lời đúng ngay lần đầu. Điểm cao nhất mục ${esc(sec)}: ${secBest(g,i,n,sec)}%</p>
+      <div class="actions"><button class="btn" id="spk-again" type="button">Luyện nói lại</button></div></div>`;
+    $('#spk-again').onclick=()=>renderSpeak(g,i,n,sec,gr);
+    const opts={primary:nextAfter(g,i,n,sec), secondary:exitTo(g)};
+    if(sc===100) celebrate({sticker:'reo-mung', sound:'fanfare', confetti:true, title:'Bạn nói giỏi quá!', msg:`Trả lời đúng hết <b>${r}/${total}</b> câu ngay lần đầu.`, ...opts});
+    else if(sc>=70) celebrate({sticker:'like', sound:'done', title:'Làm tốt lắm!', msg:`Bạn trả lời đúng ngay lần đầu <b>${r}/${total}</b> câu (${sc}%).`, ...opts});
+    else celebrate({sticker:'suy-nghi', sound:'oops', title:'Cố gắng thêm nhé!', msg:`Bạn trả lời đúng ngay lần đầu <b>${r}/${total}</b> câu (${sc}%). Luyện nói thêm một lượt nhé!`, primary:{label:'Luyện lại', onClick:()=>renderSpeak(g,i,n,sec,gr)}, secondary:exitTo(g)});
+    const dot=document.querySelector(`[data-sec="${sec}"] .dot`); if(dot) dot.classList.add('on');
+    const pc=practicePct(g,i,n); $('#lt-bar').style.width=pc+'%'; $('#lt-pct').textContent=pc+'%';
+  };
+  const show=()=>{
+    const it=items[cur], s=st[cur];
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition, canRec=!!DICT||(!!SR&&!SR_BLOCKED);
+    P.innerHTML=`<div class="card sec-score"><div><b>${esc(sec)}</b><small>${esc(gr.title)}</small></div><div class="bar gold"><i style="width:${doneN()/total*100}%"></i></div><span class="pct tnum">${doneN()}/${total}</span></div>
+      <div class="spk-nums" role="tablist" aria-label="Chọn tranh">${items.map((_,k)=>`<button type="button" role="tab" aria-selected="${k===cur}" class="spk-n ${k===cur?'on':''} ${st[k].done?'ok':''}" data-k="${k}">${k+1}</button>`).join('')}</div>
+      <div class="spk-card">
+        <div class="spk-pic"><img src="${esc(it.img)}" alt="Tranh số ${cur+1}"><span class="spk-badge">${cur+1}</span></div>
+        <div class="spk-body">
+          <div class="spk-teacher"><img src="${STK('doc-sach')}" alt=""><div class="spk-bubble"><small>Cô giáo hỏi:</small><b>${esc(it.q)}</b></div></div>
+          <button class="btn ghost sm" type="button" id="spk-q">${ICON.sound} Nghe lại câu hỏi</button>
+          <p class="spk-tip">Hãy nhìn tranh, đóng vai bạn nhỏ trong tranh và trả lời cô giáo.</p>
+          ${s.done?`<div class="feedback ok">Đã trả lời đúng: <b>${esc(it.ans[0])}</b></div>`:canRec?`<div class="go-actions"><button class="btn rec" type="button" id="spk-rec"><span class="rec-dot"></span><span id="spk-lab">Ghi âm câu trả lời</span></button><button class="btn ghost sm" type="button" id="spk-hint">Gợi ý</button></div>`
+            :`<div class="go-fallback"><p>Thiết bị này chưa dùng được ghi âm để chấm điểm (cần Chrome hoặc Edge). Hãy nói to câu trả lời, nghe đáp án mẫu rồi tự đánh giá:</p><p><button class="btn ghost sm" type="button" id="spk-model">${ICON.sound} Nghe đáp án mẫu</button></p><div class="go-actions"><button class="btn sm" type="button" id="spk-yes">Em nói đúng</button><button class="btn ghost sm" type="button" id="spk-no">Em nói chưa đúng</button></div></div>`}
+          <div class="spk-hint" id="spk-hintbox" hidden></div>
+          <div class="go-heard" id="spk-heard" hidden></div>
+          <div class="feedback" id="spk-fb" aria-live="polite"></div>
+          <div class="go-actions"><button class="btn ghost sm" type="button" id="spk-next">${doneN()===total?'Xem kết quả':'Tranh tiếp theo'}</button></div>
+        </div>
+      </div>`;
+    P.querySelectorAll('.spk-n').forEach(b=>b.onclick=()=>go(+b.dataset.k));
+    $('#spk-q').onclick=()=>speak(it.q);
+    $('#spk-next').onclick=()=>{ if(doneN()===total) return finish(); const k=nextOpen(); go(k<0?(cur+1)%total:k) };
+    const hint=()=>{ const h=$('#spk-hintbox'); h.hidden=false; h.innerHTML=`Câu trả lời mẫu: <b>${esc(it.ans[0])}</b> <button class="btn ghost sm" type="button" id="spk-say">${ICON.sound} Nghe</button>`; $('#spk-say').onclick=()=>speak(it.ans[0]) };
+    const result=(ok)=>{ const fb=$('#spk-fb');
+      if(ok){ s.done=true; sfx('ok'); fb.className='feedback ok'; fb.textContent=s.tries?'Đúng rồi!':'Giỏi quá! Trả lời đúng ngay lần đầu.'; const b=$('#spk-rec'); if(b) b.disabled=true;
+        P.querySelector(`.spk-n[data-k="${cur}"]`)?.classList.add('ok'); setTimeout(()=>{ if(doneN()===total) finish(); else go(nextOpen()) },1600) }
+      else { s.tries++; sfx('bad'); fb.className='feedback no'; fb.textContent='Chưa đúng lắm. Nghe lại câu hỏi rồi trả lời lại nhé.'; if(s.tries>=2) hint() } };
+    if(!s.done){
+      if(canRec){ $('#spk-hint').onclick=()=>{ s.tries=Math.max(s.tries,1); hint() };
+        if(DICT) dictRecord(answers(it), $('#spk-rec'), $('#spk-lab'), $('#spk-fb'), $('#spk-heard'), ok=>result(ok));
+        else srAnswer(answers(it), $('#spk-rec'), $('#spk-lab'), $('#spk-fb'), $('#spk-heard'), ok=>result(ok), show) }
+      else { $('#spk-model').onclick=()=>speak(it.ans[0]); $('#spk-yes').onclick=()=>result(true); $('#spk-no').onclick=()=>{ result(false); speak(it.ans[0]) } }
+    }
+    setTimeout(()=>speak(it.q),250);
+  };
+  show();
+}
+
 let secTab = null;
 function viewPractice(g,i,n){
   const u=DATA[g]?.[i]; if(!u||!isPU(g,i)) return viewHome();
@@ -3145,6 +3259,7 @@ function viewPractice(g,i,n){
     return;
   }
   if(groups[0]?.type==='go') return renderGo(g,i,n,groups[0].items);
+  if(groups[0]?.type==='speak') return renderSpeak(g,i,n,secTab,groups[0]);
   renderSection(g,i,n,secTab,groups);
 }
 
