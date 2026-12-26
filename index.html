@@ -757,6 +757,10 @@ assets/l4u1/noi-1.webp|Where are you from?|I'm from Australia./I am from Austral
 assets/l4u1/noi-2.webp|Where are you from?|I'm from Viet Nam./I am from Viet Nam./I'm from Vietnam.|
 assets/l4u1/noi-3.webp|Where are you from?|I'm from America./I am from America.|
 assets/l4u1/noi-4.webp|Where are you from?|I'm from Britain./I am from Britain.|
+assets/l4u1/noi-5.webp|Where is he from?|He's from Malaysia./He is from Malaysia.|
+assets/l4u1/noi-6.webp|Where is she from?|She's from Japan./She is from Japan.|
+assets/l4u1/noi-7.webp|Where is she from?|She's from Thailand./She is from Thailand.|
+assets/l4u1/noi-8.webp|Where is he from?|He's from Singapore./He is from Singapore.|
 === Luyện tập 2
 ## Từ vựng
 # blank Viết từ tiếng Anh có nghĩa sau.
@@ -3136,13 +3140,15 @@ function renderGo(g,i,n,items){
 }
 
 /* ===== LUYỆN NÓI: cô giáo hỏi, học sinh ghi âm câu trả lời ===== */
+const pron = t => (t.toLowerCase().match(/^\s*(he|she)\b/)||[])[1];
+function ansScore(said, t){ const a=pron(said), b=pron(t), sc=similarity(said,t); return (a&&b&&a!==b) ? Math.min(sc,40) : sc }
 function dictRecord(targets, btn, lab, fb, heard, done){
   let text='', partial='', timer=null, unsubs=[];
   const cleanup=()=>{ unsubs.forEach(u=>{ try{u()}catch(e){} }); unsubs=[]; clearTimeout(timer) };
   const grade=()=>{
     const said=(text+' '+partial).trim(); cleanup(); btn.classList.remove('on'); lab.textContent='Ghi âm lại';
     if(!said){ fb.className='feedback no'; fb.textContent='Web chưa nghe thấy gì. Bấm Ghi âm và nói rõ hơn nhé.'; return }
-    const sc=Math.max(...targets.map(t=>similarity(said,t))); heard.hidden=false;
+    const sc=Math.max(...targets.map(t=>ansScore(said,t))); heard.hidden=false;
     heard.innerHTML=`Web nghe được: <b>“${esc(said)}”</b> · Điểm: <b class="tnum">${sc}%</b>`;
     done(sc>=75, sc);
   };
@@ -3164,7 +3170,7 @@ function srAnswer(targets, btn, lab, fb, heard, done, show){
     fb.textContent=''; heard.hidden=false; heard.innerHTML='Đang nghe…';
     try{ rec=new SR() }catch(e){ SR_BLOCKED=true; show(); return }
     rec.lang='en-GB'; rec.interimResults=true; rec.maxAlternatives=3; let best='', bestSc=0;
-    const score=t=>Math.max(...targets.map(x=>similarity(t,x)));
+    const score=t=>Math.max(...targets.map(x=>ansScore(t,x)));
     rec.onresult=e=>{ for(const r of e.results) for(const alt of r){ const sc=score(alt.transcript); if(sc>=bestSc){ bestSc=sc; best=alt.transcript } } heard.innerHTML='Đang nghe: <i>'+esc(best||'…')+'</i>' };
     rec.onerror=e=>{ if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){ SR_BLOCKED=true; rec=null; btn.classList.remove('on'); fb.className='feedback no'; fb.textContent='Thiết bị này không cho trang dùng micro.'; setTimeout(show,1500) } };
     rec.onend=()=>{ btn.classList.remove('on'); lab.textContent='Ghi âm lại'; const said=best.trim(); rec=null; if(SR_BLOCKED) return;
@@ -3201,7 +3207,7 @@ function renderSpeak(g,i,n,sec,gr){
         <div class="spk-body">
           <div class="spk-teacher"><img src="${STK('doc-sach')}" alt=""><div class="spk-bubble"><small>Cô giáo hỏi:</small><b>${esc(it.q)}</b></div></div>
           <button class="btn ghost sm" type="button" id="spk-q">${ICON.sound} Nghe lại câu hỏi</button>
-          <p class="spk-tip">Hãy nhìn tranh, đóng vai bạn nhỏ trong tranh và trả lời cô giáo.</p>
+          <p class="spk-tip">${/\b(he|she)\b/i.test(it.q)?`Hãy nhìn tranh và trả lời cô giáo: bạn ${/\bshe\b/i.test(it.q)?'gái':'trai'} trong tranh đến từ đâu?`:'Hãy nhìn tranh, đóng vai bạn nhỏ trong tranh và trả lời cô giáo.'}</p>
           ${s.done?`<div class="feedback ok">Đã trả lời đúng: <b>${esc(it.ans[0])}</b></div>`:canRec?`<div class="go-actions"><button class="btn rec" type="button" id="spk-rec"><span class="rec-dot"></span><span id="spk-lab">Ghi âm câu trả lời</span></button><button class="btn ghost sm" type="button" id="spk-hint">Gợi ý</button></div>`
             :`<div class="go-fallback"><p>Thiết bị này chưa dùng được ghi âm để chấm điểm (cần Chrome hoặc Edge). Hãy nói to câu trả lời, nghe đáp án mẫu rồi tự đánh giá:</p><p><button class="btn ghost sm" type="button" id="spk-model">${ICON.sound} Nghe đáp án mẫu</button></p><div class="go-actions"><button class="btn sm" type="button" id="spk-yes">Em nói đúng</button><button class="btn ghost sm" type="button" id="spk-no">Em nói chưa đúng</button></div></div>`}
           <div class="spk-hint" id="spk-hintbox" hidden></div>
