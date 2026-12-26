@@ -496,6 +496,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .spk-body .btn svg{width:18px;height:18px;flex:none}
 .spk-tip{margin:0;color:var(--navy-2)}.spk-hint{background:var(--sand-soft);border-radius:10px;padding:10px 14px}
 @media (max-width:760px){.spk-card{grid-template-columns:minmax(0,1fr)}}
+.intro-guide{font-size:17px;margin:14px 0}
+.intro-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.intro-card{position:relative;padding:0;border:3px solid transparent;border-radius:16px;background:none;cursor:pointer;overflow:hidden}
+.intro-card img{display:block;width:100%;border-radius:12px}
+.intro-card.on{border-color:var(--navy);box-shadow:0 0 0 3px var(--gold,#f5c84b)}
+.intro-no{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font:800 18px var(--display)}
+.intro-frame{margin-top:16px;background:var(--paper);border:1px dashed var(--navy-2);border-radius:14px;padding:14px 18px}
+.intro-frame h4{margin:0 0 6px}.intro-frame p{margin:8px 0;font-size:17px;line-height:1.9}
+.gap{display:inline-block;width:110px;border-bottom:2px solid var(--navy);vertical-align:-2px}.gap.s{width:44px}
+.intro-checks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}.intro-checks .ok{color:#2b6b41}.intro-checks .no{color:#b23b4a}
+@media (max-width:760px){.intro-cards{grid-template-columns:minmax(0,1fr)}}
 .g-rich{max-width:860px}
 .g-rich h3{font-size:22px;margin-top:6px}
 .g-rich h3:not(:first-child){margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
@@ -780,6 +791,11 @@ I'm ___ Thailand.|from|Đáp án: from.
 – Where's she from? – She's from ___. (nước Nhật Bản)|Japan|Đáp án: Japan.
 Where ___ Linh from? – She's from Viet Nam.|is|Đáp án: is.
 – Where are you from? – I'm from ___. (nước Anh)|Britain|Đáp án: Britain.
+## Luyện nói
+# intro Chọn 2 bạn và giới thiệu về mình cùng hai bạn ấy.
+assets/l4u1/the-1.webp|Alex|he|9|Singapore
+assets/l4u1/the-2.webp|Lucy|she|9|Britain
+assets/l4u1/the-3.webp|Mary|she|9|America
 </script>
 <script type="text/x-starlet" data-unit="4-1">
 @sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
@@ -2846,6 +2862,7 @@ function parsePractice(txt){
     if(grp.type==='mcq'||grp.type==='err'){ const k=p.findIndex((x,j)=>j>1&&/^\d$/.test(x)); const opts=p.slice(1,k); grp.items.push({q:p[0], opts, a:opts[+p[k]], ex:p[k+1]||''}) }
     else if(grp.type==='fill') grp.items.push({q:p[0], ans:p[1].split('/').map(x=>x.trim()), ex:p[2]||''});
     else if(grp.type==='blank') grp.items.push({q:p[0], ans:p[1].split('/').map(x=>x.trim()), ex:p[2]||''});
+    else if(grp.type==='intro') grp.items.push({img:p[0], name:p[1], pr:p[2], age:p[3], country:p[4]});
     else if(grp.type==='speak') grp.items.push({img:p[0], q:p[1], ans:p[2].split('/').map(x=>x.trim()), ex:p[3]||''});
     else if(grp.type==='rewrite') grp.items.push({q:p[0], start:p[1], ans:p[2].split('/').map(x=>x.trim()), ex:p[3]||''});
   });
@@ -3141,7 +3158,12 @@ function renderGo(g,i,n,items){
 
 /* ===== LUYỆN NÓI: cô giáo hỏi, học sinh ghi âm câu trả lời ===== */
 const pron = t => (t.toLowerCase().match(/^\s*(he|she)\b/)||[])[1];
-function ansScore(said, t){ const a=pron(said), b=pron(t), sc=similarity(said,t); return (a&&b&&a!==b) ? Math.min(sc,40) : sc }
+const norm = t => t.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+function ansScore(said, t){ const a=pron(said), b=pron(t), sc=similarity(said,t), key=norm(t).split(' ').pop();
+  if(a&&b&&a!==b) return Math.min(sc,40);
+  if(key && !norm(said).replace(/ /g,'').includes(key)) return Math.min(sc,40);
+  return sc }
+const SPEAK_PASS = 50;
 function dictRecord(targets, btn, lab, fb, heard, done){
   let text='', partial='', timer=null, unsubs=[];
   const cleanup=()=>{ unsubs.forEach(u=>{ try{u()}catch(e){} }); unsubs=[]; clearTimeout(timer) };
@@ -3150,7 +3172,7 @@ function dictRecord(targets, btn, lab, fb, heard, done){
     if(!said){ fb.className='feedback no'; fb.textContent='Web chưa nghe thấy gì. Bấm Ghi âm và nói rõ hơn nhé.'; return }
     const sc=Math.max(...targets.map(t=>ansScore(said,t))); heard.hidden=false;
     heard.innerHTML=`Web nghe được: <b>“${esc(said)}”</b> · Điểm: <b class="tnum">${sc}%</b>`;
-    done(sc>=75, sc);
+    done(sc>SPEAK_PASS, sc);
   };
   btn.onclick=()=>{
     if(btn.classList.contains('on')){ DICT.stop().catch(()=>{}); return }
@@ -3175,7 +3197,7 @@ function srAnswer(targets, btn, lab, fb, heard, done, show){
     rec.onerror=e=>{ if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){ SR_BLOCKED=true; rec=null; btn.classList.remove('on'); fb.className='feedback no'; fb.textContent='Thiết bị này không cho trang dùng micro.'; setTimeout(show,1500) } };
     rec.onend=()=>{ btn.classList.remove('on'); lab.textContent='Ghi âm lại'; const said=best.trim(); rec=null; if(SR_BLOCKED) return;
       if(!said){ fb.className='feedback no'; fb.textContent='Web chưa nghe thấy gì. Bấm Ghi âm và nói rõ hơn nhé.'; return }
-      const sc=score(said); heard.innerHTML=`Web nghe được: <b>“${esc(said)}”</b> · Điểm: <b class="tnum">${sc}%</b>`; done(sc>=75, sc) };
+      const sc=score(said); heard.innerHTML=`Web nghe được: <b>“${esc(said)}”</b> · Điểm: <b class="tnum">${sc}%</b>`; done(sc>SPEAK_PASS, sc) };
     try{ rec.start(); btn.classList.add('on'); lab.textContent='Dừng'; setTimeout(()=>{ try{ rec&&rec.stop() }catch(e){} },7000) }catch(e){ SR_BLOCKED=true; show() }
   };
 }
@@ -3235,6 +3257,91 @@ function renderSpeak(g,i,n,sec,gr){
   show();
 }
 
+/* ===== NÓI GIỚI THIỆU: chọn 2 bạn trong thẻ rồi giới thiệu ===== */
+function recLong(btn, lab, heard, fb, onDone, show){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null, timer=null;
+  if(DICT){
+    let text='', partial='', unsubs=[];
+    const cleanup=()=>{ unsubs.forEach(u=>{ try{u()}catch(e){} }); unsubs=[]; clearTimeout(timer) };
+    btn.onclick=()=>{
+      if(btn.classList.contains('on')){ DICT.stop().catch(()=>{}); return }
+      text=''; partial=''; fb.textContent=''; heard.hidden=true;
+      const pr=DICT.start(dictLang?{language:dictLang}:undefined);
+      unsubs.push(DICT.onFinal(e=>{ text+=' '+e.text }), DICT.onPartial(e=>{ partial=e.text; heard.hidden=false; heard.innerHTML='Đang nghe: <i>'+esc((text+' '+partial).trim()||'…')+'</i>' }),
+        DICT.onState(e=>{ if(e.state==='listening'){ btn.classList.add('on'); lab.textContent='Dừng ghi âm'; clearTimeout(timer); timer=setTimeout(()=>DICT.stop().catch(()=>{}),60000) }
+          if(e.state==='idle'){ const said=(text+' '+partial).trim(); cleanup(); btn.classList.remove('on'); lab.textContent='Ghi âm lại';
+            if(['not_granted','unavailable'].includes(e.reason)){ fb.className='feedback no'; fb.textContent='Không dùng được micro. Hãy cho phép micro cho trang này.'; return } onDone(said) } }));
+      pr.catch(err=>{ if(err?.code==='stopped') return; cleanup(); btn.classList.remove('on'); lab.textContent='Bắt đầu ghi âm'; fb.className='feedback no'; fb.textContent=err?.code==='not_granted'?'Bạn chưa cho phép dùng micro cho trang này.':err?.code==='unavailable'&&dictLang?(dictLang=null,'Bấm Ghi âm thêm một lần nữa để thử lại.'):'Chưa ghi âm được, thử lại sau giây lát.' });
+    };
+    return;
+  }
+  btn.onclick=()=>{
+    if(rec){ try{ rec.stop() }catch(e){} return }
+    fb.textContent=''; heard.hidden=false; heard.innerHTML='Đang nghe…';
+    try{ rec=new SR() }catch(e){ SR_BLOCKED=true; show(); return }
+    rec.lang='en-GB'; rec.continuous=true; rec.interimResults=true; let fin='', inter='';
+    rec.onresult=e=>{ fin=''; inter=''; for(const r of e.results){ if(r.isFinal===false) inter+=' '+r[0].transcript; else fin+=' '+r[0].transcript } heard.innerHTML='Đang nghe: <i>'+esc((fin+inter).trim()||'…')+'</i>' };
+    rec.onerror=e=>{ if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){ SR_BLOCKED=true; rec=null; btn.classList.remove('on'); fb.className='feedback no'; fb.textContent='Thiết bị này không cho trang dùng micro.'; setTimeout(show,1500) } };
+    rec.onend=()=>{ clearTimeout(timer); btn.classList.remove('on'); lab.textContent='Ghi âm lại'; rec=null; if(SR_BLOCKED) return; onDone((fin+' '+inter).trim()) };
+    try{ rec.start(); btn.classList.add('on'); lab.textContent='Dừng ghi âm'; timer=setTimeout(()=>{ try{ rec&&rec.stop() }catch(e){} },60000) }catch(e){ SR_BLOCKED=true; show() }
+  };
+}
+const NUMW = {'8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve'};
+function gradeIntro(said, friends){
+  const t=' '+norm(said.replace(/\b(\d+)\b/g,(m,d)=>NUMW[d]||d)).replace(/\bvietnam\b/g,'viet nam').replace(/\b(he|she)s\b/g,'$1 is')+' ';
+  const has=x=>t.includes(' '+x+' ');
+  const checks=[['Giới thiệu tên mình (My name is …)', has('my name is')||has('my names')||has('i am')&&/\bname\b/.test(t)],
+    ['Nói tuổi của mình (I am … years old)', /\byears? old\b/.test(t)],
+    ['Nói mình đến từ Việt Nam', has('from viet nam')]];
+  const pos=friends.map(f=>({f, p:t.indexOf(' '+f.name.toLowerCase()+' ')})).sort((a,b)=>(a.p<0)-(b.p<0)||a.p-b.p);
+  pos.forEach((x,k)=>{ const f=x.f, seg=x.p<0?'':t.slice(x.p, pos[k+1]&&pos[k+1].p>x.p?pos[k+1].p:undefined);
+    const other=f.pr==='he'?'she':'he';
+    checks.push([`Giới thiệu tên bạn ${f.name}`, x.p>=0],
+      [`Dùng đúng ${f.pr==='he'?'He':'She'} cho ${f.name}`, x.p>=0 && new RegExp(`\\b${f.pr} is\\b`).test(seg) && !new RegExp(`\\b${other} is\\b`).test(seg)],
+      [`Tuổi của ${f.name} (${f.age})`, x.p>=0 && seg.includes(' '+(NUMW[f.age]||f.age)+' ')],
+      [`${f.name} đến từ ${f.country}`, x.p>=0 && seg.includes('from '+f.country.toLowerCase())]) });
+  const ok=checks.filter(c=>c[1]).length; return {score:Math.round(ok/checks.length*100), checks};
+}
+function renderIntro(g,i,n,sec,gr){
+  const P=$('#panel'), items=gr.items; let pick=[];
+  const friendOf=k=>({name:items[k].name, pr:items[k].pr, age:items[k].age, country:items[k].country});
+  const show=()=>{
+    const done=(secBest(g,i,n,sec)||0)>SPEAK_PASS;
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition, canRec=!!DICT||(!!SR&&!SR_BLOCKED);
+    P.innerHTML=`<div class="card sec-score"><div><b>${esc(sec)}</b><small>${esc(gr.title)}</small></div><span class="pct tnum">${pick.length}/2 bạn</span></div>
+      <p class="intro-guide">Con hãy chọn <b>2 bạn</b> trong các tấm thẻ dưới đây. Sau đó tự giới thiệu về mình và giới thiệu hai bạn ấy bằng tiếng Anh nhé!</p>
+      <div class="intro-cards">${items.map((it,k)=>{const j=pick.indexOf(k);return `<button type="button" class="intro-card ${j>=0?'on':''}" data-k="${k}" aria-pressed="${j>=0}"><img src="${esc(it.img)}" alt="Thẻ của bạn ${esc(it.name)}">${j>=0?`<span class="intro-no">${j+1}</span>`:''}</button>`}).join('')}</div>
+      ${done?'':`<div class="intro-frame"><h4>Cấu trúc nói</h4>
+        <p>Hi. My name is <span class="gap"></span>. I am <span class="gap s"></span> years old. I am from Viet Nam.</p>
+        <p>This is my friend, <span class="gap"></span>. He / She is <span class="gap s"></span> years old. He / She is from <span class="gap"></span>.</p>
+        <p>And this is <span class="gap"></span>. He / She is <span class="gap s"></span> years old. He / She is from <span class="gap"></span>.</p></div>`}
+      <div class="go-actions">${pick.length<2?`<p class="spk-tip">Bấm vào 2 tấm thẻ để chọn bạn.</p>`:canRec?`<button class="btn rec" type="button" id="in-rec"><span class="rec-dot"></span><span id="in-lab">Bắt đầu ghi âm</span></button>`:''}
+        ${pick.length===2&&!done?`<button class="btn ghost sm" type="button" id="in-model">${ICON.sound} Nghe bài nói mẫu</button>`:''}</div>
+      ${pick.length===2&&!canRec?`<div class="go-fallback"><p>Thiết bị này chưa dùng được ghi âm để chấm điểm (cần Chrome hoặc Edge). Hãy nói to bài giới thiệu rồi tự đánh giá:</p><div class="go-actions"><button class="btn sm" type="button" id="in-yes">Em nói đúng</button><button class="btn ghost sm" type="button" id="in-no">Em nói chưa đúng</button></div></div>`:''}
+      <div class="go-heard" id="in-heard" hidden></div><div class="feedback" id="in-fb" aria-live="polite"></div><ul class="intro-checks" id="in-checks" hidden></ul>`;
+    P.querySelectorAll('.intro-card').forEach(b=>b.onclick=()=>{ const k=+b.dataset.k, j=pick.indexOf(k); try{ DICT?.stop() }catch(e){}
+      if(j>=0) pick.splice(j,1); else { if(pick.length===2) pick.shift(); pick.push(k) } sfx('ding'); show() });
+    if(pick.length<2) return;
+    const fr=pick.map(friendOf);
+    const model=`Hi. My name is Nam. I am nine years old. I am from Viet Nam. This is my friend, ${fr[0].name}. ${fr[0].pr==='he'?'He':'She'} is ${NUMW[fr[0].age]||fr[0].age} years old. ${fr[0].pr==='he'?'He':'She'} is from ${fr[0].country}. And this is ${fr[1].name}. ${fr[1].pr==='he'?'He':'She'} is ${NUMW[fr[1].age]||fr[1].age} years old. ${fr[1].pr==='he'?'He':'She'} is from ${fr[1].country}.`;
+    if($('#in-model')) $('#in-model').onclick=()=>speak(model);
+    const finish=sc=>{ const ok=sc>SPEAK_PASS, fb=$('#in-fb'); saveSec(g,i,n,sec,sc);
+      const dot=document.querySelector(`[data-sec="${sec}"] .dot`); if(dot&&ok) dot.classList.add('on');
+      const pc=practicePct(g,i,n); $('#lt-bar').style.width=pc+'%'; $('#lt-pct').textContent=pc+'%';
+      if(ok){ fb.className='feedback ok'; fb.textContent=`Đạt ${sc}%. Con giới thiệu rất tốt!`;
+        celebrate({sticker:sc===100?'reo-mung':'like', sound:sc===100?'fanfare':'done', confetti:sc===100, title:'Con nói giỏi quá!', msg:`Bài giới thiệu đạt <b>${sc}%</b>. Lần sau con hãy thử nói mà không cần cấu trúc mẫu nhé!`, primary:{label:'Nói lại không cần mẫu', onClick:()=>{ pick=[]; show() }}, secondary:exitTo(g)}) }
+      else { sfx('bad'); fb.className='feedback no'; fb.textContent=`Đạt ${sc}%. Con xem các ý còn thiếu bên dưới rồi nói lại nhé.` } };
+    if(canRec) recLong($('#in-rec'), $('#in-lab'), $('#in-heard'), $('#in-fb'), said=>{
+      const heard=$('#in-heard'), ul=$('#in-checks');
+      if(!said){ const fb=$('#in-fb'); fb.className='feedback no'; fb.textContent='Web chưa nghe thấy gì. Bấm Ghi âm và nói rõ hơn nhé.'; return }
+      const r=gradeIntro(said, fr); heard.hidden=false; heard.innerHTML=`Web nghe được: <b>“${esc(said)}”</b> · Điểm: <b class="tnum">${r.score}%</b>`;
+      ul.hidden=false; ul.innerHTML=r.checks.map(c=>`<li class="${c[1]?'ok':'no'}">${c[1]?'✓':'✗'} ${esc(c[0])}</li>`).join('');
+      finish(r.score) }, show);
+    else { $('#in-yes').onclick=()=>finish(100); $('#in-no').onclick=()=>{ speak(model); finish(0) } }
+  };
+  show();
+}
+
 let secTab = null;
 function viewPractice(g,i,n){
   const u=DATA[g]?.[i]; if(!u||!isPU(g,i)) return viewHome();
@@ -3266,6 +3373,7 @@ function viewPractice(g,i,n){
   }
   if(groups[0]?.type==='go') return renderGo(g,i,n,groups[0].items);
   if(groups[0]?.type==='speak') return renderSpeak(g,i,n,secTab,groups[0]);
+  if(groups[0]?.type==='intro') return renderIntro(g,i,n,secTab,groups[0]);
   renderSection(g,i,n,secTab,groups);
 }
 
