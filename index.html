@@ -3207,7 +3207,7 @@ function renderSpeak(g,i,n,sec,gr){
         <div class="spk-body">
           <div class="spk-teacher"><img src="${STK('doc-sach')}" alt=""><div class="spk-bubble"><small>Cô giáo hỏi:</small><b>${esc(it.q)}</b></div></div>
           <button class="btn ghost sm" type="button" id="spk-q">${ICON.sound} Nghe lại câu hỏi</button>
-          <p class="spk-tip">${/\b(he|she)\b/i.test(it.q)?`Hãy nhìn tranh và trả lời cô giáo: bạn ${/\bshe\b/i.test(it.q)?'gái':'trai'} trong tranh đến từ đâu?`:'Hãy nhìn tranh, đóng vai bạn nhỏ trong tranh và trả lời cô giáo.'}</p>
+          ${/\b(he|she)\b/i.test(it.q)?'':'<p class="spk-tip">Hãy nhìn tranh, đóng vai bạn nhỏ trong tranh và trả lời cô giáo.</p>'}
           ${s.done?`<div class="feedback ok">Đã trả lời đúng: <b>${esc(it.ans[0])}</b></div>`:canRec?`<div class="go-actions"><button class="btn rec" type="button" id="spk-rec"><span class="rec-dot"></span><span id="spk-lab">Ghi âm câu trả lời</span></button><button class="btn ghost sm" type="button" id="spk-hint">Gợi ý</button></div>`
             :`<div class="go-fallback"><p>Thiết bị này chưa dùng được ghi âm để chấm điểm (cần Chrome hoặc Edge). Hãy nói to câu trả lời, nghe đáp án mẫu rồi tự đánh giá:</p><p><button class="btn ghost sm" type="button" id="spk-model">${ICON.sound} Nghe đáp án mẫu</button></p><div class="go-actions"><button class="btn sm" type="button" id="spk-yes">Em nói đúng</button><button class="btn ghost sm" type="button" id="spk-no">Em nói chưa đúng</button></div></div>`}
           <div class="spk-hint" id="spk-hintbox" hidden></div>
