@@ -2035,6 +2035,10 @@ assets/l4u18/where-1.webp|Where's the bookshop?|It's near the bakery./It is near
 assets/l4u18/where-2.webp|Where's the bookshop?|It's opposite the sports shop./It is opposite the sports shop.|
 assets/l4u18/where-3.webp|Where's the bookshop?|It's behind the bakery./It is behind the bakery.|
 assets/l4u18/where-4.webp|Where's the bookshop?|It's between the gift shop and the bakery./It is between the gift shop and the bakery.|
+assets/l4u18/price-1.webp|How much is the pen?|It's twenty thousand dong./It is twenty thousand dong.|
+assets/l4u18/price-2.webp|How much is the skirt?|It's eighty thousand dong./It is eighty thousand dong.|
+assets/l4u18/price-3.webp|How much is the T-shirt?|It's fifty thousand dong./It is fifty thousand dong.|
+assets/l4u18/price-4.webp|How much is the school bag?|It's ninety thousand dong./It is ninety thousand dong.|
 === Luyện tập 2
 ## Từ vựng
 # blank Viết từ tiếng Anh có nghĩa sau.
@@ -8045,13 +8049,13 @@ function renderGo(g,i,n,items){
 const pron = t => (t.toLowerCase().match(/^\s*(he|she)\b/)||[])[1];
 const norm = t => t.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
 const NUM20=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
-const numWord = n => n<20?NUM20[n]:['','','twenty','thirty','forty','fifty'][Math.floor(n/10)]+(n%10?' '+NUM20[n%10]:'');
-const spellNums = t => String(t).replace(/\b(\d{1,2})[:.](\d{2})\b/g,(m,h,mi)=>numWord(+h)+' '+(+mi===0?"o'clock":numWord(+mi))).replace(/\b(\d{1,2})\b/g,(m,d)=>numWord(+d)).replace(/-/g,' ');
+const numWord = n => n<20?NUM20[n]:['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'][Math.floor(n/10)]+(n%10?' '+NUM20[n%10]:'');
+const spellNums = t => String(t).replace(/\b(\d{1,2})[,.\s]?000\b/g,(m,d)=>numWord(+d)+' thousand').replace(/\b(\d{1,2})[:.](\d{2})\b/g,(m,h,mi)=>numWord(+h)+' '+(+mi===0?"o'clock":numWord(+mi))).replace(/\b(\d{1,2})\b/g,(m,d)=>numWord(+d)).replace(/-/g,' ');
 function ansScore(said, t){ said=spellNums(said); t=spellNums(t); const a=pron(said), b=pron(t), sc=similarity(said,t), key=norm(t).split(' ').pop();
   if(a&&b&&a!==b) return Math.min(sc,40);
   if(key && !norm(said).replace(/ /g,'').includes(key)) return Math.min(sc,40);
   const vb=(norm(t).match(/^i (\w+)/)||[])[1]; if(vb && vb!=='am' && !norm(said).split(' ').includes(vb)) return Math.min(sc,40);
-  const NUMS=new Set([...NUM20,'twenty','thirty','forty','fifty']), sw=new Set(norm(said).split(' '));
+  const NUMS=new Set([...NUM20,'twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety']), sw=new Set(norm(said).split(' '));
   if(norm(t).split(' ').some(w=>NUMS.has(w)&&!sw.has(w))) return Math.min(sc,40);
   return sc }
 const SPEAK_PASS = 50;
