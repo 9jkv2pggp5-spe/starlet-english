@@ -591,6 +591,27 @@ details.script p{margin-top:8px;max-width:75ch}
 @media (max-width:640px){.rv-head{flex-direction:column;align-items:flex-start;background:var(--blue)}.rv-head img{width:80px;height:80px}.review-card{flex-wrap:wrap}.review-card .btn{width:100%}}
 .audio-box:has(+ details.script){position:static}
 .lay-tf .item .opt .k{display:none}
+.lay-ab .items{gap:6px}
+.lay-clk .item{border:3px solid #22a55a;border-radius:6px;background:#fff;padding:12px 12px 12px 84px}
+.lay-clk .item::before{width:56px;height:56px;border-radius:50%;background:#c9ecc9;border:3px solid #22a55a;color:var(--navy);font-size:24px;left:12px;top:50%;transform:translateY(-50%)}
+.lay-clk .item .iq{display:none}
+.lay-clk .item .mc{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.lay-clk .item .opt{background:none;border:0;padding:4px;gap:8px;justify-content:center;box-shadow:none}
+.lay-clk .item .opt .k{width:54px;height:54px;border:3px solid #2bb0e6;border-radius:4px;background:#fff;color:transparent;font-size:0;position:relative;flex:none;margin-top:22px}
+.lay-clk .item .opt .k::before{content:attr(data-l);position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-size:20px;font-weight:800;color:var(--navy)}
+.lay-clk .item .opt.sel .k::after,.lay-clk .item .opt.right .k::after,.lay-clk .item .opt.wrong .k::after{content:'✓';font-size:38px;font-weight:900;position:absolute;inset:0;display:grid;place-items:center;color:var(--navy)}
+.lay-clk .item .opt.right .k{background:#dff5e6;border-color:#22a55a}.lay-clk .item .opt.wrong .k{background:#fde3e0;border-color:#e06666}
+.lay-clk .item .opt img{width:120px;max-width:100%;height:auto;border:0;margin:0}
+.lay-clk .item .opt .ot{padding:0}
+.lay-clk .items{gap:10px}
+@media (max-width:640px){.lay-clk .item{padding-left:12px;padding-top:56px}.lay-clk .item::before{top:8px;transform:none;width:38px;height:38px;font-size:18px}.lay-clk .item .opt{flex-direction:column}.lay-clk .item .opt .k{width:40px;height:40px}}
+.lay-ab .item{background:none;border:0;padding:8px 4px 8px 44px}
+.lay-ab .item::before{content:counter(it) ".";background:none;width:auto;height:auto;left:6px;top:10px;font-size:19px;color:var(--navy)}
+.lay-ab .item .iq{font-size:19px;margin:0 0 8px}
+.lay-ab .item .mc{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lay-ab .item .opt{background:#fff;border:2px solid var(--line);border-radius:12px;font-size:18px;justify-content:flex-start}
+.lay-ab .item .opt .k{background:none;width:auto;font-size:18px;color:var(--navy)}.lay-ab .item .opt .k::after{content:none}
+.lay-ab .item .opt.sel{border-color:var(--navy);box-shadow:0 0 0 3px #f5c84b}
 .lay-lines{list-style:none;counter-reset:ln;margin:12px 0 0;padding:0;display:grid;gap:12px}
 .lay-lines.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lay-lines li{counter-increment:ln;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px 14px 66px}
@@ -990,7 +1011,7 @@ assets/l4u1/the-2.webp|Lucy|she|9|Britain
 assets/l4u1/the-3.webp|Mary|she|9|America
 </script>
 <script type="text/x-starlet" data-unit="4-1">
-@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
+@sections Gõ; Từ vựng; Ngữ pháp; Nghe; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -1011,6 +1032,21 @@ What time ___ it? – It's seven o'clock.|do|are|is|2|Đáp án đúng: is.
 What time do you get up? – I get up ___ six o'clock.|in|at|on|1|Đáp án đúng: at.
 What time ___ you go to bed? – At nine thirty.|do|is|are|0|Đáp án đúng: do.
 8:45 → It's eight ___.|fifteen|forty-five|thirty|1|Đáp án đúng: forty-five.
+## Nghe
+# mcq Exercise 1: Listen and circle the correct answer.
+@layout ab
+@audio assets/audio/l4u2-nghe1.mp3
+@script Hi! My name's Nam. In the morning, I get up at six o'clock. Then I do morning exercises.
+@script I have breakfast at six thirty. I go to school at seven o'clock.
+@script I study from seven thirty to ten thirty, and then I have lunch at eleven o'clock.
+@script After school, I walk home and play basketball with my brothers.
+@script In the evening, I do my homework at eight o'clock. Then I watch TV or read books for thirty minutes.
+@script I go to bed at nine thirty.
+In the morning, I ________ at 6 o'clock.|get up|do morning exercises|0|"In the morning, I get up at six o'clock." → get up.
+I have breakfast at ________.|6:15 a.m.|6:30 a.m.|1|"I have breakfast at six thirty." → 6:30 a.m.
+I study from 7:30 to 10:30 and then I have lunch at ________.|11:00|12:00|0|"...and then I have lunch at eleven o'clock." → 11:00.
+After school, I ________ and play basketball with my brothers.|walk home|go home|0|"After school, I walk home and play basketball..." → walk home.
+I do my homework at ______ then ______ or read books for 30 minutes.|8 o'clock / play games|8 o'clock / watch TV|1|"I do my homework at eight o'clock. Then I watch TV or read books..." → watch TV.
 ## Luyện nói
 # speak Nhìn đồng hồ, nghe cô giáo hỏi rồi ghi âm câu trả lời.
 assets/l4u2/gio-1.webp|What time is it?|It's six o'clock./It is six o'clock.|
@@ -1041,6 +1077,20 @@ What time do you go to ___? – At nine o'clock.|bed|Đáp án: bed.
 I go to ___ at seven o'clock.|school|Đáp án: school.
 I get ___ at six o'clock.|up|Đáp án: up.
 5:45 → It's five ___.|forty-five/forty five|Đáp án: forty-five.
+## Nghe
+# mcq Exercise 2: Listen and tick the correct box.
+@layout clk
+@audio assets/audio/l4u2-nghe2.mp3
+@script 1. What time is it? It's nine thirty.
+@script 2. What time do you have breakfast? I have breakfast at seven fifteen.
+@script 3. What time is it? It's four o'clock.
+@script 4. What time do you have lunch? I have lunch at one thirty.
+@script 5. What time do you get up? I get up at six o'clock.
+Câu 1|[img:assets/l4u2/dh-1a.webp]|[img:assets/l4u2/dh-1b.webp]|[img:assets/l4u2/dh-1c.webp]|0|"It's nine thirty." → 9:30.
+Câu 2|[img:assets/l4u2/dh-2a.webp]|[img:assets/l4u2/dh-2b.webp]|[img:assets/l4u2/dh-2c.webp]|0|"I have breakfast at seven fifteen." → 7:15.
+Câu 3|[img:assets/l4u2/dh-3a.webp]|[img:assets/l4u2/dh-3b.webp]|[img:assets/l4u2/dh-3c.webp]|1|"It's four o'clock." → 4:00.
+Câu 4|[img:assets/l4u2/dh-4a.webp]|[img:assets/l4u2/dh-4b.webp]|[img:assets/l4u2/dh-4c.webp]|0|"I have lunch at one thirty." → 1:30.
+Câu 5|[img:assets/l4u2/dh-5a.webp]|[img:assets/l4u2/dh-5b.webp]|[img:assets/l4u2/dh-5c.webp]|2|"I get up at six o'clock." → 6:00.
 ## Luyện nói
 # routine Chọn 1 tranh và kể thời gian biểu một ngày.
 assets/l4u2/tgb-1.webp|Tom|6:15|6:30|7:00|9:30
@@ -3874,7 +3924,7 @@ function renderSection(g,i,n,sec,groups){
     ${groups.map((gr,gi)=>`<section class="grp ${gr.layout?'lay-'+gr.layout:''}"><h3 class="grp-t">${esc(gr.title)}</h3>
       ${gr.audio?`<div class="audio-box"><audio controls preload="metadata" src="${esc(gr.audio)}"></audio><div class="speed" role="group" aria-label="Tốc độ phát">${[0.75,1,1.25].map(r=>`<button type="button" data-rate="${r}" class="${r===1?'on':''}">${r}×</button>`).join('')}</div><small>Nghe bao nhiêu lần cũng được. Audioscript sẽ mở khi bạn làm đúng hết.</small></div>`:''}
       ${gr.image?`<img class="grp-img" src="${esc(gr.image)}" alt="">`:''}
-      ${gr.layout&&!['tf'].includes(gr.layout)?layoutHtml(gr,gi):`<ol class="items">${gr.items.map((_,ii)=>`<li class="item" data-g="${gi}" data-i="${ii}"></li>`).join('')}</ol>`}
+      ${gr.layout&&!['tf','ab','clk'].includes(gr.layout)?layoutHtml(gr,gi):`<ol class="items">${gr.items.map((_,ii)=>`<li class="item" data-g="${gi}" data-i="${ii}"></li>`).join('')}</ol>`}
       ${gr.script?`<details class="script" hidden><summary>Xem Audioscript</summary>${gr.script.map(x=>{const m=x.match(/^([A-Z][a-z]+):\s(.*)$/);return m?`<p><b>${esc(m[1])}:</b> ${esc(m[2])}</p>`:`<p>${esc(x)}</p>`}).join('')}</details>`:''}
     </section>`).join('')}
     <div class="panel-foot"><small>Điểm lần nộp đầu cao nhất: <b id="ss-best" class="tnum">${best0==null?'chưa có':best0+'%'}</b></small><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="redo" type="button">Làm lại từ đầu</button><button class="btn submit-btn" type="button">Nộp bài</button></div></div>`;
@@ -3885,7 +3935,7 @@ function renderSection(g,i,n,sec,groups){
     const c = gr.type==='blank' ? blankItem(li,it,refresh) : (gr.type==='mcq'||gr.type==='err') ? mcqItem(li,it,gr.shuffle,refresh,gr.type==='err') : freeItem(li,it,gr.type,refresh);
     c.li=li; ctrls.push(c);
   });
-  groups.forEach((gr,gi)=>{ if(gr.layout&&!['tf','readtf'].includes(gr.layout)) ctrls.push(...layoutBind(gr,gi,refresh)) });
+  groups.forEach((gr,gi)=>{ if(gr.layout&&!['tf','readtf','ab','clk'].includes(gr.layout)) ctrls.push(...layoutBind(gr,gi,refresh)) });
   const submit=()=>{
     const open=ctrls.filter(c=>!c.locked), empty=open.filter(c=>!c.answered());
     if(empty.length){
@@ -3924,7 +3974,7 @@ function renderSection(g,i,n,sec,groups){
 }
 function mcqItem(li,it,shuf,onChange,letters){
   const opts = shuf ? shuffle(it.opts) : it.opts;
-  li.innerHTML = `<p class="iq">${blankify(it.q,letters)}</p><div class="mc">${opts.map((o,k)=>`<button class="opt" type="button" data-o="${esc(o)}">${o.length>1?`<span class="k">${'ABCD'[k]}</span>`:''}<span class="ot">${fmtQ(o)}</span></button>`).join('')}</div><div class="feedback" aria-live="polite"></div>`;
+  li.innerHTML = `<p class="iq">${blankify(it.q,letters)}</p><div class="mc">${opts.map((o,k)=>`<button class="opt" type="button" data-o="${esc(o)}">${o.length>1?`<span class="k" data-l="${'ABCD'[k]}">${'ABCD'[k]}</span>`:''}<span class="ot">${fmtQ(o)}</span></button>`).join('')}</div><div class="feedback" aria-live="polite"></div>`;
   const btns=[...li.querySelectorAll('.opt')], fb=li.querySelector('.feedback'); let sel=null;
   const c={ locked:false, answered:()=>sel!==null,
     grade(){ const ok=sel===it.a; li.classList.remove('need');
