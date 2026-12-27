@@ -888,6 +888,10 @@ assets/l4u3/thu-4.webp|What day is it today?|It's Thursday./It is Thursday./Toda
 assets/l4u3/thu-5.webp|What day is it today?|It's Friday./It is Friday./Today is Friday.|
 assets/l4u3/thu-6.webp|What day is it today?|It's Saturday./It is Saturday./Today is Saturday.|
 assets/l4u3/thu-7.webp|What day is it today?|It's Sunday./It is Sunday./Today is Sunday.|
+assets/l4u3/lam-1.webp|What do you do on Mondays?|I study at school.|
+assets/l4u3/lam-2.webp|What do you do on Wednesdays?|I go to school.|
+assets/l4u3/lam-3.webp|What do you do on Saturdays?|I do housework./I do the housework.|
+assets/l4u3/lam-4.webp|What do you do on Sundays?|I listen to music.|
 === Luyện tập 2
 ## Từ vựng
 # blank Viết từ tiếng Anh có nghĩa sau.
@@ -3206,6 +3210,7 @@ const spellNums = t => String(t).replace(/\b(\d{1,2})[:.](\d{2})\b/g,(m,h,mi)=>n
 function ansScore(said, t){ said=spellNums(said); t=spellNums(t); const a=pron(said), b=pron(t), sc=similarity(said,t), key=norm(t).split(' ').pop();
   if(a&&b&&a!==b) return Math.min(sc,40);
   if(key && !norm(said).replace(/ /g,'').includes(key)) return Math.min(sc,40);
+  const vb=(norm(t).match(/^i (\w+)/)||[])[1]; if(vb && vb!=='am' && !norm(said).split(' ').includes(vb)) return Math.min(sc,40);
   const NUMS=new Set([...NUM20,'twenty','thirty','forty','fifty']), sw=new Set(norm(said).split(' '));
   if(norm(t).split(' ').some(w=>NUMS.has(w)&&!sw.has(w))) return Math.min(sc,40);
   return sc }
