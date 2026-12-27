@@ -496,6 +496,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .spk-body .btn svg{width:18px;height:18px;flex:none}
 .spk-tip{margin:0;color:var(--navy-2)}.spk-hint{background:var(--sand-soft);border-radius:10px;padding:10px 14px}
 @media (max-width:760px){.spk-card{grid-template-columns:minmax(0,1fr)}}
+.intro-cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .intro-guide{font-size:17px;margin:14px 0}
 .intro-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .intro-card{position:relative;padding:0;border:3px solid transparent;border-radius:16px;background:none;cursor:pointer;overflow:hidden}
@@ -506,7 +507,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .intro-frame h4{margin:0 0 6px}.intro-frame p{margin:8px 0;font-size:17px;line-height:1.9}
 .gap{display:inline-block;width:110px;border-bottom:2px solid var(--navy);vertical-align:-2px}.gap.s{width:44px}
 .intro-checks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}.intro-checks .ok{color:#2b6b41}.intro-checks .no{color:#b23b4a}
-@media (max-width:760px){.intro-cards{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.intro-cards,.intro-cards.two{grid-template-columns:minmax(0,1fr)}}
 .g-rich{max-width:860px}
 .g-rich h3{font-size:22px;margin-top:6px}
 .g-rich h3:not(:first-child){margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
@@ -849,6 +850,10 @@ What time do you go to ___? – At nine o'clock.|bed|Đáp án: bed.
 I go to ___ at seven o'clock.|school|Đáp án: school.
 I get ___ at six o'clock.|up|Đáp án: up.
 5:45 → It's five ___.|forty-five/forty five|Đáp án: forty-five.
+## Luyện nói
+# routine Chọn 1 tranh và kể thời gian biểu một ngày.
+assets/l4u2/tgb-1.webp|Tom|6:15|6:30|7:00|9:30
+assets/l4u2/tgb-2.webp|Mai|6:15|6:30|7:00|9:30
 </script>
 <script type="text/x-starlet" data-unit="4-2">
 @sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
@@ -2888,6 +2893,7 @@ function parsePractice(txt){
     if(grp.type==='mcq'||grp.type==='err'){ const k=p.findIndex((x,j)=>j>1&&/^\d$/.test(x)); const opts=p.slice(1,k); grp.items.push({q:p[0], opts, a:opts[+p[k]], ex:p[k+1]||''}) }
     else if(grp.type==='fill') grp.items.push({q:p[0], ans:p[1].split('/').map(x=>x.trim()), ex:p[2]||''});
     else if(grp.type==='blank') grp.items.push({q:p[0], ans:p[1].split('/').map(x=>x.trim()), ex:p[2]||''});
+    else if(grp.type==='routine') grp.items.push({img:p[0], name:p[1], times:p.slice(2,6)});
     else if(grp.type==='intro') grp.items.push({img:p[0], name:p[1], pr:p[2], age:p[3], country:p[4]});
     else if(grp.type==='speak') grp.items.push({img:p[0], q:p[1], ans:p[2].split('/').map(x=>x.trim()), ex:p[3]||''});
     else if(grp.type==='rewrite') grp.items.push({q:p[0], start:p[1], ans:p[2].split('/').map(x=>x.trim()), ex:p[3]||''});
@@ -3373,6 +3379,59 @@ function renderIntro(g,i,n,sec,gr){
   show();
 }
 
+/* ===== NÓI THỜI GIAN BIỂU: chọn 1 tranh rồi kể ===== */
+const ROUTINE_ACTS=[['get up','thức dậy'],['breakfast','ăn sáng'],['go to school','đi học'],['go to bed','đi ngủ']];
+function timeOk(seg, hm){ const [h,m]=hm.split(':').map(Number), w=' '+seg+' ';
+  const hourOk = w.includes(' '+numWord(h)+' ') || (m>30 && w.includes(' '+numWord(h%12+1)+' '));
+  const minOk = m===0 ? true : m===15 ? (w.includes(' fifteen ')||w.includes(' quarter ')) : m===30 ? (w.includes(' thirty ')||w.includes(' half ')) : m===45 ? (w.includes(' forty five ')||w.includes(' quarter ')) : w.includes(' '+numWord(m)+' ');
+  return hourOk && minOk }
+function gradeRoutine(said, times){
+  const t=norm(spellNums(said)).replace(/\bbed time\b/,'bedtime');
+  const keys=['get up','breakfast','school','bed'], pos=keys.map(k=>t.indexOf(k));
+  const checks=[];
+  ROUTINE_ACTS.forEach((a,k)=>{ const p=pos[k]; let end=t.length; pos.forEach(q=>{ if(q>p && q<end) end=q });
+    const seg=p<0?'':t.slice(p,end);
+    checks.push([`Nói giờ ${a[1]} (${a[0]})`, p>=0], [`Giờ ${a[1]} đúng: ${times[k]}`, p>=0 && timeOk(seg, times[k])]) });
+  checks.push(['Hỏi lại bạn: What about you?', /\bwhat about you\b/.test(t)]);
+  const ok=checks.filter(c=>c[1]).length; let score=Math.round(ok/checks.length*100);
+  if(checks.some((c,k)=>k<8 && !c[1])) score=Math.min(score,40);
+  return {score, checks};
+}
+function renderRoutine(g,i,n,sec,gr){
+  const P=$('#panel'), items=gr.items; let pick=-1;
+  const fmt=hm=>{ const [h,m]=hm.split(':').map(Number); return numWord(h)+' '+(m?numWord(m).replace(' ','-'):"o'clock") };
+  const show=()=>{
+    const done=(secBest(g,i,n,sec)||0)>SPEAK_PASS;
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition, canRec=!!DICT||(!!SR&&!SR_BLOCKED);
+    P.innerHTML=`<div class="card sec-score"><div><b>${esc(sec)}</b><small>${esc(gr.title)}</small></div><span class="pct tnum">${pick<0?'Chưa chọn tranh':'Đã chọn tranh '+(pick+1)}</span></div>
+      <p class="intro-guide">Con hãy chọn <b>1 bức tranh</b>, đóng vai bạn nhỏ trong tranh và kể về thời gian biểu một ngày của bạn ấy nhé!</p>
+      <div class="intro-cards two">${items.map((it,k)=>`<button type="button" class="intro-card ${k===pick?'on':''}" data-k="${k}" aria-pressed="${k===pick}"><img src="${esc(it.img)}" alt="Tranh ${k+1}: thời gian biểu của ${esc(it.name)}">${k===pick?'<span class="intro-no">✓</span>':''}</button>`).join('')}</div>
+      ${done?'':`<div class="intro-frame"><h4>Cấu trúc nói</h4><p>I get up at <span class="gap"></span>. I have breakfast at <span class="gap"></span>. I go to school at <span class="gap"></span>. I go to bed at <span class="gap"></span>. What about you?</p></div>`}
+      <div class="go-actions">${pick<0?`<p class="spk-tip">Bấm vào 1 bức tranh để chọn.</p>`:canRec?`<button class="btn rec" type="button" id="in-rec"><span class="rec-dot"></span><span id="in-lab">Bắt đầu ghi âm</span></button>`:''}
+        ${pick>=0&&!done?`<button class="btn ghost sm" type="button" id="in-model">${ICON.sound} Nghe bài nói mẫu</button>`:''}</div>
+      ${pick>=0&&!canRec?`<div class="go-fallback"><p>Thiết bị này chưa dùng được ghi âm để chấm điểm (cần Chrome hoặc Edge). Hãy nói to rồi tự đánh giá:</p><div class="go-actions"><button class="btn sm" type="button" id="in-yes">Em nói đúng</button><button class="btn ghost sm" type="button" id="in-no">Em nói chưa đúng</button></div></div>`:''}
+      <div class="go-heard" id="in-heard" hidden></div><div class="feedback" id="in-fb" aria-live="polite"></div><ul class="intro-checks" id="in-checks" hidden></ul>`;
+    P.querySelectorAll('.intro-card').forEach(b=>b.onclick=()=>{ try{ DICT?.stop() }catch(e){} pick=+b.dataset.k===pick?-1:+b.dataset.k; sfx('ding'); show() });
+    if(pick<0) return;
+    const T=items[pick].times;
+    const model=`I get up at ${fmt(T[0])}. I have breakfast at ${fmt(T[1])}. I go to school at ${fmt(T[2])}. I go to bed at ${fmt(T[3])}. What about you?`;
+    if($('#in-model')) $('#in-model').onclick=()=>speak(model);
+    const finish=sc=>{ const ok=sc>SPEAK_PASS, fb=$('#in-fb'); saveSec(g,i,n,sec,sc);
+      const dot=document.querySelector(`[data-sec="${sec}"] .dot`); if(dot&&ok) dot.classList.add('on');
+      const pc=practicePct(g,i,n); $('#lt-bar').style.width=pc+'%'; $('#lt-pct').textContent=pc+'%';
+      if(ok){ fb.className='feedback ok'; fb.textContent=`Đạt ${sc}%. Con kể rất tốt!`;
+        celebrate({sticker:sc===100?'reo-mung':'like', sound:sc===100?'fanfare':'done', confetti:sc===100, title:'Con nói giỏi quá!', msg:`Bài nói đạt <b>${sc}%</b>. Lần sau con hãy thử nói mà không cần cấu trúc mẫu nhé!`, primary:{label:'Nói lại không cần mẫu', onClick:()=>{ pick=-1; show() }}, secondary:exitTo(g)}) }
+      else { sfx('bad'); fb.className='feedback no'; fb.textContent=`Đạt ${sc}%. Con xem các ý còn thiếu bên dưới rồi nói lại nhé.` } };
+    if(canRec) recLong($('#in-rec'), $('#in-lab'), $('#in-heard'), $('#in-fb'), said=>{
+      if(!said){ const fb=$('#in-fb'); fb.className='feedback no'; fb.textContent='Web chưa nghe thấy gì. Bấm Ghi âm và nói rõ hơn nhé.'; return }
+      const r=gradeRoutine(said, T), ul=$('#in-checks'), heard=$('#in-heard'); heard.hidden=false; heard.innerHTML=`Web nghe được: <b>“${esc(said)}”</b> · Điểm: <b class="tnum">${r.score}%</b>`;
+      ul.hidden=false; ul.innerHTML=r.checks.map(c=>`<li class="${c[1]?'ok':'no'}">${c[1]?'✓':'✗'} ${esc(c[0])}</li>`).join('');
+      finish(r.score) }, show);
+    else { $('#in-yes').onclick=()=>finish(100); $('#in-no').onclick=()=>{ speak(model); finish(0) } }
+  };
+  show();
+}
+
 let secTab = null;
 function viewPractice(g,i,n){
   const u=DATA[g]?.[i]; if(!u||!isPU(g,i)) return viewHome();
@@ -3405,6 +3464,7 @@ function viewPractice(g,i,n){
   if(groups[0]?.type==='go') return renderGo(g,i,n,groups[0].items);
   if(groups[0]?.type==='speak') return renderSpeak(g,i,n,secTab,groups[0]);
   if(groups[0]?.type==='intro') return renderIntro(g,i,n,secTab,groups[0]);
+  if(groups[0]?.type==='routine') return renderRoutine(g,i,n,secTab,groups[0]);
   renderSection(g,i,n,secTab,groups);
 }
 
