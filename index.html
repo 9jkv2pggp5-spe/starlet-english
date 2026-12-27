@@ -590,6 +590,51 @@ details.script p{margin-top:8px;max-width:75ch}
 .rv-ans{margin-top:8px}
 @media (max-width:640px){.rv-head{flex-direction:column;align-items:flex-start;background:var(--blue)}.rv-head img{width:80px;height:80px}.review-card{flex-wrap:wrap}.review-card .btn{width:100%}}
 .audio-box:has(+ details.script){position:static}
+.lay-tf .item .opt .k{display:none}
+.lay-tf .item{padding-left:70px}.lay-tf .item::before{width:40px;height:40px;border-radius:50%;background:#0f9488;color:#fff;top:50%;transform:translateY(-50%);font-size:17px;left:16px}
+.grp[class*="lay-"] .grp-t{font-style:normal;font-size:22px;font-weight:800;color:var(--navy);padding:16px 22px;border-radius:18px;background:#fdeba9}
+.lay-tf .item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px}
+.lay-tf .item .iq{margin:0;font-size:18px}
+.lay-tf .item .mc{display:flex;gap:14px;margin:0;grid-template-columns:none}
+.lay-tf .item .opt{min-width:96px;justify-content:center;border-radius:999px;padding:9px 20px;font-weight:700;font-size:17px;background:#eaf4fe;border:2px solid #b9d6f2;color:#1b6fc0}
+.lay-tf .item .opt.sel{background:#1b6fc0;color:#fff;border-color:#1b6fc0}
+.lay-tf .item .feedback,.lay-tf .item .expl{grid-column:1/-1}
+.mt-board{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18% ;margin-top:14px}
+.mt-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mt-lines line{stroke:#1b6fc0;stroke-width:4;stroke-linecap:round}.mt-lines line.ok{stroke:#1e9e6a}.mt-lines line.bad{stroke:#d9534f;stroke-dasharray:8 6}
+.mt-col{display:flex;flex-direction:column;gap:14px}
+.mt-row{display:flex;align-items:center;gap:12px;min-height:76px;border-radius:16px}
+.mt-name{flex:1;min-height:64px;border-radius:16px;border:2px solid #b9d6f2;background:#e3f1fb;font:inherit;font-size:22px;font-weight:800;color:var(--navy);cursor:pointer}
+.mt-name.on{border-color:var(--navy);box-shadow:0 0 0 3px #f5c84b}.mt-name:disabled{cursor:default}
+.mt-row.is-ok .mt-name{border-color:#1e9e6a;background:#e6f6ee}.mt-row.is-bad .mt-name{border-color:#d9534f;background:#fdeceb}.mt-row.need .mt-name{border-color:#f5c84b}
+.mt-dot{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.mt-dot.n{background:#1b6fc0}.mt-dot.l{background:#0f9488}
+.mt-flag{flex:1;min-height:64px;padding:6px;border:2px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;display:grid;place-items:center}
+.mt-flag img{height:58px;width:auto;max-width:100%;border:1px solid #ddd}.mt-flag:hover{border-color:var(--navy)}
+.mt-tip{font-size:13px;color:var(--navy-2);margin-top:10px}
+.lay-tblwrap{overflow-x:auto;margin-top:12px}
+.lay-tbl{width:100%;border-collapse:separate;border-spacing:0;border:2px solid #a9dcd6;border-radius:14px;overflow:hidden;background:#fff}
+.lay-tbl th,.lay-tbl td{border-right:1px solid #cde9e5;border-bottom:1px solid #cde9e5;padding:12px 14px;text-align:center}
+.lay-tbl thead th{background:#e1f5f2;color:#0f8a7e;font-size:18px}.lay-tbl tbody th{font-size:18px}
+.lay-tbl tr>*:last-child{border-right:0}.lay-tbl tbody tr:last-child>*{border-bottom:0}
+.lay-tbl.data td{font-size:17px}
+.lay-in{font:inherit;font-size:17px;border:0;border-bottom:2px solid #6b7c93;background:transparent;padding:3px 4px;text-align:center;color:var(--navy);max-width:100%}
+.lay-in:focus{outline:0;border-bottom-color:#1b6fc0;background:#f2f8ff}
+.lay-in.good{border-bottom-color:#1e9e6a;color:#157a52;font-weight:700}.lay-in.bad{border-bottom-color:#d9534f;color:#c0392b}
+.lay-box{display:inline-flex;align-items:center;gap:4px;border-radius:8px}.lay-box.need .lay-in{border-bottom-color:#f5c84b;background:#fff7d6}
+.lay-fb{font-weight:800;font-size:15px;min-width:.8em}.lay-fb.ok{color:#1e9e6a}.lay-fb.no{color:#d9534f}
+.lay-two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.lay-cards{list-style:none;counter-reset:cd;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.lay-card{counter-increment:cd;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 62px}
+.lay-card::before{content:counter(cd);position:absolute;left:12px;top:12px;width:38px;height:38px;border-radius:50%;background:#1b6fc0;color:#fff;display:grid;place-items:center;font-weight:800}
+.lay-card h4{font-size:17px;margin:2px 0 4px}.lay-card p{line-height:2.1;font-size:17px;margin:0}
+.lay-pics{list-style:none;counter-reset:pc;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.lay-pics li{counter-increment:pc;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px 8px 70px}
+.lay-pics li::before{content:counter(pc);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:#1b6fc0;color:#fff;display:grid;place-items:center;font-weight:800}
+.lay-pics img{width:200px;border-radius:8px}
+.lay-line.ex{display:block;border-bottom:2px solid #6b7c93;padding:4px;color:#d14b3c;font-weight:800;font-size:20px}
+.lay-box.wide{display:flex}.lay-box.wide .lay-in{flex:1;text-align:left;font-size:19px}
+@media (max-width:820px){.lay-two{grid-template-columns:minmax(0,1fr)}.lay-pics li{grid-template-columns:minmax(0,1fr);padding-left:66px}.lay-pics img{width:160px}.lay-tf .item{grid-template-columns:minmax(0,1fr)}.lay-tf .item .mc{margin-top:8px}.mt-name{font-size:17px}.mt-board{gap:12%}}
 .grp-img{display:block;max-width:300px;width:100%;margin:12px 0;border-radius:12px;border:1px solid var(--line);background:#fff}
 .passage{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:16px 20px;margin-top:12px;max-height:360px;overflow:auto}
 .passage h4{font-size:17px;margin-bottom:6px}
@@ -784,6 +829,7 @@ Mary is from Britain. ___ is from Britain.|He|She|I|1|Đáp án đúng: She.
 ___ is Tom from? – He's from America.|When|Where|What|1|Đáp án đúng: Where.
 ## Nghe
 # mcq Exercise 1: Listen and circle TRUE or FALSE. (Track 3)
+@layout tf
 @audio assets/audio/l4u1-track3.mp3
 @script Hi! My name's Trang. I'm ten years old. I'm from Viet Nam.
 @script These are my friends.
@@ -796,9 +842,10 @@ Lucy is from Singapore.|True|False|1|"This is Lucy. She's from Britain." → Luc
 Jack and David are from Australia.|True|False|0|"They're from Australia." → Đúng.
 Linh is from Japan.|True|False|1|"She's from Viet Nam, too." → Linh đến từ Việt Nam.
 They are all good friends at school.|True|False|0|"We are all good friends at school." → Đúng.
-# mcq Exercise 2: Listen and match where they come from. Chọn chữ cái (A–E) của lá cờ đúng. (Track 4)
+# mcq Exercise 2: Listen and match where they come from. (Track 4)
 @audio assets/audio/l4u1-track4.mp3
-@image assets/l4u1/co-ABCDE.webp
+@layout match
+@pics assets/l4u1/flag-a.webp, assets/l4u1/flag-b.webp, assets/l4u1/flag-c.webp, assets/l4u1/flag-d.webp, assets/l4u1/flag-e.webp
 @script One. Hello. My name's Mimi. I'm from Japan.
 @script Two. Hi. I'm Kim. I'm from Thailand.
 @script Three. Hello. My name's Jane. I'm from America.
@@ -810,24 +857,32 @@ Jane|A|B|C|D|E|2|"I'm from America." → cờ Mỹ (C).
 Jack|A|B|C|D|E|4|"I'm from Singapore." → cờ Xinh-ga-po (E).
 Quang|A|B|C|D|E|0|"I'm from Viet Nam." → cờ Việt Nam (A).
 ## Đọc và viết
-# fill Exercise 4: Look at the table and complete. Nhìn bảng rồi điền vào chỗ trống.
-@image assets/l4u1/bang-ex4.webp
-**Minh:** Hello, my name is Minh. I am from ____.|Vietnam/Viet Nam|Bảng: Minh – Vietnam.
-**Minh:** I am ____ years old.|eight/8|Bảng: Minh – eight tuổi.
-**Minh:** I'm in class ____.|3A|Bảng: Minh học lớp 3A.
-**Lan:** Hello, my name is Lan. I am from ____.|Japan|Bảng: Lan – Japan.
-**Lan:** I am ____ years old.|eight/8|Bảng: Lan – eight tuổi.
-**Lan:** I'm in class ____.|3C|Bảng: Lan học lớp 3C.
-**Lucy:** Hello, my name is Lucy. I am from ____.|America|Bảng: Lucy – America.
-**Lucy:** I am ____ years old.|seven/7|Bảng: Lucy – seven tuổi.
-**Lucy:** I'm in class ____.|2B|Bảng: Lucy học lớp 2B.
-**Linh:** Hello, my name is Linh. I am from ____.|Singapore|Bảng: Linh – Singapore.
-**Linh:** I am ____ years old.|ten/10|Bảng: Linh – ten tuổi.
-**Linh:** I'm in class ____.|5F|Bảng: Linh học lớp 5F.
-**Trang:** Hello, my name is Trang. I am from ____.|Thailand|Bảng: Trang – Thailand.
-**Trang:** I am ____ years old.|nine/9|Bảng: Trang – nine tuổi.
-**Trang:** I'm in class ____.|4G|Bảng: Trang học lớp 4G.
-# fill Exercise 5: Look and complete these sentences. Nhìn tranh, viết câu: He/She is from + tên nước. Ví dụ (tranh 1): He is from Australia.
+# fill Exercise 4: Look at the table and complete.
+@layout cards
+@table Name|Country|Age|Class
+@table Minh|Vietnam|eight|3A
+@table Lan|Japan|eight|3C
+@table Lucy|America|seven|2B
+@table Linh|Singapore|ten|5F
+@table Trang|Thailand|nine|4G
+**Minh: Hello, my name is Minh.**>>I am from (1) ____.|Vietnam/Viet Nam|Bảng: Minh – Vietnam.
+I am (2) ____ years old.|eight/8|Bảng: Minh – eight.
+//I'm in class ____.|3A|Bảng: Minh – lớp 3A.
+**Lan: Hello, my name is Lan.**>>I am from (1) ____.|Japan|Bảng: Lan – Japan.
+I am (2) ____ years old.|eight/8|Bảng: Lan – eight.
+//I'm in class ____.|3C|Bảng: Lan – lớp 3C.
+**Lucy: Hello, my name is Lucy.**>>I am from (1) ____.|America|Bảng: Lucy – America.
+I am (2) ____ years old.|seven/7|Bảng: Lucy – seven.
+//I'm in class ____.|2B|Bảng: Lucy – lớp 2B.
+**Linh: Hello, my name is Linh.**>>I am from (1) ____.|Singapore|Bảng: Linh – Singapore.
+I am (2) ____ years old.|ten/10|Bảng: Linh – ten.
+//I'm in class ____.|5F|Bảng: Linh – lớp 5F.
+**Trang: Hello, my name is Trang.**>>I am from (1) ____.|Thailand|Bảng: Trang – Thailand.
+I am (2) ____ years old.|nine/9|Bảng: Trang – nine.
+//I'm in class ____.|4G|Bảng: Trang – lớp 4G.
+# fill Exercise 5: Look and complete these sentences.
+@layout pics
+@example He is from Australia.|assets/l4u1/ex5-1.webp
 [img:assets/l4u1/ex5-2.webp] ____|She is from France.|Bạn gái, cờ Pháp, tháp Eiffel → She is from France.
 [img:assets/l4u1/ex5-3.webp] ____|He is from Britain.|Bạn trai, cờ Anh, tháp Big Ben → He is from Britain.
 [img:assets/l4u1/ex5-4.webp] ____|She is from Malaysia.|Bạn gái, cờ Ma-lay-xi-a, tháp đôi Petronas → She is from Malaysia.
@@ -862,22 +917,23 @@ I'm ___ Thailand.|from|Đáp án: from.
 Where ___ Linh from? – She's from Viet Nam.|is|Đáp án: is.
 – Where are you from? – I'm from ___. (nước Anh)|Britain|Đáp án: Britain.
 ## Nghe
-# fill Exercise 3: Listen to Track 3 again and complete the table. Viết tuổi bằng số (ví dụ 9) và tên nước. (Track 5)
+# fill Exercise 3: Listen to Track 3 again and complete the table. (Track 5)
 @audio assets/audio/l4u1-track5.mp3
+@layout table
 @script Hi! My name's Trang. I'm ten years old. I'm from Viet Nam.
 @script These are my friends.
 @script This is Lucy. She's nine years old. She's from Britain.
 @script And these are Jack and David. They're eleven years old. They're from Australia.
 @script This is Linh. She's ten years old. She's from Viet Nam, too.
 @script We are all good friends at school.
-Trang – Age (tuổi):|10/ten|"I'm ten years old."
-Trang – Country (nước):|Viet Nam/Vietnam|"I'm from Viet Nam."
-Lucy – Age (tuổi):|9/nine|"She's nine years old."
-Lucy – Country (nước):|Britain|"She's from Britain."
-Jack and David – Age (tuổi):|11/eleven|"They're eleven years old."
-Jack and David – Country (nước):|Australia|"They're from Australia."
-Linh – Age (tuổi):|10/ten|"She's ten years old."
-Linh – Country (nước):|Viet Nam/Vietnam|"She's from Viet Nam, too."
+Trang|Age|10/ten|"I'm ten years old."
+Trang|Country|Viet Nam/Vietnam|"I'm from Viet Nam."
+Lucy|Age|9/nine|"She's nine years old."
+Lucy|Country|Britain|"She's from Britain."
+Jack and David|Age|11/eleven|"They're eleven years old."
+Jack and David|Country|Australia|"They're from Australia."
+Linh|Age|10/ten|"She's ten years old."
+Linh|Country|Viet Nam/Vietnam|"She's from Viet Nam, too."
 ## Luyện nói
 # intro Chọn 2 bạn và giới thiệu về mình cùng hai bạn ấy.
 assets/l4u1/the-1.webp|Alex|he|9|Singapore
@@ -2994,10 +3050,15 @@ function parsePractice(txt){
     if(l.startsWith('# ')){ const m=l.slice(2).match(/^(\w+)\s+(.*)$/); grp={type:m[1], title:m[2], items:[]}; cur.sections[sec].push(grp); return }
     if(l.startsWith('@audio ')){ grp.audio=l.slice(7).trim(); return }
     if(l.startsWith('@image ')){ grp.image=l.slice(7).trim(); return }
+    if(l.startsWith('@layout ')){ grp.layout=l.slice(8).trim(); return }
+    if(l.startsWith('@pics ')){ grp.pics=l.slice(6).split(',').map(x=>x.trim()); return }
+    if(l.startsWith('@table ')){ (grp.table=grp.table||[]).push(l.slice(7).split('|').map(x=>x.trim())); return }
+    if(l.startsWith('@example ')){ grp.example=l.slice(9).split('|').map(x=>x.trim()); return }
     if(l.startsWith('@passage ')){ (grp.passage=grp.passage||[]).push(l.slice(9).trim()); return }
     if(l.startsWith('@script ')){ (grp.script=grp.script||[]).push(l.slice(8).trim()); return }
     const p=l.split('|').map(x=>x.trim());
     if(grp.type==='mcq'||grp.type==='err'){ const k=p.findIndex((x,j)=>j>1&&/^\d$/.test(x)); const opts=p.slice(1,k); grp.items.push({q:p[0], opts, a:opts[+p[k]], ex:p[k+1]||''}) }
+    else if(grp.type==='fill'&&grp.layout==='table') grp.items.push({q:p[0]+'|'+p[1], ans:p[2].split('/').map(x=>x.trim()), ex:p[3]||''});
     else if(grp.type==='fill') grp.items.push({q:p[0], ans:p[1].split('/').map(x=>x.trim()), ex:p[2]||''});
     else if(grp.type==='blank') grp.items.push({q:p[0], ans:p[1].split('/').map(x=>x.trim()), ex:p[2]||''});
     else if(grp.type==='week'){ grp.acts=grp.acts||{}; grp.acts[p[0]]={label:p[1], say:p[2], vi:p[3], key:p[4].split(',').map(x=>x.trim()), boy:p[5], girl:p[6]}; grp.items.push(p[0]) }
@@ -3685,15 +3746,81 @@ const tok = s => s.trim().split(/\s+/).filter(Boolean).map(w=>({raw:w, n:w.toLow
 const fmtQ = (q,letters) => { let k=0; return esc(q).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\s*\/\/\s*/g,'<br>').replace(/\[img:([\w\/.\-]+)\]/g,(_,src)=>`<span class="q-img"><img src="${src}" alt="Hình minh họa"></span>`).replace(/\{([^}]+)\}/g,(_,x)=>letters?`<u class="ul">${x}<sup>${'ABCD'[k++]||''}</sup></u>`:`<u class="ul">${x}</u>`) };
 const blankify = (q,letters) => fmtQ(q,letters).replace(/_{2,}/g,'<u>&nbsp;</u>');
 
+/* ===== BỐ CỤC BÀI TẬP GIỐNG SÁCH: tf, match, table, cards, pics ===== */
+const nrm = v => tok(v).map(t=>t.n).join(' ');
+function inlineCtrl(box, inp, it, onChange){ /* ô điền ngắn, chấm từng chữ khi gõ */
+  const alts=it.ans.map(nrm); const fb=box.querySelector('.lay-fb');
+  const paint=()=>{ const v=nrm(inp.value); const full=alts.includes(v), pre=!v||alts.some(a=>a.startsWith(v));
+    inp.classList.toggle('good',full); inp.classList.toggle('bad',!!v&&!pre) };
+  const c={ locked:false, li:box, answered:()=>!!nrm(inp.value),
+    grade(){ const ok=alts.includes(nrm(inp.value)); box.classList.remove('need');
+      if(ok){ c.locked=true; inp.disabled=true; box.classList.remove('is-bad'); box.classList.add('is-ok'); inp.classList.add('good'); inp.classList.remove('bad') }
+      else { box.classList.add('is-bad'); inp.classList.add('bad') }
+      if(fb){ fb.className='lay-fb '+(ok?'ok':'no'); fb.textContent=ok?'✓':'✗'; if(!ok&&it.ex) fb.title=it.ex }
+      return ok } };
+  inp.addEventListener('input',()=>{ sfx('key'); paint(); box.classList.remove('need','is-bad'); if(fb){ fb.textContent=''; fb.className='lay-fb' } onChange() });
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const all=[...document.querySelectorAll('#panel input:not(:disabled)')]; const nx=all[all.indexOf(inp)+1]; if(nx) nx.focus() } });
+  return c;
+}
+const inp1 = (w,lab) => `<input class="lay-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(lab)}" style="width:${w}em">`;
+function layoutHtml(gr,gi){
+  const L=gr.layout;
+  if(L==='match'){
+    return `<div class="mt-board" data-g="${gi}"><svg class="mt-lines" aria-hidden="true"></svg>
+      <div class="mt-col">${gr.items.map((it,k)=>`<div class="mt-row"><button type="button" class="mt-name" data-k="${k}">${esc(it.q)}</button><span class="mt-dot n">${k+1}</span></div>`).join('')}</div>
+      <div class="mt-col r">${gr.items[0].opts.map((o,k)=>`<div class="mt-row"><span class="mt-dot l">${esc(o)}</span><button type="button" class="mt-flag" data-o="${esc(o)}"><img src="${esc(gr.pics[k])}" alt="Lá cờ ${esc(o)}"></button></div>`).join('')}</div></div>
+      <p class="mt-tip">Bấm vào tên bạn, rồi bấm vào lá cờ để nối. Bấm lại tên để nối lại.</p><div class="mt-fb feedback" aria-live="polite"></div>`;
+  }
+  if(L==='table'){ const rows=[], cols=[]; gr.items.forEach((it,k)=>{ const [r,c]=it.q.split('|'); if(!rows.includes(r)) rows.push(r); if(!cols.includes(c)) cols.push(c) });
+    return `<div class="lay-tblwrap"><table class="lay-tbl"><thead><tr><th>Name</th>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r)}</th>${cols.map(c=>{ const k=gr.items.findIndex(it=>it.q===r+'|'+c); return `<td><span class="lay-box" data-g="${gi}" data-i="${k}">${inp1(9,r+' – '+c)}<span class="lay-fb"></span></span></td>` }).join('')}</tr>`).join('')}</tbody></table></div>`; }
+  if(L==='cards'){ let html='', open=false;
+    gr.items.forEach((it,k)=>{ let q=it.q; const m=q.match(/^(.*?)>>(.*)$/);
+      if(m){ if(open) html+='</p></div></li>'; html+=`<li class="lay-card"><div><h4>${fmtQ(m[1])}</h4><p>`; open=true; q=m[2] }
+      const w=Math.max(...it.ans.map(a=>a.length))*0.6+3;
+      html+=fmtQ(q).replace(/^\s*<br>/,'<br>').replace(/_{2,}/,`<span class="lay-box" data-g="${gi}" data-i="${k}">${inp1(Math.min(w,11),'Chỗ trống')}<span class="lay-fb"></span></span>`)+' ' });
+    if(open) html+='</p></div></li>';
+    const t=gr.table;
+    return `<div class="lay-two">${t?`<div class="lay-tblwrap"><table class="lay-tbl data"><thead><tr>${t[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r=>`<tr>${r.map((c,j)=>j?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}<ol class="lay-cards">${html}</ol></div>`; }
+  if(L==='pics'){
+    return `<ol class="lay-pics">${gr.example?`<li class="ex"><span class="lay-line ex">${esc(gr.example[0])}</span><img src="${esc(gr.example[1])}" alt=""></li>`:''}${gr.items.map((it,k)=>{ const m=it.q.match(/\[img:([^\]]+)\]/);
+      return `<li><span class="lay-box wide" data-g="${gi}" data-i="${k}">${inp1(20,'Câu '+(k+2))}<span class="lay-fb"></span></span>${m?`<img src="${esc(m[1])}" alt="Tranh ${k+2}">`:''}</li>` }).join('')}</ol>`; }
+  return '';
+}
+function layoutBind(gr,gi,refresh){
+  const P=$('#panel'), out=[];
+  if(gr.layout==='match'){
+    const board=P.querySelector(`.mt-board[data-g="${gi}"]`), svg=board.querySelector('.mt-lines'), fbx=board.parentNode.querySelector('.mt-fb');
+    const links={}, ctr={}; let pick=null;
+    const pt=(el,side)=>{ const b=board.getBoundingClientRect(), r=el.getBoundingClientRect(); return [side==='r'?r.right-b.left:r.left-b.left, r.top+r.height/2-b.top] };
+    const draw=()=>{ const b=board.getBoundingClientRect(); svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);
+      svg.innerHTML=Object.entries(links).map(([k,o])=>{ const a=pt(board.querySelectorAll('.mt-dot.n')[k],'r'), z=pt(board.querySelector(`.mt-flag[data-o="${o}"]`).previousElementSibling,'l');
+        return `<line x1="${a[0]}" y1="${a[1]}" x2="${z[0]}" y2="${z[1]}" class="${ctr[k].state||''}"/>` }).join('') };
+    const names=[...board.querySelectorAll('.mt-name')];
+    gr.items.forEach((it,k)=>{ const row=names[k].parentNode;
+      const c=ctr[k]={ locked:false, li:row, state:'', answered:()=>links[k]!=null,
+        grade(){ const ok=links[k]===it.a; row.classList.remove('need'); c.state=ok?'ok':'bad'; if(ok){ c.locked=true; names[k].disabled=true; row.classList.add('is-ok') } else row.classList.add('is-bad'); draw(); return ok } };
+      out.push(c) });
+    const sel=k=>{ pick=k; names.forEach((n,j)=>n.classList.toggle('on',j===k)) };
+    names.forEach((n,k)=>n.onclick=()=>{ if(ctr[k].locked) return; if(links[k]!=null){ delete links[k]; ctr[k].state=''; names[k].parentNode.classList.remove('is-bad') } sel(k); draw(); refresh() });
+    board.querySelectorAll('.mt-flag').forEach(f=>f.onclick=()=>{ if(pick==null){ fbx.className='mt-fb feedback no'; fbx.textContent='Con hãy bấm vào tên bạn trước nhé.'; return }
+      fbx.textContent=''; links[pick]=f.dataset.o; ctr[pick].state=''; names[pick].parentNode.classList.remove('need','is-bad'); sfx('ding');
+      const nx=gr.items.findIndex((_,j)=>links[j]==null&&!ctr[j].locked); sel(nx<0?null:nx); draw(); refresh() });
+    addEventListener('resize',draw); setTimeout(draw,50); board.querySelectorAll('img').forEach(im=>im.onload=draw);
+    return out;
+  }
+  P.querySelectorAll(`.lay-box[data-g="${gi}"]`).forEach(box=>{ const it=gr.items[+box.dataset.i]; out.push(inlineCtrl(box, box.querySelector('input'), it, refresh)) });
+  return out;
+}
+
 function renderSection(g,i,n,sec,groups){
   const total=groups.reduce((a,gr)=>a+gr.items.length,0); let tries=0, firstScore=null;
   const best0=secBest(g,i,n,sec);
   $('#panel').innerHTML = `
     <div class="card sec-score"><div><b>${esc(sec)}</b><small id="ss-txt">Đã làm 0/${total} câu</small></div><div class="bar gold"><i id="ss-bar" style="width:0%"></i></div><span class="pct tnum" id="ss-pct">0/${total}</span><button class="btn sm gold submit-btn" type="button">Nộp bài</button></div>
-    ${groups.map((gr,gi)=>`<section class="grp"><h3 class="grp-t">${esc(gr.title)}</h3>
+    ${groups.map((gr,gi)=>`<section class="grp ${gr.layout?'lay-'+gr.layout:''}"><h3 class="grp-t">${esc(gr.title)}</h3>
       ${gr.audio?`<div class="audio-box"><audio controls preload="metadata" src="${esc(gr.audio)}"></audio><div class="speed" role="group" aria-label="Tốc độ phát">${[0.75,1,1.25].map(r=>`<button type="button" data-rate="${r}" class="${r===1?'on':''}">${r}×</button>`).join('')}</div><small>Nghe bao nhiêu lần cũng được. Audioscript sẽ mở khi bạn làm đúng hết.</small></div>`:''}
       ${gr.image?`<img class="grp-img" src="${esc(gr.image)}" alt="">`:''}
-      <ol class="items">${gr.items.map((_,ii)=>`<li class="item" data-g="${gi}" data-i="${ii}"></li>`).join('')}</ol>
+      ${gr.layout&&gr.layout!=='tf'?layoutHtml(gr,gi):`<ol class="items">${gr.items.map((_,ii)=>`<li class="item" data-g="${gi}" data-i="${ii}"></li>`).join('')}</ol>`}
       ${gr.script?`<details class="script" hidden><summary>Xem Audioscript</summary>${gr.script.map(x=>{const m=x.match(/^([A-Z][a-z]+):\s(.*)$/);return m?`<p><b>${esc(m[1])}:</b> ${esc(m[2])}</p>`:`<p>${esc(x)}</p>`}).join('')}</details>`:''}
     </section>`).join('')}
     <div class="panel-foot"><small>Điểm lần nộp đầu cao nhất: <b id="ss-best" class="tnum">${best0==null?'chưa có':best0+'%'}</b></small><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="redo" type="button">Làm lại từ đầu</button><button class="btn submit-btn" type="button">Nộp bài</button></div></div>`;
@@ -3704,6 +3831,7 @@ function renderSection(g,i,n,sec,groups){
     const c = gr.type==='blank' ? blankItem(li,it,refresh) : (gr.type==='mcq'||gr.type==='err') ? mcqItem(li,it,gr.shuffle,refresh,gr.type==='err') : freeItem(li,it,gr.type,refresh);
     c.li=li; ctrls.push(c);
   });
+  groups.forEach((gr,gi)=>{ if(gr.layout&&gr.layout!=='tf') ctrls.push(...layoutBind(gr,gi,refresh)) });
   const submit=()=>{
     const open=ctrls.filter(c=>!c.locked), empty=open.filter(c=>!c.answered());
     if(empty.length){
