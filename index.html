@@ -936,7 +936,7 @@ school|go to school|go to school|Đi học (go to school)|school|assets/l4u3/wk-
 housework|do housework|do housework|Làm việc nhà (do housework)|housework|assets/l4u3/wk-b-housework.webp|assets/l4u3/wk-g-housework.webp
 tv|watch TV|watch TV|Xem ti vi (watch TV)|tv,watch|assets/l4u3/wk-b-tv.webp|assets/l4u3/wk-g-tv.webp
 music|listen to music|listen to music|Nghe nhạc (listen to music)|music|assets/l4u3/wk-b-music.webp|assets/l4u3/wk-g-music.webp
-friends|visit my friends|visit my friends|Đi thăm bạn (visit my friends)|visit,friend|assets/l4u3/wk-b-door.webp|assets/l4u3/wk-g-door.webp
+home|stay at home|stay at home|Ở nhà (stay at home)|stay,home|assets/l4u3/wk-b-door.webp|assets/l4u3/wk-g-door.webp
 </script>
 <script type="text/x-starlet" data-unit="4-3">
 @sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
@@ -3506,6 +3506,7 @@ function renderWeek(g,i,n,sec,gr){
   const P=$('#panel'), acts=gr.acts;
   let st; try{ st=JSON.parse(localStorage.getItem(WEEK_KEY+(me?.name||''))||'null') }catch(e){}
   if(!st || !Array.isArray(st.tab) || st.tab.length!==7) st={name:'', sex:'', tab:Array(7).fill(null)};
+  st.tab=st.tab.map(a=>a&&acts[a]?a:null);
   const save=()=>{ try{ localStorage.setItem(WEEK_KEY+(me?.name||''), JSON.stringify(st)) }catch(e){} };
   let picked=null;
   const imgOf=k=>acts[k][st.sex==='girl'?'girl':'boy'];
