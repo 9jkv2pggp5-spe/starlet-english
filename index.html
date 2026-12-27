@@ -592,6 +592,33 @@ details.script p{margin-top:8px;max-width:75ch}
 .audio-box:has(+ details.script){position:static}
 .lay-tf .item .opt .k{display:none}
 .lay-ab .items{gap:6px}
+.lay-clkw{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:cw}
+.lay-clkw li{counter-increment:cw;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lay-clkw li::before{content:counter(cw);position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#1b6fc0;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;z-index:1}
+.lay-clkw img{width:min(210px,80%);height:auto;border:0;margin:0}
+.lay-clkw .lay-line.ex{color:#d14b3c;font-weight:800;font-size:22px;text-align:center;border-bottom:2px solid #5b6b80;width:90%;padding-bottom:2px}
+.lay-clkw .lay-box{width:90%}.lay-clkw .lay-in{width:100%!important;text-align:center;font-size:20px}
+.lay-clkw.draw svg{width:100%;height:auto;touch-action:none;cursor:pointer;display:block}
+.lay-clkw.draw .hh{stroke:#19244e;stroke-width:7;stroke-linecap:round}
+.lay-clkw.draw .mh{stroke:#e0484c;stroke-width:4.5;stroke-linecap:round}
+.lay-clkw.draw .ring{fill:none;stroke:transparent;stroke-width:5}
+.lay-clkw.draw li.is-ok .ring{stroke:#22a55a}.lay-clkw.draw li.is-bad .ring{stroke:#e06666;stroke-dasharray:8 6}
+.lay-clkw.draw li.need{outline:3px solid #f5c84b}
+.dw-lab{display:block;width:100%;text-align:center;background:#e3f5ef;color:#0f7d6e;font-weight:800;font-size:22px;border-radius:12px;padding:6px}
+.lay-clkw.draw .lay-fb{font-size:14px;font-weight:700;min-height:1em}.lay-clkw.draw .lay-fb.no{color:#d14b3c}.lay-clkw.draw .lay-fb.ok{color:#22a55a}
+.lay-tbl.qa td{text-align:left;padding:12px 16px;font-size:17px}.lay-tbl.qa td.c0{color:#1b6fc0;font-weight:800;text-align:center;width:60px}.lay-tbl.qa td.c2{color:#0f9488;font-weight:800;text-align:center;width:70px}
+.ya{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:14px;font-size:18px}.ya-i{font-weight:800;white-space:nowrap}.ya .lay-in{text-align:center;font-size:18px}
+.lay-lines.sm p{font-size:17px;margin:4px 0 6px}
+.lay-abcd .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lay-abcd .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 66px;margin:0}
+.lay-abcd .item::before{width:40px;height:40px;border-radius:50%;background:#1b6fc0;color:#fff;left:14px;top:12px;font-size:17px}
+.lay-abcd .item .iq{font-weight:800;font-size:18px;margin:6px 0 8px}
+.lay-abcd .item .mc{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+.lay-abcd .item .opt{background:none;border:2px solid transparent;border-radius:999px;padding:4px 10px;font-size:17px;justify-content:flex-start;box-shadow:none}
+.lay-abcd .item .opt{min-height:0;gap:6px}.lay-abcd .item .opt .k{display:inline;background:none;width:auto;height:auto;color:var(--navy);font-size:17px;font-weight:600}.lay-abcd .item .opt .k::after{content:'.'}
+.lay-abcd .item .opt.sel{border-color:var(--navy);background:#fff6d6}.lay-abcd .item .opt.right{border-color:#22a55a;background:#e6f6ee}.lay-abcd .item .opt.wrong{border-color:#e06666;background:#fdeceb}
+@media (max-width:900px){.lay-clkw{grid-template-columns:repeat(2,minmax(0,1fr))}.lay-abcd .items{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.lay-clkw{grid-template-columns:minmax(0,1fr)}}
 .lay-clk .item{border:3px solid #22a55a;border-radius:6px;background:#fff;padding:12px 12px 12px 84px}
 .lay-clk .item::before{width:56px;height:56px;border-radius:50%;background:#c9ecc9;border:3px solid #22a55a;color:var(--navy);font-size:24px;left:12px;top:50%;transform:translateY(-50%)}
 .lay-clk .item .iq{display:none}
@@ -1011,7 +1038,7 @@ assets/l4u1/the-2.webp|Lucy|she|9|Britain
 assets/l4u1/the-3.webp|Mary|she|9|America
 </script>
 <script type="text/x-starlet" data-unit="4-1">
-@sections Gõ; Từ vựng; Ngữ pháp; Nghe; Luyện nói
+@sections Gõ; Từ vựng; Ngữ pháp; Nghe; Đọc và viết; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -1047,6 +1074,42 @@ I have breakfast at ________.|6:15 a.m.|6:30 a.m.|1|"I have breakfast at six thi
 I study from 7:30 to 10:30 and then I have lunch at ________.|11:00|12:00|0|"...and then I have lunch at eleven o'clock." → 11:00.
 After school, I ________ and play basketball with my brothers.|walk home|go home|0|"After school, I walk home and play basketball..." → walk home.
 I do my homework at ______ then ______ or read books for 30 minutes.|8 o'clock / play games|8 o'clock / watch TV|1|"I do my homework at eight o'clock. Then I watch TV or read books..." → watch TV.
+## Đọc và viết
+# fill Exercise 3: Write the time.
+@layout clockw
+@example eight o'clock|assets/l4u2/vt-1.webp
+[img:assets/l4u2/vt-2.webp] ____|two thirty/half past two/2:30|Kim dài chỉ số 6 (30 phút), kim ngắn giữa số 2 và 3 → two thirty.
+[img:assets/l4u2/vt-3.webp] ____|seven o'clock/7 o'clock/seven/7:00|Kim dài chỉ số 12, kim ngắn chỉ số 7 → seven o'clock.
+[img:assets/l4u2/vt-4.webp] ____|five o'clock/5 o'clock/five/5:00|Kim dài chỉ số 12, kim ngắn chỉ số 5 → five o'clock.
+[img:assets/l4u2/vt-5.webp] ____|seven forty-five/seven forty five/a quarter to eight/quarter to eight/7:45|Kim dài chỉ số 9 (45 phút), kim ngắn gần số 8 → seven forty-five.
+[img:assets/l4u2/vt-6.webp] ____|ten o'clock/10 o'clock/ten/10:00|Kim dài chỉ số 12, kim ngắn chỉ số 10 → ten o'clock.
+# fill Exercise 4: Read and draw the time.
+@layout draw
+@table assets/l4u2/ve-1.webp|202|182|60
+@table assets/l4u2/ve-2.webp|202|175|64
+@table assets/l4u2/ve-3.webp|198|178|69
+@table assets/l4u2/ve-4.webp|200|190|62
+@table assets/l4u2/ve-5.webp|198|181|70
+@table assets/l4u2/ve-6.webp|202|140|73
+six thirty|6:30|Kim dài chỉ số 6, kim ngắn ở giữa số 6 và 7.
+ten o'clock|10:00|Kim dài chỉ số 12, kim ngắn chỉ số 10.
+seven fifteen|7:15|Kim dài chỉ số 3, kim ngắn ở số 7 (hơi lệch về số 8).
+four forty-five|4:45|Kim dài chỉ số 9, kim ngắn gần số 5.
+eleven o'clock|11:00|Kim dài chỉ số 12, kim ngắn chỉ số 11.
+nine fifteen|9:15|Kim dài chỉ số 3, kim ngắn ở số 9 (hơi lệch về số 10).
+# fill Exercise 5: Read and match.
+@layout tblans
+@table No.|Question|Opt.|Answer
+@table 1|What time is it?|A|It's 6 o'clock.
+@table 2|What time do you go to school?|B|Yes, he does.
+@table 3|What time does she go to bed?|C|I go to school at 6:30.
+@table 4|What time do they have dinner?|D|They have dinner at 7:00.
+@table 5|Does he get up at 5 p.m.?|E|She goes to bed at 9:30.
+1|A|"What time is it?" → "It's 6 o'clock."
+2|C|"What time do you go to school?" → "I go to school at 6:30."
+3|E|"What time does she go to bed?" → "She goes to bed at 9:30."
+4|D|"What time do they have dinner?" → "They have dinner at 7:00."
+5|B|"Does he get up at 5 p.m.?" → "Yes, he does."
 ## Luyện nói
 # speak Nhìn đồng hồ, nghe cô giáo hỏi rồi ghi âm câu trả lời.
 assets/l4u2/gio-1.webp|What time is it?|It's six o'clock./It is six o'clock.|
@@ -1091,6 +1154,37 @@ Câu 2|[img:assets/l4u2/dh-2a.webp]|[img:assets/l4u2/dh-2b.webp]|[img:assets/l4u
 Câu 3|[img:assets/l4u2/dh-3a.webp]|[img:assets/l4u2/dh-3b.webp]|[img:assets/l4u2/dh-3c.webp]|1|"It's four o'clock." → 4:00.
 Câu 4|[img:assets/l4u2/dh-4a.webp]|[img:assets/l4u2/dh-4b.webp]|[img:assets/l4u2/dh-4c.webp]|0|"I have lunch at one thirty." → 1:30.
 Câu 5|[img:assets/l4u2/dh-5a.webp]|[img:assets/l4u2/dh-5b.webp]|[img:assets/l4u2/dh-5c.webp]|2|"I get up at six o'clock." → 6:00.
+## Đọc và viết
+# mcq Exercise 6: Circle the correct answer.
+@layout abcd
+What time is it?|It's five o'clock.|five time|It ten|It's fiveteen.|0|Trả lời giờ: It's + giờ.
+What time ____ it?|are|is|on|at|1|What time is it?
+What time is it? - It ____ 9 o'clock.|are|under|is|behind|2|It is 9 o'clock.
+What ____ do you get up?|have|look|time|do|2|What time do you get up?
+What time ____ you have lunch?|do|does|he|she|0|Chủ ngữ you → dùng do.
+I have dinner ____ 6:30.|on|at|o'clock|in|1|Trước giờ dùng at.
+What time ____ she go to bed?|do|on|in|does|3|Chủ ngữ she → dùng does.
+____ time do you have lunch?|When|How|Who|What|3|What time…? = Mấy giờ…?
+I have ____ at 11 o'clock.|dinner|meals|lunch|go to bed|2|11 giờ trưa → have lunch.
+She always gets ____ at 6 o'clock.|gets|up|ups|have|1|get up = thức dậy → gets up.
+# fill Exercise 7: Reorder the words to make the sentences.
+@layout lines
+breakfast / Anna / at / has / 7 o'clock|Anna has breakfast at 7 o'clock./Anna has breakfast at seven o'clock.|Anna has breakfast at 7 o'clock.
+you / What / go / do / time / school / to|What time do you go to school?|What time do you go to school?
+up / does / he / time / What / get|What time does he get up?|What time does he get up?
+time / is / What / it|What time is it?|What time is it?
+homework / Lisa / at / does / 7:30 / her|Lisa does her homework at 7:30./Lisa does her homework at seven thirty.|Lisa does her homework at 7:30.
+football / Peter / at / plays / 5 o'clock|Peter plays football at 5 o'clock./Peter plays football at five o'clock.|Peter plays football at 5 o'clock.
+Linh / lunch / eleven o'clock / has / at|Linh has lunch at eleven o'clock./Linh has lunch at 11 o'clock.|Linh has lunch at eleven o'clock.
+# fill Exercise 8: Read and answer the questions.
+@layout readans
+@passage My name is Linh and this is my mom and my dad. Every day, in the morning, I get up at six o'clock. My mom and dad get up at 5:30. I have breakfast with my family at 6, then I go to school at 7 o'clock. My mom goes to work at 7:15. My dad goes to work at 7:15, too. I go to school by bike. My mom and dad go to work by motorbike. I go home at 5 o'clock. My mom goes home at 5:30 and cooks dinner. We have dinner at 6:30 p.m. I go to bed at 9:30. My parents go to bed at 10:30.
+What time does Linh get up?|She gets up at six o'clock./She gets up at 6 o'clock./She gets up at six./She gets up at 6./She gets up at 6:00./Linh gets up at six o'clock./Linh gets up at 6 o'clock./Linh gets up at six./Linh gets up at 6./Linh gets up at 6:00./At six o'clock./At 6 o'clock./At six./At 6./At 6:00.|She gets up at six o'clock.
+What time does Linh's father get up?|He gets up at 5:30./He gets up at five thirty./He gets up at half past five./Her father gets up at 5:30./Her father gets up at five thirty./Her father gets up at half past five./Linh's father gets up at 5:30./Linh's father gets up at five thirty./Linh's father gets up at half past five./Her dad gets up at 5:30./Her dad gets up at five thirty./Her dad gets up at half past five./Linh's dad gets up at 5:30./Linh's dad gets up at five thirty./Linh's dad gets up at half past five./At 5:30./At five thirty./At half past five.|He gets up at 5:30.
+What time does Linh have breakfast?|She has breakfast at 6./She has breakfast at six./She has breakfast at six o'clock./She has breakfast at 6 o'clock./She has breakfast at 6:00./Linh has breakfast at 6./Linh has breakfast at six./Linh has breakfast at six o'clock./Linh has breakfast at 6 o'clock./Linh has breakfast at 6:00./At 6./At six./At six o'clock./At 6 o'clock./At 6:00.|She has breakfast at 6.
+What time does Linh's mother go to work?|She goes to work at 7:15./She goes to work at seven fifteen./She goes to work at a quarter past seven./She goes to work at quarter past seven./Her mother goes to work at 7:15./Her mother goes to work at seven fifteen./Her mother goes to work at a quarter past seven./Her mother goes to work at quarter past seven./Linh's mother goes to work at 7:15./Linh's mother goes to work at seven fifteen./Linh's mother goes to work at a quarter past seven./Linh's mother goes to work at quarter past seven./Her mom goes to work at 7:15./Her mom goes to work at seven fifteen./Her mom goes to work at a quarter past seven./Her mom goes to work at quarter past seven./Linh's mom goes to work at 7:15./Linh's mom goes to work at seven fifteen./Linh's mom goes to work at a quarter past seven./Linh's mom goes to work at quarter past seven./At 7:15./At seven fifteen./At a quarter past seven./At quarter past seven.|She goes to work at 7:15.
+What time does Linh go to bed?|She goes to bed at 9:30./She goes to bed at nine thirty./She goes to bed at half past nine./Linh goes to bed at 9:30./Linh goes to bed at nine thirty./Linh goes to bed at half past nine./At 9:30./At nine thirty./At half past nine.|She goes to bed at 9:30.
+What time does her mother go to bed?|She goes to bed at 10:30./She goes to bed at ten thirty./She goes to bed at half past ten./Her mother goes to bed at 10:30./Her mother goes to bed at ten thirty./Her mother goes to bed at half past ten./Linh's mother goes to bed at 10:30./Linh's mother goes to bed at ten thirty./Linh's mother goes to bed at half past ten./Her mom goes to bed at 10:30./Her mom goes to bed at ten thirty./Her mom goes to bed at half past ten./Linh's mom goes to bed at 10:30./Linh's mom goes to bed at ten thirty./Linh's mom goes to bed at half past ten./At 10:30./At ten thirty./At half past ten.|She goes to bed at 10:30.
 ## Luyện nói
 # routine Chọn 1 tranh và kể thời gian biểu một ngày.
 assets/l4u2/tgb-1.webp|Tom|6:15|6:30|7:00|9:30
@@ -3885,6 +3979,17 @@ function layoutHtml(gr,gi){
     return `<ol class="lay-lines ${L==='lines2'?'two':''}">${gr.items.map((it,k)=>`<li><p>${fmtQ(it.q)}</p><span class="lay-box wide" data-g="${gi}" data-i="${k}">${inp1(20,'Câu '+(k+1))}<span class="lay-fb"></span></span></li>`).join('')}</ol>`; }
   if(L==='readtf'){
     return `<div class="lay-two rd">${passageHtml(gr)}<div><h4 class="rd-sub">${esc(gr.sub||'')}</h4><div class="rd-head"><span class="t">TRUE</span><span class="f">FALSE</span></div><ol class="items">${gr.items.map((_,ii)=>`<li class="item" data-g="${gi}" data-i="${ii}"></li>`).join('')}</ol></div></div>`; }
+  if(L==='clockw'){
+    return `<ol class="lay-clkw">${gr.example?`<li class="ex"><img src="${esc(gr.example[1])}" alt="Đồng hồ mẫu"><span class="lay-line ex">${esc(gr.example[0])}</span></li>`:''}${gr.items.map((it,k)=>{ const m=it.q.match(/\[img:([^\]]+)\]/);
+      return `<li>${m?`<img src="${esc(m[1])}" alt="Đồng hồ ${k+2}">`:''}<span class="lay-box wide" data-g="${gi}" data-i="${k}">${inp1(12,'Giờ đồng hồ '+(k+2))}<span class="lay-fb"></span></span></li>` }).join('')}</ol>`; }
+  if(L==='draw'){
+    return `<p class="mt-tip">Kéo <b>kim ngắn</b> (kim giờ – gần tâm) và <b>kim dài</b> (kim phút – ra mép mặt số) để chỉ đúng giờ.</p><ol class="lay-clkw draw">${gr.items.map((it,k)=>{ const [im,cx,cy,r]=gr.table[k];
+      return `<li class="dw" data-g="${gi}" data-i="${k}"><svg viewBox="0 0 400 295" role="img" aria-label="Đồng hồ ${k+1}: ${esc(it.q)}"><image href="${esc(im)}" width="400" height="295"/><circle class="ring" cx="${cx}" cy="${cy}" r="${+r+4}"/><line class="hh" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r*0.5}"/><line class="mh" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r*0.8}"/><circle cx="${cx}" cy="${cy}" r="5" fill="#19244e"/></svg><span class="dw-lab">${esc(it.q)}</span><span class="lay-fb"></span></li>` }).join('')}</ol>`; }
+  if(L==='tblans'){ const t=gr.table;
+    return `<div class="lay-tblwrap"><table class="lay-tbl data qa"><thead><tr>${t[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r=>`<tr>${r.map((c,j)=>`<td class="c${j}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="ya"><b>Your answer:</b>${gr.items.map((it,k)=>`<span class="ya-i">${esc(it.q)} - <span class="lay-box" data-g="${gi}" data-i="${k}">${inp1(3,'Câu '+it.q)}<span class="lay-fb"></span></span></span>`).join('')}</div>`; }
+  if(L==='readans'){
+    return `<div class="lay-two rd">${passageHtml(gr)}<ol class="lay-lines sm">${gr.items.map((it,k)=>`<li><p>${fmtQ(it.q)}</p><span class="lay-box wide" data-g="${gi}" data-i="${k}">${inp1(20,'Câu '+(k+1))}<span class="lay-fb"></span></span></li>`).join('')}</ol></div>`; }
   if(L==='pics'){
     return `<ol class="lay-pics">${gr.example?`<li class="ex"><span class="lay-line ex">${esc(gr.example[0])}</span><img src="${esc(gr.example[1])}" alt=""></li>`:''}${gr.items.map((it,k)=>{ const m=it.q.match(/\[img:([^\]]+)\]/);
       return `<li><span class="lay-box wide" data-g="${gi}" data-i="${k}">${inp1(20,'Câu '+(k+2))}<span class="lay-fb"></span></span>${m?`<img src="${esc(m[1])}" alt="Tranh ${k+2}">`:''}</li>` }).join('')}</ol>`; }
@@ -3912,6 +4017,28 @@ function layoutBind(gr,gi,refresh){
     addEventListener('resize',draw); setTimeout(draw,50); board.querySelectorAll('img').forEach(im=>im.onload=draw);
     return out;
   }
+  if(gr.layout==='draw'){
+    P.querySelectorAll(`.dw[data-g="${gi}"]`).forEach(li=>{ const k=+li.dataset.i, it=gr.items[k], [,cx,cy,r]=gr.table[k].map(Number);
+      const svg=li.querySelector('svg'), hh=li.querySelector('.hh'), mh=li.querySelector('.mh'), fb=li.querySelector('.lay-fb');
+      let H=0, M=0, touched=false, drag=null; /* H: 0..23 nửa giờ, M: 0..11 bước 5 phút */
+      const put=()=>{ const ah=H*Math.PI/12, am=M*Math.PI/6;
+        hh.setAttribute('x2',cx+Math.sin(ah)*r*0.5); hh.setAttribute('y2',cy-Math.cos(ah)*r*0.5);
+        mh.setAttribute('x2',cx+Math.sin(am)*r*0.8); mh.setAttribute('y2',cy-Math.cos(am)*r*0.8) };
+      const pt=e=>{ const b=svg.getBoundingClientRect(), x=(e.clientX-b.left)*400/b.width-cx, y=(e.clientY-b.top)*295/b.height-cy; return [x,y] };
+      const ang=([x,y])=>((Math.atan2(x,-y)/(2*Math.PI))+1)%1;
+      const mv=e=>{ if(!drag) return; const a=ang(pt(e)); if(drag==='h') H=Math.round(a*24)%24; else M=Math.round(a*12)%12; touched=true; li.classList.remove('need','is-bad'); fb.textContent=''; fb.className='lay-fb'; put(); refresh() };
+      svg.addEventListener('pointerdown',e=>{ if(c.locked) return; const p=pt(e), d=Math.hypot(...p); if(d>r*1.25) return; e.preventDefault();
+        drag = d<r*0.55 ? 'h' : 'm'; svg.setPointerCapture(e.pointerId); mv(e) });
+      svg.addEventListener('pointermove',mv); const up=()=>{ if(drag) sfx('key'); drag=null }; svg.addEventListener('pointerup',up); svg.addEventListener('pointercancel',up);
+      const [th,tm]=it.ans[0].split(':').map(Number);
+      const c={ locked:false, li, answered:()=>touched,
+        grade(){ const mOk=M*5===tm, hb=(th%12)*2, okH= tm===0 ? H===hb : [hb,hb+1,(hb+2)%24].slice(0, tm>=45?3:2).includes(H);
+          const ok=mOk&&okH; li.classList.remove('need');
+          if(ok){ c.locked=true; li.classList.remove('is-bad'); li.classList.add('is-ok') } else li.classList.add('is-bad');
+          fb.className='lay-fb '+(ok?'ok':'no'); fb.textContent=ok?'✓':(!mOk?'Xem lại kim dài (phút)':'Xem lại kim ngắn (giờ)'); return ok } };
+      put(); out.push(c) });
+    return out;
+  }
   P.querySelectorAll(`.lay-box[data-g="${gi}"]`).forEach(box=>{ const it=gr.items[+box.dataset.i]; out.push(inlineCtrl(box, box.querySelector('input'), it, refresh)) });
   return out;
 }
@@ -3924,7 +4051,7 @@ function renderSection(g,i,n,sec,groups){
     ${groups.map((gr,gi)=>`<section class="grp ${gr.layout?'lay-'+gr.layout:''}"><h3 class="grp-t">${esc(gr.title)}</h3>
       ${gr.audio?`<div class="audio-box"><audio controls preload="metadata" src="${esc(gr.audio)}"></audio><div class="speed" role="group" aria-label="Tốc độ phát">${[0.75,1,1.25].map(r=>`<button type="button" data-rate="${r}" class="${r===1?'on':''}">${r}×</button>`).join('')}</div><small>Nghe bao nhiêu lần cũng được. Audioscript sẽ mở khi bạn làm đúng hết.</small></div>`:''}
       ${gr.image?`<img class="grp-img" src="${esc(gr.image)}" alt="">`:''}
-      ${gr.layout&&!['tf','ab','clk'].includes(gr.layout)?layoutHtml(gr,gi):`<ol class="items">${gr.items.map((_,ii)=>`<li class="item" data-g="${gi}" data-i="${ii}"></li>`).join('')}</ol>`}
+      ${gr.layout&&!['tf','ab','clk','abcd'].includes(gr.layout)?layoutHtml(gr,gi):`<ol class="items">${gr.items.map((_,ii)=>`<li class="item" data-g="${gi}" data-i="${ii}"></li>`).join('')}</ol>`}
       ${gr.script?`<details class="script" hidden><summary>Xem Audioscript</summary>${gr.script.map(x=>{const m=x.match(/^([A-Z][a-z]+):\s(.*)$/);return m?`<p><b>${esc(m[1])}:</b> ${esc(m[2])}</p>`:`<p>${esc(x)}</p>`}).join('')}</details>`:''}
     </section>`).join('')}
     <div class="panel-foot"><small>Điểm lần nộp đầu cao nhất: <b id="ss-best" class="tnum">${best0==null?'chưa có':best0+'%'}</b></small><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="redo" type="button">Làm lại từ đầu</button><button class="btn submit-btn" type="button">Nộp bài</button></div></div>`;
@@ -3935,7 +4062,7 @@ function renderSection(g,i,n,sec,groups){
     const c = gr.type==='blank' ? blankItem(li,it,refresh) : (gr.type==='mcq'||gr.type==='err') ? mcqItem(li,it,gr.shuffle,refresh,gr.type==='err') : freeItem(li,it,gr.type,refresh);
     c.li=li; ctrls.push(c);
   });
-  groups.forEach((gr,gi)=>{ if(gr.layout&&!['tf','readtf','ab','clk'].includes(gr.layout)) ctrls.push(...layoutBind(gr,gi,refresh)) });
+  groups.forEach((gr,gi)=>{ if(gr.layout&&!['tf','readtf','ab','clk','abcd'].includes(gr.layout)) ctrls.push(...layoutBind(gr,gi,refresh)) });
   const submit=()=>{
     const open=ctrls.filter(c=>!c.locked), empty=open.filter(c=>!c.answered());
     if(empty.length){
