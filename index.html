@@ -496,6 +496,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .spk-body .btn svg{width:18px;height:18px;flex:none}
 .spk-tip{margin:0;color:var(--navy-2)}.spk-hint{background:var(--sand-soft);border-radius:10px;padding:10px 14px}
 @media (max-width:760px){.spk-card{grid-template-columns:minmax(0,1fr)}}
+.wk-setup{display:grid;gap:14px;max-width:460px;margin-top:14px}
+.wk-setup label[for]{display:grid;gap:2px;font-size:18px}.wk-setup label[for] span{font-size:14px;color:var(--navy-2)}
+.wk-setup input[type=text]{font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
+.wk-sex{display:flex;gap:12px;border:0;padding:0;margin:0}.wk-sex legend{font-weight:700;margin-bottom:6px}
+.wk-sex label{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:700;font-size:18px}
+.wk-sex label span{font-size:26px}.wk-sex label.on{border-color:var(--navy);box-shadow:0 0 0 3px #f5c84b}.wk-sex input{position:absolute;opacity:0;pointer-events:none}
+.wk-pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.wk-act{padding:6px;border:3px solid transparent;border-radius:14px;background:#fff;cursor:grab;touch-action:none;display:grid;gap:4px;font:inherit;font-size:13px;font-weight:700;color:var(--navy);box-shadow:0 2px 6px rgba(25,36,78,.1)}
+.wk-act img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;pointer-events:none}.wk-act.on{border-color:var(--navy);box-shadow:0 0 0 3px #f5c84b}
+.wk-wrap{overflow-x:auto}.wk-table{width:100%;min-width:620px;border-collapse:collapse;table-layout:fixed;background:#fff}
+.wk-table th,.wk-table td{border:3px solid #19c9d6;padding:4px;text-align:center}.wk-table th{background:#e3fafb;font-size:15px}.wk-table th.wk-title{font-size:22px}
+.wk-cell{width:100%;min-height:104px;border:2px dashed transparent;border-radius:10px;background:none;cursor:pointer;display:grid;place-items:center;gap:2px;font:inherit;font-size:11px;font-weight:700;color:var(--navy);padding:2px}
+.wk-cell i{font-style:normal;font-size:28px;color:#9ccfd6}.wk-cell img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}.wk-cell.over{border-color:var(--navy);background:#fff7d6}
+.wk-ghost{position:fixed;width:84px;height:84px;object-fit:cover;border-radius:12px;pointer-events:none;transform:translate(-50%,-50%);z-index:999;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.wk-model{margin:8px 0 0;color:var(--navy-2)}
+@media (max-width:760px){.wk-pal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .intro-cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .intro-guide{font-size:17px;margin:14px 0}
 .intro-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -914,6 +930,13 @@ I listen to ___ on Saturdays.|music|Đáp án: music.
 What do you do ___ Thursdays? – I study at school.|on|Đáp án: on.
 The day before Sunday is ___.|Saturday|Đáp án: Saturday.
 It's ___ today. (thứ Năm)|Thursday|Đáp án: Thursday.
+## Luyện nói
+# week Làm thời gian biểu một tuần rồi kể cho cô nghe.
+school|go to school|go to school|Đi học (go to school)|school|assets/l4u3/wk-b-school.webp|assets/l4u3/wk-g-school.webp
+housework|do housework|do housework|Làm việc nhà (do housework)|housework|assets/l4u3/wk-b-housework.webp|assets/l4u3/wk-g-housework.webp
+tv|watch TV|watch TV|Xem ti vi (watch TV)|tv,watch|assets/l4u3/wk-b-tv.webp|assets/l4u3/wk-g-tv.webp
+music|listen to music|listen to music|Nghe nhạc (listen to music)|music|assets/l4u3/wk-b-music.webp|assets/l4u3/wk-g-music.webp
+friends|visit my friends|visit my friends|Đi thăm bạn (visit my friends)|visit,friend|assets/l4u3/wk-b-door.webp|assets/l4u3/wk-g-door.webp
 </script>
 <script type="text/x-starlet" data-unit="4-3">
 @sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
@@ -2906,6 +2929,7 @@ function parsePractice(txt){
     if(grp.type==='mcq'||grp.type==='err'){ const k=p.findIndex((x,j)=>j>1&&/^\d$/.test(x)); const opts=p.slice(1,k); grp.items.push({q:p[0], opts, a:opts[+p[k]], ex:p[k+1]||''}) }
     else if(grp.type==='fill') grp.items.push({q:p[0], ans:p[1].split('/').map(x=>x.trim()), ex:p[2]||''});
     else if(grp.type==='blank') grp.items.push({q:p[0], ans:p[1].split('/').map(x=>x.trim()), ex:p[2]||''});
+    else if(grp.type==='week'){ grp.acts=grp.acts||{}; grp.acts[p[0]]={label:p[1], say:p[2], vi:p[3], key:p[4].split(',').map(x=>x.trim()), boy:p[5], girl:p[6]}; grp.items.push(p[0]) }
     else if(grp.type==='routine') grp.items.push({img:p[0], name:p[1], times:p.slice(2,6)});
     else if(grp.type==='intro') grp.items.push({img:p[0], name:p[1], pr:p[2], age:p[3], country:p[4]});
     else if(grp.type==='speak') grp.items.push({img:p[0], q:p[1], ans:p[2].split('/').map(x=>x.trim()), ex:p[3]||''});
@@ -3446,6 +3470,108 @@ function renderRoutine(g,i,n,sec,gr){
   show();
 }
 
+/* ===== THỜI KHÓA BIỂU TUẦN: nhập tên, chọn boy/girl, kéo ảnh vào thứ, rồi nói ===== */
+const WDAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const WEEK_KEY='starlet-week';
+function weekGroups(tab){ /* gom các ngày liền nhau cùng hoạt động: [{act, days:[idx..]}] */
+  const out=[]; tab.forEach((a,d)=>{ if(a==null) return; const last=out[out.length-1];
+    if(last && last.act===a && last.days[last.days.length-1]===d-1) last.days.push(d); else out.push({act:a, days:[d]}) }); return out }
+function weekSentence(g, acts){ const a=acts[g.act].say;
+  if(g.days.length>=2) return `I ${a} from ${WDAYS[g.days[0]]} to ${WDAYS[g.days[g.days.length-1]]}.`;
+  return `On ${WDAYS[g.days[0]]}s, I ${a}.` }
+function playSeq(texts){ let k=0; const next=()=>{ if(k>=texts.length) return; const t=voiceKey(texts[k++]);
+    if(VOICE[t]){ try{ speechSynthesis.cancel() }catch(e){} try{ voiceAudio?.pause() }catch(e){} voiceAudio=new Audio('data:audio/mpeg;base64,'+VOICE[t]); voiceAudio.onended=next; voiceAudio.play().catch(()=>{}) }
+    else { try{ const u=new SpeechSynthesisUtterance(t); u.lang='en-GB'; if(ukVoice) u.voice=ukVoice; u.rate=VOICE_RATE; u.onend=next; speechSynthesis.speak(u) }catch(e){} } };
+  try{ speechSynthesis.cancel() }catch(e){} next() }
+function gradeWeek(said, st, acts){
+  const t=' '+norm(spellNums(said)).replace(/\btelevision\b/g,'tv').replace(/\bt v\b/g,'tv')+' ', nm=norm(st.name);
+  const has=w=>t.includes(' '+w)||t.includes(w+' ');
+  const checks=[[`Giới thiệu tên: I'm ${st.name}`, !!nm && t.includes(' '+nm.split(' ').pop()+' ')]];
+  const groups=weekGroups(st.tab); const byAct={};
+  groups.forEach(g=>{ (byAct[g.act]=byAct[g.act]||[]).push(g) });
+  let core=true;
+  Object.keys(byAct).forEach(k=>{ const A=acts[k];
+    const actOk=A.key.some(w=>t.includes(' '+w+' ')||t.includes(' '+w));
+    const daysOk=byAct[k].every(g=>{ const dn=g.days.map(d=>WDAYS[d].toLowerCase());
+      if(dn.every(d=>t.includes(d))) return true;
+      return g.days.length>=2 && t.includes(dn[0]) && t.includes(dn[dn.length-1]) });
+    const days=byAct[k].map(g=>g.days.length>=2?`${WDAYS[g.days[0]]} – ${WDAYS[g.days[g.days.length-1]]}`:WDAYS[g.days[0]]).join(', ');
+    checks.push([`${A.vi}: ${days}`, actOk && daysOk]); if(!(actOk&&daysOk)) core=false });
+  checks.push(['Hỏi lại bạn: What do you do at the weekend?', /\bwhat do you do at (the )?weekends?\b/.test(t)]);
+  const ok=checks.filter(c=>c[1]).length; let score=Math.round(ok/checks.length*100);
+  if(!core || !checks[0][1]) score=Math.min(score,40);
+  return {score, checks};
+}
+function renderWeek(g,i,n,sec,gr){
+  const P=$('#panel'), acts=gr.acts;
+  let st; try{ st=JSON.parse(localStorage.getItem(WEEK_KEY+(me?.name||''))||'null') }catch(e){}
+  if(!st || !Array.isArray(st.tab) || st.tab.length!==7) st={name:'', sex:'', tab:Array(7).fill(null)};
+  const save=()=>{ try{ localStorage.setItem(WEEK_KEY+(me?.name||''), JSON.stringify(st)) }catch(e){} };
+  let picked=null;
+  const imgOf=k=>acts[k][st.sex==='girl'?'girl':'boy'];
+  const setup=()=>{
+    P.innerHTML=`<div class="card sec-score"><div><b>${esc(sec)}</b><small>${esc(gr.title)}</small></div></div>
+      <form class="card wk-setup" id="wk-form">
+        <label for="wk-name"><b>What's your name?</b> <span>Con hãy nhập tên của mình</span></label>
+        <input id="wk-name" type="text" maxlength="20" autocomplete="off" value="${esc(st.name||'')}" placeholder="Ví dụ: Nam" required>
+        <fieldset class="wk-sex"><legend>Con là</legend>
+          <label class="${st.sex==='boy'?'on':''}"><input type="radio" name="sex" value="boy" ${st.sex==='boy'?'checked':''} required><span>👦</span> Boy</label>
+          <label class="${st.sex==='girl'?'on':''}"><input type="radio" name="sex" value="girl" ${st.sex==='girl'?'checked':''}><span>👧</span> Girl</label>
+        </fieldset>
+        <button class="btn" type="submit">Tiếp tục</button>
+      </form>`;
+    P.querySelectorAll('.wk-sex input').forEach(r=>r.onchange=()=>P.querySelectorAll('.wk-sex label').forEach(l=>l.classList.toggle('on', l.contains(r)&&r.checked)));
+    $('#wk-form').onsubmit=e=>{ e.preventDefault(); const nm=$('#wk-name').value.trim().replace(/\s+/g,' '); const sx=(P.querySelector('.wk-sex input:checked')||{}).value;
+      if(!nm||!sx) return; if(sx!==st.sex) st.tab=Array(7).fill(null); st.name=nm; st.sex=sx; save(); sfx('ding'); show() };
+  };
+  const show=()=>{
+    const done=(secBest(g,i,n,sec)||0)>SPEAK_PASS;
+    const filled=st.tab.filter(x=>x!=null).length;
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition, canRec=!!DICT||(!!SR&&!SR_BLOCKED);
+    const sents=weekGroups(st.tab).map(x=>weekSentence(x,acts));
+    const model=`I'm ${st.name}. ${sents.join(' ')} What do you do at the weekend?`;
+    P.innerHTML=`<div class="card sec-score"><div><b>${esc(sec)}</b><small>${esc(gr.title)}</small></div><button class="btn ghost sm" type="button" id="wk-edit">Đổi tên / Boy – Girl</button></div>
+      <p class="intro-guide">Con hãy <b>kéo ảnh</b> vào từng thứ để làm thời gian biểu một tuần của con (một ảnh có thể dùng nhiều lần). Trên điện thoại, con chạm vào ảnh rồi chạm vào ô thứ. Chạm vào ô đã có ảnh để xoá.</p>
+      <div class="wk-pal" role="listbox" aria-label="Hoạt động">${Object.keys(acts).map(k=>`<button type="button" class="wk-act ${picked===k?'on':''}" data-act="${k}" aria-pressed="${picked===k}"><img src="${esc(imgOf(k))}" alt="" draggable="false"><span>${esc(acts[k].label)}</span></button>`).join('')}</div>
+      <div class="wk-wrap"><table class="wk-table"><thead><tr><th colspan="7" class="wk-title">${esc(st.name)}'s week</th></tr><tr>${WDAYS.map(d=>`<th>${d}</th>`).join('')}</tr></thead>
+        <tbody><tr>${st.tab.map((a,d)=>`<td><button type="button" class="wk-cell ${a?'has':''}" data-day="${d}" aria-label="${WDAYS[d]}${a?': '+esc(acts[a].label):' (trống)'}">${a?`<img src="${esc(imgOf(a))}" alt="" draggable="false"><span>${esc(acts[a].label)}</span>`:'<i>+</i>'}</button></td>`).join('')}</tr></tbody></table></div>
+      ${done?'':`<div class="intro-frame"><h4>Cấu trúc nói</h4><p>I'm <span class="gap"></span>. I go to school <span class="gap"></span>. On <span class="gap"></span>, I <span class="gap"></span>. On <span class="gap"></span>, I <span class="gap"></span>. On <span class="gap"></span>, I <span class="gap"></span>. What do you do at the weekend?</p></div>`}
+      <div class="go-actions">${filled<7?`<p class="spk-tip">Con hãy xếp ảnh cho đủ 7 ngày rồi mới ghi âm nhé (còn ${7-filled} ngày).</p>`:canRec?`<button class="btn rec" type="button" id="in-rec"><span class="rec-dot"></span><span id="in-lab">Bắt đầu ghi âm</span></button>`:''}
+        ${filled===7&&!done?`<button class="btn ghost sm" type="button" id="in-model">${ICON.sound} Nghe bài nói mẫu</button>`:''}</div>
+      ${filled===7&&!done?`<p class="wk-model"><b>Bài mẫu:</b> ${esc(model)}</p>`:''}
+      ${filled===7&&!canRec?`<div class="go-fallback"><p>Thiết bị này chưa dùng được ghi âm để chấm điểm (cần Chrome hoặc Edge). Hãy nói to rồi tự đánh giá:</p><div class="go-actions"><button class="btn sm" type="button" id="in-yes">Em nói đúng</button><button class="btn ghost sm" type="button" id="in-no">Em nói chưa đúng</button></div></div>`:''}
+      <div class="go-heard" id="in-heard" hidden></div><div class="feedback" id="in-fb" aria-live="polite"></div><ul class="intro-checks" id="in-checks" hidden></ul>`;
+    $('#wk-edit').onclick=setup;
+    const put=(d,a)=>{ st.tab[d]=a; save(); sfx('ding'); show() };
+    P.querySelectorAll('.wk-cell').forEach(c=>c.onclick=()=>{ const d=+c.dataset.day; if(picked){ put(d,picked) } else if(st.tab[d]){ put(d,null) } });
+    /* kéo thả bằng pointer (chuột + cảm ứng) */
+    P.querySelectorAll('.wk-act').forEach(b=>b.addEventListener('pointerdown',e=>{
+      const k=b.dataset.act, x0=e.clientX, y0=e.clientY; let ghost=null, over=null;
+      const move=ev=>{ if(!ghost && Math.hypot(ev.clientX-x0,ev.clientY-y0)>8){ ghost=document.createElement('img'); ghost.src=imgOf(k); ghost.className='wk-ghost'; document.body.appendChild(ghost) }
+        if(ghost){ ev.preventDefault(); ghost.style.left=ev.clientX+'px'; ghost.style.top=ev.clientY+'px';
+          const el=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.wk-cell'); if(over!==el){ over?.classList.remove('over'); over=el; over?.classList.add('over') } } };
+      const up=ev=>{ removeEventListener('pointermove',move); removeEventListener('pointerup',up); removeEventListener('pointercancel',up);
+        if(ghost){ ghost.remove(); if(over) put(+over.dataset.day,k) } else { picked=picked===k?null:k; show() } };
+      addEventListener('pointermove',move,{passive:false}); addEventListener('pointerup',up); addEventListener('pointercancel',up);
+    }));
+    if(filled<7) return;
+    if($('#in-model')) $('#in-model').onclick=()=>playSeq([...sents,'What do you do at the weekend?']);
+    const finish=sc=>{ const ok=sc>SPEAK_PASS, fb=$('#in-fb'); saveSec(g,i,n,sec,sc);
+      const dot=document.querySelector(`[data-sec="${sec}"] .dot`); if(dot&&ok) dot.classList.add('on');
+      const pc=practicePct(g,i,n); $('#lt-bar').style.width=pc+'%'; $('#lt-pct').textContent=pc+'%';
+      if(ok){ fb.className='feedback ok'; fb.textContent=`Đạt ${sc}%. Con kể rất tốt!`;
+        celebrate({sticker:sc===100?'reo-mung':'like', sound:sc===100?'fanfare':'done', confetti:sc===100, title:'Con nói giỏi quá!', msg:`Bài nói đạt <b>${sc}%</b>. Lần sau con hãy thử nói mà không cần cấu trúc mẫu nhé!`, primary:{label:'Nói lại không cần mẫu', onClick:()=>show()}, secondary:exitTo(g)}) }
+      else { sfx('bad'); fb.className='feedback no'; fb.textContent=`Đạt ${sc}%. Con xem các ý còn thiếu bên dưới rồi nói lại nhé.` } };
+    if(canRec) recLong($('#in-rec'), $('#in-lab'), $('#in-heard'), $('#in-fb'), said=>{
+      if(!said){ const fb=$('#in-fb'); fb.className='feedback no'; fb.textContent='Web chưa nghe thấy gì. Bấm Ghi âm và nói rõ hơn nhé.'; return }
+      const r=gradeWeek(said, st, acts), ul=$('#in-checks'), heard=$('#in-heard'); heard.hidden=false; heard.innerHTML=`Web nghe được: <b>“${esc(said)}”</b> · Điểm: <b class="tnum">${r.score}%</b>`;
+      ul.hidden=false; ul.innerHTML=r.checks.map(c=>`<li class="${c[1]?'ok':'no'}">${c[1]?'✓':'✗'} ${esc(c[0])}</li>`).join('');
+      finish(r.score) }, show);
+    else { $('#in-yes').onclick=()=>finish(100); $('#in-no').onclick=()=>{ playSeq([...sents,'What do you do at the weekend?']); finish(0) } }
+  };
+  if(!st.name||!st.sex) setup(); else show();
+}
+
 let secTab = null;
 function viewPractice(g,i,n){
   const u=DATA[g]?.[i]; if(!u||!isPU(g,i)) return viewHome();
@@ -3479,6 +3605,7 @@ function viewPractice(g,i,n){
   if(groups[0]?.type==='speak') return renderSpeak(g,i,n,secTab,groups[0]);
   if(groups[0]?.type==='intro') return renderIntro(g,i,n,secTab,groups[0]);
   if(groups[0]?.type==='routine') return renderRoutine(g,i,n,secTab,groups[0]);
+  if(groups[0]?.type==='week') return renderWeek(g,i,n,secTab,groups[0]);
   renderSection(g,i,n,secTab,groups);
 }
 
