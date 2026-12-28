@@ -7841,18 +7841,6 @@ const ltHash = (g,i,n) => isHK(i) ? `review-${g}-${i}-t${n+1}` : `bai-${g}-${i+1
 function hkCard(g,i){ const h=hkAt(g,i); if(!HK_GRADES.includes(+g)||!h) return ''; const n=hkTests(g,h).length;
   return `<a class="review-card" href="#review-${g}-${h}"><img src="${STK('chay-hoc')}" alt=""><span><b>${HK_NAME[h]}</b><small>${[hkVocabPool(g,h,'word').length>=3?'Từ vựng và ngữ pháp: 5 dạng bài':'', n?`${n} bài test`:'Bài test đang cập nhật'].filter(Boolean).join(' · ')} · Ôn tập ${hkRange(g,h)}</small></span><span class="btn sm">Vào ôn tập</span></a>` }
 /* Revision · Từ vựng: nghe giọng đọc và chọn hình đúng (trộn từ các Unit của học kì) */
-/* Âm thanh đúng / sai (tạo bằng Web Audio, không cần file) */
-let SFX_CTX=null;
-function sfx(ok){ try{
-  SFX_CTX=SFX_CTX||new (window.AudioContext||window.webkitAudioContext)(); const c=SFX_CTX; if(c.state==='suspended') c.resume();
-  const t0=c.currentTime+.02, out=c.createGain(); out.gain.value=.5; out.connect(c.destination);
-  const tone=(f,st,d,type='sine',vol=.6,f2)=>{ const o=c.createOscillator(), g=c.createGain(); o.type=type;
-    o.frequency.setValueAtTime(f,t0+st); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t0+st+d);
-    g.gain.setValueAtTime(0,t0+st); g.gain.linearRampToValueAtTime(vol,t0+st+.015); g.gain.exponentialRampToValueAtTime(.001,t0+st+d);
-    o.connect(g); g.connect(out); o.start(t0+st); o.stop(t0+st+d+.05) };
-  if(ok){ tone(784,0,.18,'triangle'); tone(1047,.12,.18,'triangle'); tone(1568,.24,.4,'sine',.5) }   /* ting-ting-ting vui */
-  else { tone(330,0,.22,'square',.18,300); tone(247,.22,.42,'square',.18,180) }                     /* bừ-bừ trầm */
- }catch(e){} }
 const RVV_BG={3:'assets/revision/board3.webp',4:'assets/revision/board4.webp',abc:'assets/revision/board3abc.webp',2:'assets/revision/board2.webp',spell:'assets/revision/board-spell.webp'};
 const RVV_SLOTS={ /* khung bên trong, theo toạ độ ảnh nền 1920×1080 */
   2:[[357,359,908,721],[989,359,1538,721]],
@@ -7929,7 +7917,7 @@ function viewHKVocab(g,h,mode='img'){ const M=RVV_MODES[mode];
       keys.forEach(x=>x.disabled=true); keys[G.opts.indexOf(G.c)].classList.add('ok');
       gap.textContent=G.c; gap.classList.add('ok');
       if(ok) score++; else { wrong.push(q.t); b.classList.add('no') }
-      sfx(ok); setTimeout(()=>speak(w),650);
+      sfx(ok?'ok':'bad'); setTimeout(()=>speak(w),650);
       box.querySelector('.rvv-top .meta .pill:nth-child(2) b').textContent=score;
       setTimeout(()=>{ k++; k<qs.length?showQ():finish() }, ok?1300:2400);
     });
@@ -7949,7 +7937,7 @@ function viewHKVocab(g,h,mode='img'){ const M=RVV_MODES[mode];
     btns.forEach(b=>b.disabled=true);
     const right=btns[q.opts.findIndex(o=>o.w===q.t.w)];
     right.classList.add('ok'); right.insertAdjacentHTML('beforeend',`<span class="mk">✓</span>${mode==='word'?(q.t.img?`<img class="pic" src="${q.t.img}" alt="">`:''):(mode==='read'||mode==='gram')?'':`<span class="cap">${esc(q.t.w)}</span>`}`);
-    sfx(ok); setTimeout(()=>{ if(mode==='read') speak(q.t.w); if(mode==='gram') speak(q.t.s) },650);
+    sfx(ok?'ok':'bad'); setTimeout(()=>{ if(mode==='read') speak(q.t.w); if(mode==='gram') speak(q.t.s) },650);
     if(ok) score++; else { wrong.push(q.t); btns[j].classList.add('no'); btns[j].insertAdjacentHTML('beforeend','<span class="mk">✗</span>');
       btns.forEach((b,n)=>{ if(n!==j&&b!==right) b.classList.add('dim') }) }
     box.querySelector('.rvv-top .meta .pill:nth-child(2) b').textContent=score;
@@ -8809,7 +8797,7 @@ function renderSection(g,i,n,sec,groups){
     $('#ss-txt').textContent = wrong ? `Lần nộp ${tries}: sai ${wrong} câu · Điểm lần đầu ${firstScore}%` : `Hoàn thành sau ${tries} lần nộp · Điểm lần đầu ${firstScore}%`;
     if(wrong){
       const firstBad=ctrls.find(c=>!c.locked);
-      celebrate({sticker:'suy-nghi', sound:'oops', title: right/total>=0.7?'Gần đúng hết rồi!':'Cố lên nào!',
+      celebrate({sticker:'suy-nghi', sound:'bad', title: right/total>=0.7?'Gần đúng hết rồi!':'Cố lên nào!',
         msg:`Bạn đúng <b>${right}/${total}</b> câu. Còn <b>${wrong}</b> câu tô đỏ, cùng sửa lại nhé!`,
         primary:{label:'Sửa câu sai', onClick:()=>firstBad.li.scrollIntoView({block:'center',behavior:'smooth'})}, secondary:exitTo(g)});
     } else {
