@@ -7785,7 +7785,7 @@ document.querySelectorAll('script[type="text/x-starlet-bank"]').forEach(el=>{ tr
 document.querySelectorAll('script[type="text/x-starlet"]').forEach(el=>FILES[el.dataset.unit]=parsePractice(el.textContent));
 document.querySelectorAll('script[type="text/x-starlet-test"]').forEach(el=>{ try{ FILES[el.dataset.test]=parsePractice(el.textContent) }catch(e){} });
 /* Review cuối học kì (Lớp 3, 4, 5): sau Unit 10 và Unit 20, gồm các bài Test */
-const HK_GRADES=[3,4,5], HK_AT={9:'hk1',19:'hk2'}, HK_NAME={hk1:'Review cuối học kì 1', hk2:'Review cuối học kì 2'};
+const HK_GRADES=[3,4,5], HK_AT={9:'hk1',19:'hk2'}, HK_NAME={hk1:'Revision First Semester', hk2:'Revision Second Semester'};
 const isHK = i => typeof i==='string' && /^hk[12]$/.test(i);
 const hkTests = (g,h) => (FILES[g+'-'+h]||[]).filter(t=>Object.keys(t.sections).some(s=>itemCount(t,s)));
 const unitLbl = (g,i) => isHK(i) ? HK_NAME[i] : `Unit ${i+1}`;
