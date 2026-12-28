@@ -215,8 +215,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .unit-no{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:13px;line-height:1.05;text-align:center;flex:none}
 .th .unit-no{background:var(--blue-soft)} .cs .unit-no{background:var(--sand-soft)} .pt .unit-no{background:var(--cream-deep)}
 .unit h3{font-size:18px}
-.unit-cover{display:block;width:100%;aspect-ratio:1640/553;object-fit:cover;border-radius:12px}
-.page-cover{display:block;width:100%;aspect-ratio:1640/553;object-fit:cover;border-radius:16px;margin:4px 0 14px;box-shadow:0 4px 14px rgba(25,36,78,.12)}
+.unit-cover{display:block;width:100%;height:auto;border-radius:12px}
+.page-cover{display:block;width:100%;height:auto;border-radius:16px;margin:4px 0 14px;box-shadow:0 4px 14px rgba(25,36,78,.12)}
 .unit .gram{font-size:13.5px;color:var(--navy-2)}
 .unit .words{display:flex;flex-wrap:wrap;gap:6px}
 .unit .words span{font-size:12.5px;background:var(--cream);border-radius:8px;padding:3px 9px}
@@ -7847,7 +7847,7 @@ function saveSec(g,i,n,sec,score){
 function itemCount(p,sec){ return (p.sections[sec]||[]).reduce((a,gr)=>a+gr.items.length,0) }
 
 /* Ảnh bìa Unit: khoá 'lớp-unit' (unit tính từ 1) */
-const COVERS={'1-1':'assets/covers/1-1.webp'};
+const COVERS={'1-1':'assets/covers/1-1.webp','1-2':'assets/covers/1-2.webp'};
 const coverOf=(g,i)=>COVERS[g+'-'+(i+1)];
 const pageCover=(g,i,u)=>coverOf(g,i)?`<img class="page-cover" src="${coverOf(g,i)}" alt="Unit ${i+1}: ${esc(u.t)}">`:'';
 
