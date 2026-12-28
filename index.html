@@ -158,6 +158,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .prog-list{display:flex;flex-direction:column;gap:10px}
 .prog-row{display:grid;grid-template-columns:auto minmax(0,1fr) 150px auto;gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-decoration:none}
 .prog-row:hover{border-color:var(--blue)}
+.hk-list{display:grid;gap:12px}
 .tag{display:inline-flex;align-items:center;justify-content:center;min-width:64px;padding:5px 10px;border-radius:10px;font-size:12.5px;font-weight:700;font-family:var(--display)}
 .tag.th{background:var(--blue-soft)} .tag.cs{background:var(--sand-soft)} .tag.pt{background:var(--cream-deep)}
 .prog-row .t{min-width:0}
@@ -7455,7 +7456,7 @@ function closeNav(){ document.body.classList.remove('nav-open'); $('#scrim').hid
 function viewHome(){
   setCrumb('Starlet English','Trang chủ');
   const s = streak();
-  const started = Object.entries(me.prog).sort((a,b)=>b[1].t-a[1].t).map(([k])=>k.split('-').map(Number));
+  const started = Object.entries(me.prog).filter(([k])=>/^\d+-\d+$/.test(k)&&DATA[k.split('-')[0]]?.[k.split('-')[1]]).sort((a,b)=>b[1].t-a[1].t).map(([k])=>k.split('-').map(Number));
   const done = started.filter(([g,i])=>unitPct(g,i)===100).length;
   const allUnits = Object.keys(DATA).reduce((n,g)=>n+DATA[g].length,0);
   const avg = started.length ? Math.round(started.reduce((a,[g,i])=>a+unitPct(g,i),0)/started.length) : 0;
@@ -7550,7 +7551,7 @@ function viewGrade(g){
         <div class="steps"><span class="step ${pr.v?'on':''}">Từ vựng</span><span class="step ${pr.g?'on':''}">Ngữ pháp</span><span class="step ${pr.q?'on':''}">Luyện tập${pr.q?` · ${pr.q}%`:''}</span></div>`}
         <div class="unit-foot"><span class="barwrap"><span class="bar ${pp===100?'done':l.id==='cs'?'sand':''}"><i style="width:${pp}%"></i></span><span class="pct tnum">${pp}%</span></span>
         ${hasLearn(g)?`<a class="btn sm ghost" href="#bai-${g}-${i+1}-hoc">Học</a><a class="btn sm" href="#bai-${g}-${i+1}">Luyện tập</a>`:`<a class="btn sm ${pp===100?'ghost':''}" href="#bai-${g}-${i+1}">${FILES[g+'-'+i]?'Luyện tập':pp===100?'Ôn lại':pp?'Học tiếp':'Bắt đầu'}</a>`}</div>
-      </article>${(REVIEWS[g]||{})[i]?(l.id==='pt'?`<a class="review-card" href="#review-${g}-${REVIEWS[g][i].replace(/\D/g,'')}"><img src="${STK('chay-hoc')}" alt=""><span><b>${REVIEWS[g][i]}</b><small>${BANKS[g+'-'+REVIEWS[g][i].replace(/\D/g,'')]?'Ôn tập tổng hợp · Trộn đề và làm bài':'Ngân hàng đề đang được cập nhật'}</small></span><span class="btn sm">Vào ôn tập</span></a>`:`<div class="review-div">${REVIEWS[g][i]}</div>`):''}`}).join('')}</div>`;
+      </article>${hkCard(g,i)}${(REVIEWS[g]||{})[i]?(l.id==='pt'?`<a class="review-card" href="#review-${g}-${REVIEWS[g][i].replace(/\D/g,'')}"><img src="${STK('chay-hoc')}" alt=""><span><b>${REVIEWS[g][i]}</b><small>${BANKS[g+'-'+REVIEWS[g][i].replace(/\D/g,'')]?'Ôn tập tổng hợp · Trộn đề và làm bài':'Ngân hàng đề đang được cập nhật'}</small></span><span class="btn sm">Vào ôn tập</span></a>`:`<div class="review-div">${REVIEWS[g][i]}</div>`):''}`}).join('')}</div>`;
 }
 
 /* =========================================================
@@ -7705,7 +7706,8 @@ function nextAfter(g,i,n,sec){
   const nextSec = SECS.slice(SECS.indexOf(sec)+1).find(s=>itemCount(p,s));
   if(nextSec) return {label:'Học tiếp', onClick:()=>{ goMode=null; secTab=nextSec; viewPractice(g,i,n); window.scrollTo(0,0) }};
   const np = ps.slice(n+1).findIndex(x=>Object.keys(x.sections).some(s=>itemCount(x,s)));
-  if(np>=0) return {label:'Học tiếp', onClick:()=>{ location.hash=`bai-${g}-${i+1}-lt${n+2+np}` }};
+  if(np>=0) return {label:'Học tiếp', onClick:()=>{ location.hash=ltHash(g,i,n+1+np) }};
+  if(isHK(i)) return {label:'Học tiếp', onClick:()=>{ location.hash=`review-${g}-${i}` }};
   if(DATA[g][i+1]) return {label:'Học tiếp', onClick:()=>{ location.hash = hasLearn(g)?`bai-${g}-${i+2}-hoc`:`bai-${g}-${i+2}` }};
   return {label:'Học tiếp', onClick:()=>{ location.hash=`lop-${g}` }};
 }
@@ -7781,6 +7783,29 @@ const FILES = {};
 const BANKS = {};
 document.querySelectorAll('script[type="text/x-starlet-bank"]').forEach(el=>{ try{ BANKS[el.dataset.review]=parsePractice(el.textContent) }catch(e){} });
 document.querySelectorAll('script[type="text/x-starlet"]').forEach(el=>FILES[el.dataset.unit]=parsePractice(el.textContent));
+document.querySelectorAll('script[type="text/x-starlet-test"]').forEach(el=>{ try{ FILES[el.dataset.test]=parsePractice(el.textContent) }catch(e){} });
+/* Review cuối học kì (Lớp 3, 4, 5): sau Unit 10 và Unit 20, gồm các bài Test */
+const HK_GRADES=[3,4,5], HK_AT={9:'hk1',19:'hk2'}, HK_NAME={hk1:'Review cuối học kì 1', hk2:'Review cuối học kì 2'};
+const isHK = i => typeof i==='string' && /^hk[12]$/.test(i);
+const hkTests = (g,h) => (FILES[g+'-'+h]||[]).filter(t=>Object.keys(t.sections).some(s=>itemCount(t,s)));
+const unitLbl = (g,i) => isHK(i) ? HK_NAME[i] : `Unit ${i+1}`;
+const unitHref = (g,i) => isHK(i) ? `#review-${g}-${i}` : `#bai-${g}-${i+1}`;
+const ltHash = (g,i,n) => isHK(i) ? `review-${g}-${i}-t${n+1}` : `bai-${g}-${i+1}-lt${n+1}`;
+function hkCard(g,i){ const h=HK_AT[i]; if(!HK_GRADES.includes(+g)||!h) return ''; const n=hkTests(g,h).length;
+  return `<a class="review-card" href="#review-${g}-${h}"><img src="${STK('chay-hoc')}" alt=""><span><b>${HK_NAME[h]}</b><small>${n?`${n} bài test · Ôn tập ${h==='hk1'?'Unit 1–10':'Unit 11–20'}`:'Các bài test đang được cập nhật'}</small></span><span class="btn sm">Vào ôn tập</span></a>` }
+function viewHK(g,h){
+  const l=levelOf(g); if(!l||!HK_GRADES.includes(+g)) return viewHome();
+  setCrumb(`${l.name} · Lớp ${g}`, HK_NAME[h]);
+  const ts=FILES[g+'-'+h]||[], list=hkTests(g,h);
+  $('#view').innerHTML = `
+    <a class="back" href="#lop-${g}">${ICON.back} Lớp ${g}</a>
+    <section class="rv-head"><img src="${STK('chay-hoc')}" alt=""><div>
+      <div class="eyebrow">Ôn tập ${h==='hk1'?'Unit 1–10':'Unit 11–20'}</div><h1>${HK_NAME[h]} · Lớp ${g}</h1>
+      <p>${list.length?`Có <b>${list.length}</b> bài test. Làm từng phần, bấm Nộp bài rồi sửa lại các câu sai. Điểm lần nộp đầu tiên được ghi nhận.`:'Cô giáo đang cập nhật các bài test cho phần ôn tập này.'}</p>
+    </div></section>
+    ${list.length?`<div class="hk-list">${ts.map((t,n)=>list.includes(t)?`<a class="prog-row" href="#${ltHash(g,h,n)}"><span class="tag th">Test ${n+1}</span><span class="t"><b>${esc(t.name)}</b><small>${Object.keys(t.sections).filter(s=>itemCount(t,s)).map(s=>esc(s)+' · '+itemCount(t,s)).join(' · ')}</small></span><span class="barwrap"><span class="bar gold"><i style="width:${practicePct(g,h,n)}%"></i></span><span class="pct tnum">${practicePct(g,h,n)}%</span></span><span class="btn sm">${practicePct(g,h,n)?'Làm tiếp':'Làm bài'}</span></a>`:'').join('')}</div>`
+    :`<div class="card empty-sec"><img src="${STK('bang-ten')}" alt=""><h3>Các bài test đang được cập nhật</h3><p>Khi cô giáo đưa đề lên, bài test sẽ hiện ở đây.</p></div>`}`;
+}
 const _pcache = {};
 function practicesOf(g,i){
   const base=practicesBase(g,i), Lv=LEARN[g+'-'+i];
@@ -7815,7 +7840,7 @@ function saveSec(g,i,n,sec,score){
   const k=g+'-'+i; const p = me.prog[k] = me.prog[k] || {};
   p.lt=p.lt||{}; p.lt[n]=p.lt[n]||{};
   if(score > (p.lt[n][sec]||0) || p.lt[n][sec]==null) p.lt[n][sec]=Math.max(score, p.lt[n][sec]||0);
-  p.t=Date.now(); me.last=k; markDay(); save(); refreshChrome();
+  p.t=Date.now(); if(!isHK(i)) me.last=k; markDay(); save(); refreshChrome();
 }
 function itemCount(p,sec){ return (p.sections[sec]||[]).reduce((a,gr)=>a+gr.items.length,0) }
 
@@ -8415,9 +8440,9 @@ function renderWeek(g,i,n,sec,gr){
 
 let secTab = null;
 function viewPractice(g,i,n){
-  const u=DATA[g]?.[i]; if(!u||!isPU(g,i)) return viewHome();
+  const u=isHK(i)?(HK_GRADES.includes(+g)&&FILES[g+'-'+i]?{t:HK_NAME[i]}:null):DATA[g]?.[i]; if(!u||!isPU(g,i)) return viewHome();
   const SECS=secList(g,i);
-  const l=levelOf(g), ps=practicesOf(g,i), p=ps[n]; if(!p) return viewUnitPT(g,i);
+  const l=levelOf(g), ps=practicesOf(g,i), p=ps[n]; if(!p) return isHK(i)?viewHK(g,i):viewUnitPT(g,i);
   if(!practiceUnlocked(g,i,n)){
     setCrumb(`Lớp ${g} · Unit ${i+1}`, p.name);
     $('#view').innerHTML = `<a class="back" href="#bai-${g}-${i+1}">${ICON.back} Unit ${i+1}: ${esc(u.t)}</a>
@@ -8425,12 +8450,12 @@ function viewPractice(g,i,n){
     return;
   }
   if(!secTab || !SECS.includes(secTab)) secTab = SECS.find(s=>itemCount(p,s)) || SECS[0];
-  setCrumb(`Lớp ${g} · Unit ${i+1}`, p.name);
+  setCrumb(`Lớp ${g} · ${unitLbl(g,i)}`, p.name);
   const pc=practicePct(g,i,n);
   $('#view').innerHTML = `
-    <a class="back" href="#bai-${g}-${i+1}">${ICON.back} Luyện tập · Unit ${i+1}</a>
+    <a class="back" href="${unitHref(g,i)}">${ICON.back} ${isHK(i)?HK_NAME[i]:`Luyện tập · Unit ${i+1}`}</a>
     <div class="lesson-head">
-      <div><h1>${esc(p.name)}</h1><p class="sub-t">Unit ${i+1}: ${esc(u.t)} · Lớp ${g}</p></div>
+      <div><h1>${esc(p.name)}</h1><p class="sub-t">${isHK(i)?esc(u.t):`Unit ${i+1}: ${esc(u.t)}`} · Lớp ${g}</p></div>
       <div style="min-width:220px;flex:0 1 300px"><div class="barwrap"><span class="bar gold"><i id="lt-bar" style="width:${pc}%"></i></span><span class="pct tnum" id="lt-pct">${pc}%</span></div></div>
     </div>
     <div class="tabs wrap" role="tablist">${SECS.map(s=>{const c=itemCount(p,s), b=secBest(g,i,n,s);
@@ -8877,6 +8902,8 @@ function route(){
   else if(r==='dong-tu-bat-quy-tac') viewVerbs();
   else if(r==='kiem-tra') viewCheck();
   else if((m=r.match(/^review-(\d+)-(\d+)$/))) viewReview(+m[1], +m[2]);
+  else if((m=r.match(/^review-(\d+)-(hk[12])$/))) viewHK(+m[1], m[2]);
+  else if((m=r.match(/^review-(\d+)-(hk[12])-t(\d+)$/))) viewPractice(+m[1], m[2], +m[3]-1);
   else viewHome();
   buildNav();
   window.scrollTo(0,0);
