@@ -7786,15 +7786,19 @@ const BANKS = {};
 document.querySelectorAll('script[type="text/x-starlet-bank"]').forEach(el=>{ try{ BANKS[el.dataset.review]=parsePractice(el.textContent) }catch(e){} });
 document.querySelectorAll('script[type="text/x-starlet"]').forEach(el=>FILES[el.dataset.unit]=parsePractice(el.textContent));
 document.querySelectorAll('script[type="text/x-starlet-test"]').forEach(el=>{ try{ FILES[el.dataset.test]=parsePractice(el.textContent) }catch(e){} });
-/* Review cuối học kì (Lớp 3, 4, 5): sau Unit 10 và Unit 20, gồm các bài Test */
-const HK_GRADES=[3,4,5], HK_AT={9:'hk1',19:'hk2'}, HK_NAME={hk1:'Revision First Semester', hk2:'Revision Second Semester'};
+/* Review cuối học kì: Lớp 1, 2 sau Unit 8 và Unit 16; Lớp 3, 4, 5 sau Unit 10 và Unit 20. Gồm các bài Test */
+const HK_SPLIT={1:8,2:8,3:10,4:10,5:10};
+const HK_GRADES=Object.keys(HK_SPLIT).map(Number);
+const hkAt=(g,i)=>{ const n=HK_SPLIT[+g]; return n? ({[n-1]:'hk1',[2*n-1]:'hk2'})[i] : undefined };
+const hkRange=(g,h)=>{ const n=HK_SPLIT[+g]||10; return h==='hk1'?`Unit 1–${n}`:`Unit ${n+1}–${2*n}` };
+const HK_AT={9:'hk1',19:'hk2'}, HK_NAME={hk1:'Revision First Semester', hk2:'Revision Second Semester'};
 const isHK = i => typeof i==='string' && /^hk[12]$/.test(i);
 const hkTests = (g,h) => (FILES[g+'-'+h]||[]).filter(t=>Object.keys(t.sections).some(s=>itemCount(t,s)));
 const unitLbl = (g,i) => isHK(i) ? HK_NAME[i] : `Unit ${i+1}`;
 const unitHref = (g,i) => isHK(i) ? `#review-${g}-${i}` : `#bai-${g}-${i+1}`;
 const ltHash = (g,i,n) => isHK(i) ? `review-${g}-${i}-t${n+1}` : `bai-${g}-${i+1}-lt${n+1}`;
-function hkCard(g,i){ const h=HK_AT[i]; if(!HK_GRADES.includes(+g)||!h) return ''; const n=hkTests(g,h).length;
-  return `<a class="review-card" href="#review-${g}-${h}"><img src="${STK('chay-hoc')}" alt=""><span><b>${HK_NAME[h]}</b><small>${n?`${n} bài test · Ôn tập ${h==='hk1'?'Unit 1–10':'Unit 11–20'}`:'Các bài test đang được cập nhật'}</small></span><span class="btn sm">Vào ôn tập</span></a>` }
+function hkCard(g,i){ const h=hkAt(g,i); if(!HK_GRADES.includes(+g)||!h) return ''; const n=hkTests(g,h).length;
+  return `<a class="review-card" href="#review-${g}-${h}"><img src="${STK('chay-hoc')}" alt=""><span><b>${HK_NAME[h]}</b><small>${n?`${n} bài test · Ôn tập ${hkRange(g,h)}`:'Các bài test đang được cập nhật'}</small></span><span class="btn sm">Vào ôn tập</span></a>` }
 function viewHK(g,h){
   const l=levelOf(g); if(!l||!HK_GRADES.includes(+g)) return viewHome();
   setCrumb(`${l.name} · Lớp ${g}`, HK_NAME[h]);
@@ -7802,7 +7806,7 @@ function viewHK(g,h){
   $('#view').innerHTML = `
     <a class="back" href="#lop-${g}">${ICON.back} Lớp ${g}</a>
     <section class="rv-head"><img src="${STK('chay-hoc')}" alt=""><div>
-      <div class="eyebrow">Ôn tập ${h==='hk1'?'Unit 1–10':'Unit 11–20'}</div><h1>${HK_NAME[h]} · Lớp ${g}</h1>
+      <div class="eyebrow">Ôn tập ${hkRange(g,h)}</div><h1>${HK_NAME[h]} · Lớp ${g}</h1>
       <p>${list.length?`Có <b>${list.length}</b> bài test. Làm từng phần, bấm Nộp bài rồi sửa lại các câu sai. Điểm lần nộp đầu tiên được ghi nhận.`:'Cô giáo đang cập nhật các bài test cho phần ôn tập này.'}</p>
     </div></section>
     ${list.length?`<div class="hk-list">${ts.map((t,n)=>list.includes(t)?`<a class="prog-row" href="#${ltHash(g,h,n)}"><span class="tag th">Test ${n+1}</span><span class="t"><b>${esc(t.name)}</b><small>${Object.keys(t.sections).filter(s=>itemCount(t,s)).map(s=>esc(s)+' · '+itemCount(t,s)).join(' · ')}</small></span><span class="barwrap"><span class="bar gold"><i style="width:${practicePct(g,h,n)}%"></i></span><span class="pct tnum">${practicePct(g,h,n)}%</span></span><span class="btn sm">${practicePct(g,h,n)?'Làm tiếp':'Làm bài'}</span></a>`:'').join('')}</div>`
