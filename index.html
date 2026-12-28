@@ -159,6 +159,30 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .prog-row{display:grid;grid-template-columns:auto minmax(0,1fr) 150px auto;gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-decoration:none}
 .prog-row:hover{border-color:var(--blue)}
 .hk-list{display:grid;gap:12px}
+.hk-sec{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-2);margin:22px 0 10px}
+.rvv-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.rvv-top .meta{display:flex;gap:10px;flex-wrap:wrap}
+.rvv-top .pill{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.rvv-board{position:relative;width:100%;max-width:1040px;margin:0 auto;aspect-ratio:16/9;background:#545 center/cover no-repeat;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px -10px rgba(25,36,78,.45);user-select:none}
+.rvv-slot{position:absolute;border:0;padding:0;margin:0;background:#fffaf0;border-radius:clamp(8px,2.4vw,24px);overflow:hidden;cursor:pointer;transition:transform .15s, box-shadow .15s}
+.rvv-slot img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.rvv-slot:hover:not([disabled]){transform:scale(1.03)}
+.rvv-slot[disabled]{cursor:default}
+.rvv-slot.ok{box-shadow:0 0 0 clamp(3px,.6vw,7px) #36c26a}
+.rvv-slot.no{box-shadow:0 0 0 clamp(3px,.6vw,7px) #e5484d}
+.rvv-slot.dim{filter:grayscale(.6) brightness(.75)}
+.rvv-slot .mk{position:absolute;top:6%;right:6%;width:clamp(22px,4vw,46px);height:clamp(22px,4vw,46px);border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(13px,2.4vw,26px)}
+.rvv-slot.ok .mk{background:#36c26a}.rvv-slot.no .mk{background:#e5484d}
+.rvv-slot .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(25,36,78,.82);color:#fff;font-weight:700;font-size:clamp(11px,1.9vw,22px);padding:3% 4%;text-align:center}
+.rvv-say{position:absolute;left:13%;top:20%;width:7.5%;aspect-ratio:1;border-radius:50%;border:0;background:#f5c84b;color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 #c99b22}
+.rvv-say svg{width:55%;height:55%}
+.rvv-say.pulse{animation:rvvp 1s ease-in-out 2}
+@keyframes rvvp{50%{transform:scale(1.12)}}
+.rvv-n{position:absolute;right:13%;top:22%;color:#fff7d6;font-weight:800;font-size:clamp(13px,2.3vw,26px)}
+.rvv-start{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff7d6;padding:0 14%}
+.rvv-start p{margin:0 0 4%;font-size:clamp(13px,2vw,20px);font-weight:600}
+.rvv-end{max-width:1040px;margin:16px auto 0;text-align:center}
+.rvv-end .btn{margin:6px}
 .tag{display:inline-flex;align-items:center;justify-content:center;min-width:64px;padding:5px 10px;border-radius:10px;font-size:12.5px;font-weight:700;font-family:var(--display)}
 .tag.th{background:var(--blue-soft)} .tag.cs{background:var(--sand-soft)} .tag.pt{background:var(--cream-deep)}
 .prog-row .t{min-width:0}
@@ -7798,7 +7822,77 @@ const unitLbl = (g,i) => isHK(i) ? HK_NAME[i] : `Unit ${i+1}`;
 const unitHref = (g,i) => isHK(i) ? `#review-${g}-${i}` : `#bai-${g}-${i+1}`;
 const ltHash = (g,i,n) => isHK(i) ? `review-${g}-${i}-t${n+1}` : `bai-${g}-${i+1}-lt${n+1}`;
 function hkCard(g,i){ const h=hkAt(g,i); if(!HK_GRADES.includes(+g)||!h) return ''; const n=hkTests(g,h).length;
-  return `<a class="review-card" href="#review-${g}-${h}"><img src="${STK('chay-hoc')}" alt=""><span><b>${HK_NAME[h]}</b><small>${n?`${n} bài test · Ôn tập ${hkRange(g,h)}`:'Các bài test đang được cập nhật'}</small></span><span class="btn sm">Vào ôn tập</span></a>` }
+  return `<a class="review-card" href="#review-${g}-${h}"><img src="${STK('chay-hoc')}" alt=""><span><b>${HK_NAME[h]}</b><small>${[hkVocabPool(g,h).length>=3?'Từ vựng: nghe và chọn hình':'', n?`${n} bài test`:'Bài test đang cập nhật'].filter(Boolean).join(' · ')} · Ôn tập ${hkRange(g,h)}</small></span><span class="btn sm">Vào ôn tập</span></a>` }
+/* Revision · Từ vựng: nghe giọng đọc và chọn hình đúng (trộn từ các Unit của học kì) */
+const RVV_BG={3:'assets/revision/board3.webp',4:'assets/revision/board4.webp'};
+const RVV_SLOTS={ /* khung bên trong, theo toạ độ ảnh nền 1920×1080 */
+  3:[[207,415,685,777],[724,415,1199,777],[1238,415,1716,777]],
+  4:[[207,415,543,777],[597,415,933,777],[987,415,1323,777],[1374,415,1710,777]] };
+const RVV_MAX=12;
+function hkUnits(g,h){ const n=HK_SPLIT[+g]||10, a=h==='hk1'?0:n; return Array.from({length:n},(_,k)=>a+k).filter(i=>DATA[g]?.[i]) }
+function hkVocabPool(g,h){ const seen=new Set(), out=[];
+  hkUnits(g,h).forEach(i=>(LEARN[g+'-'+i]?.vocab||[]).forEach(v=>{ const k=String(v[0]).toLowerCase(); if(v[4]&&!seen.has(k)){ seen.add(k); out.push({w:v[0],m:v[3],img:v[4],u:i+1}) } }));
+  return out }
+const rvvKey=(g,h)=>'rvv:'+g+'-'+h;
+function viewHKVocab(g,h){
+  const l=levelOf(g); if(!l||!HK_GRADES.includes(+g)) return viewHome();
+  setCrumb(`${l.name} · Lớp ${g}`, HK_NAME[h]+' · Từ vựng');
+  const pool=hkVocabPool(g,h);
+  const st=me.prog[rvvKey(g,h)]||{};
+  $('#view').innerHTML = `
+    <a class="back" href="#review-${g}-${h}">${ICON.back} ${HK_NAME[h]}</a>
+    <div class="lesson-head"><div><h1>Từ vựng · Nghe và chọn hình</h1><p class="sub-t">${HK_NAME[h]} · Lớp ${g} · Ôn tập ${hkRange(g,h)}</p></div></div>
+    <div id="rvv"></div>`;
+  const box=$('#rvv');
+  if(pool.length<3){ box.innerHTML=`<div class="card empty-sec"><img src="${STK('bang-ten')}" alt=""><h3>Phần từ vựng đang được cập nhật</h3><p>Cần ít nhất 3 từ có hình ảnh trong ${hkRange(g,h)}.</p></div>`; return }
+  const SPK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
+  let qs=[], k=0, wrong=[], firstRun=true, score=0;
+  const makeQs=words=>shuffle(words).map(t=>{ const n=pool.length>=4&&Math.random()<.5?4:3;
+    const picks=[], used=new Set([t.u]);
+    /* ưu tiên hình ở Unit khác (tranh cùng Unit thường giống nhau), mỗi Unit một hình */
+    for(const x of shuffle(pool)){ if(picks.length>=n-1) break; if(x.w!==t.w&&!used.has(x.u)){ picks.push(x); used.add(x.u) } }
+    for(const x of shuffle(pool)){ if(picks.length>=n-1) break; if(x.w!==t.w&&x.u!==t.u&&!picks.includes(x)) picks.push(x) }
+    for(const x of shuffle(pool)){ if(picks.length>=n-1) break; if(x.w!==t.w&&!picks.includes(x)) picks.push(x) }
+    const opts=shuffle([t,...picks]); return {t,opts,n} });
+  function start(words,isFirst){ firstRun=isFirst; qs=makeQs(words); k=0; wrong=[]; score=0; showQ() }
+  function board(n,inner){ return `<div class="rvv-board" style="background-image:url('${RVV_BG[n]}')">${inner}</div>` }
+  function head(){ return `<div class="rvv-top"><div class="meta"><span class="pill">Câu <b class="tnum">${k+1}</b>/${qs.length}</span><span class="pill">Đúng <b class="tnum">${score}</b></span>${firstRun?'':'<span class="pill">Làm lại các từ sai</span>'}</div><span class="sub-t">Nghe từ và bấm vào hình đúng</span></div>` }
+  function showQ(){
+    const q=qs[k];
+    box.innerHTML = head()+board(q.n, `<button class="rvv-say pulse" type="button" aria-label="Nghe lại">${SPK}</button><span class="rvv-n tnum">${k+1}/${qs.length}</span>`+
+      q.opts.map((o,j)=>{ const [x1,y1,x2,y2]=RVV_SLOTS[q.n][j];
+        return `<button class="rvv-slot" type="button" data-j="${j}" style="left:${x1/19.2}%;top:${y1/10.8}%;width:${(x2-x1)/19.2}%;height:${(y2-y1)/10.8}%"><img src="${o.img}" alt="Hình ${j+1}"></button>` }).join(''));
+    const say=()=>speak(q.t.w);
+    box.querySelector('.rvv-say').onclick=say; say();
+    box.querySelectorAll('.rvv-slot').forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+  }
+  function pick(j){
+    const q=qs[k], ok=q.opts[j].w===q.t.w, btns=[...box.querySelectorAll('.rvv-slot')];
+    btns.forEach(b=>b.disabled=true);
+    const right=btns[q.opts.findIndex(o=>o.w===q.t.w)];
+    right.classList.add('ok'); right.insertAdjacentHTML('beforeend',`<span class="mk">✓</span><span class="cap">${esc(q.t.w)}</span>`);
+    if(ok) score++; else { wrong.push(q.t); btns[j].classList.add('no'); btns[j].insertAdjacentHTML('beforeend','<span class="mk">✗</span>');
+      btns.forEach((b,n)=>{ if(n!==j&&b!==right) b.classList.add('dim') }) }
+    box.querySelector('.rvv-top .meta .pill:nth-child(2) b').textContent=score;
+    setTimeout(()=>{ k++; k<qs.length?showQ():finish() }, ok?1100:2200);
+  }
+  function finish(){
+    const pct=Math.round(score/qs.length*100);
+    if(firstRun){ const cur=me.prog[rvvKey(g,h)]||{}; me.prog[rvvKey(g,h)]=Object.assign(cur,{first:cur.first??pct,last:pct,t:Date.now()}); markDay(); save(); }
+    const rec=me.prog[rvvKey(g,h)]||{};
+    box.innerHTML = `<div class="card rvv-end"><img src="${STK(pct>=80?'chay-hoc':'bang-ten')}" alt="" style="width:110px"><h2>${firstRun?'Kết quả':'Làm lại xong'}: ${score}/${qs.length} câu đúng</h2>
+      ${firstRun?`<p class="sub-t">Điểm lần làm đầu tiên được ghi nhận: <b>${rec.first}%</b></p>`:''}
+      ${wrong.length?`<p>Các từ cần ôn lại: <b>${wrong.map(t=>esc(t.w)).join(', ')}</b></p>`:'<p>Giỏi quá! Con chọn đúng hết rồi.</p>'}
+      <div>${wrong.length?'<button class="btn gold" type="button" id="rvv-redo">Làm lại các từ sai</button>':''}<button class="btn ${wrong.length?'ghost':''}" type="button" id="rvv-new">Làm lượt mới</button></div></div>`;
+    const missed=[...wrong];
+    $('#rvv-redo')?.addEventListener('click',()=>start(missed,false));
+    $('#rvv-new').onclick=()=>start(shuffle(pool).slice(0,RVV_MAX),true);
+  }
+  box.innerHTML = `<div class="rvv-top"><div class="meta"><span class="pill">${pool.length} từ có hình · ${hkRange(g,h)}</span>${st.first!=null?`<span class="pill">Điểm lần đầu: <b>${st.first}%</b></span>`:''}</div></div>`+
+    board(4, `<div class="rvv-start"><div><p>Mỗi lượt có ${Math.min(RVV_MAX,pool.length)} câu. Con nghe cô đọc một từ, rồi bấm vào hình đúng nhé!</p><button class="btn gold" type="button" id="rvv-go">Bắt đầu</button></div></div>`);
+  $('#rvv-go').onclick=()=>start(shuffle(pool).slice(0,RVV_MAX),true);
+}
+
 function viewHK(g,h){
   const l=levelOf(g); if(!l||!HK_GRADES.includes(+g)) return viewHome();
   setCrumb(`${l.name} · Lớp ${g}`, HK_NAME[h]);
@@ -7809,6 +7903,7 @@ function viewHK(g,h){
       <div class="eyebrow">Ôn tập ${hkRange(g,h)}</div><h1>${HK_NAME[h]} · Lớp ${g}</h1>
       <p>${list.length?`Có <b>${list.length}</b> bài test. Làm từng phần, bấm Nộp bài rồi sửa lại các câu sai. Điểm lần nộp đầu tiên được ghi nhận.`:'Cô giáo đang cập nhật các bài test cho phần ôn tập này.'}</p>
     </div></section>
+    ${(()=>{ const n=hkVocabPool(g,h).length, r=me.prog[rvvKey(g,h)]||{}; return `<h2 class="hk-sec">Từ vựng</h2><div class="hk-list"><a class="prog-row" href="#review-${g}-${h}-vocab"><span class="tag th">Từ vựng</span><span class="t"><b>Nghe và chọn hình</b><small>${n>=3?`${n} từ có hình · trộn ${hkRange(g,h)}`:'Đang được cập nhật'}</small></span><span class="barwrap"><span class="bar gold"><i style="width:${r.first||0}%"></i></span><span class="pct tnum">${r.first||0}%</span></span><span class="btn sm">${r.first!=null?'Làm lại':'Bắt đầu'}</span></a></div><h2 class="hk-sec">Bài test</h2>` })()}
     ${list.length?`<div class="hk-list">${ts.map((t,n)=>list.includes(t)?`<a class="prog-row" href="#${ltHash(g,h,n)}"><span class="tag th">Test ${n+1}</span><span class="t"><b>${esc(t.name)}</b><small>${Object.keys(t.sections).filter(s=>itemCount(t,s)).map(s=>esc(s)+' · '+itemCount(t,s)).join(' · ')}</small></span><span class="barwrap"><span class="bar gold"><i style="width:${practicePct(g,h,n)}%"></i></span><span class="pct tnum">${practicePct(g,h,n)}%</span></span><span class="btn sm">${practicePct(g,h,n)?'Làm tiếp':'Làm bài'}</span></a>`:'').join('')}</div>`
     :`<div class="card empty-sec"><img src="${STK('bang-ten')}" alt=""><h3>Các bài test đang được cập nhật</h3><p>Khi cô giáo đưa đề lên, bài test sẽ hiện ở đây.</p></div>`}`;
 }
@@ -8914,6 +9009,7 @@ function route(){
   else if(r==='kiem-tra') viewCheck();
   else if((m=r.match(/^review-(\d+)-(\d+)$/))) viewReview(+m[1], +m[2]);
   else if((m=r.match(/^review-(\d+)-(hk[12])$/))) viewHK(+m[1], m[2]);
+  else if((m=r.match(/^review-(\d+)-(hk[12])-vocab$/))) viewHKVocab(+m[1], m[2]);
   else if((m=r.match(/^review-(\d+)-(hk[12])-t(\d+)$/))) viewPractice(+m[1], m[2], +m[3]-1);
   else viewHome();
   buildNav();
