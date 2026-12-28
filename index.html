@@ -187,8 +187,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rvv-slot.still{cursor:default}.rvv-slot.still:hover{transform:none}
 .rvv-spell{position:absolute;left:52%;width:36.5%;top:33%;height:13%;display:flex;align-items:center;justify-content:center;color:#ffef1a;font-weight:900;font-size:clamp(22px,6vw,74px);line-height:1;letter-spacing:.04em;-webkit-text-stroke:clamp(1px,.22vw,3px) #4f6fd0;paint-order:stroke fill;white-space:nowrap}
 .rvv-spell.m{font-size:clamp(18px,4.4vw,54px)}.rvv-spell.l{font-size:clamp(13px,3vw,38px)}
-.rvv-spell .gap{display:inline-block;min-width:.62em;text-align:center}
-.rvv-spell .gap.ok{color:#7dff9a}
+.rvv-spell .gap{display:inline-block;width:.5em;height:.78em;margin:0 .05em;border-bottom:.1em solid #ffef1a;box-shadow:0 .03em 0 #4f6fd0;text-align:center;line-height:.78em}
+.rvv-spell .gap.ok{width:auto;min-width:.5em;height:auto;line-height:1;border-bottom:0;box-shadow:none;color:#7dff9a}
 .rvv-key{position:absolute;border:0;padding:0;background:transparent;color:#ffef1a;font-weight:900;font-size:clamp(20px,4.6vw,56px);line-height:1;-webkit-text-stroke:clamp(1px,.2vw,3px) #4f6fd0;paint-order:stroke fill;border-radius:clamp(8px,1.5vw,20px);cursor:pointer;transition:transform .15s, box-shadow .15s}
 .rvv-key:hover:not([disabled]){filter:brightness(1.08)}
 .rvv-key[disabled]{cursor:default}
@@ -7910,7 +7910,7 @@ function viewHKVocab(g,h,mode='img'){ const M=RVV_MODES[mode];
     const q=qs[k], w=q.t.w, G=q.gap;
     box.innerHTML = head()+board(0, `<span class="rvv-n tnum">${k+1}/${qs.length}</span>
       <div class="rvv-slot still" style="${pos(262,390,886,791)}"><img src="${q.t.img}" alt=""></div>
-      <div class="rvv-spell ${w.length>14?'l':w.length>9?'m':''}">${esc(w.slice(0,G.at))}<span class="gap">_</span>${esc(w.slice(G.at+1))}</div>`+
+      <div class="rvv-spell ${w.length>14?'l':w.length>9?'m':''}">${esc(w.slice(0,G.at))}<span class="gap"></span>${esc(w.slice(G.at+1))}</div>`+
       G.opts.map((c,j)=>{ const [x1,y1,x2,y2,r]=RVV_KEYS[j]; return `<button class="rvv-key" type="button" data-j="${j}" style="${pos(x1,y1,x2,y2)};transform:rotate(${r}deg)">${esc(c)}</button>` }).join(''));
     box.querySelectorAll('.rvv-key').forEach(b=>b.onclick=()=>{
       const j=+b.dataset.j, ok=G.opts[j]===G.c, keys=[...box.querySelectorAll('.rvv-key')], gap=box.querySelector('.gap');
