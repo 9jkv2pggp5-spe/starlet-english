@@ -7847,7 +7847,7 @@ function saveSec(g,i,n,sec,score){
 function itemCount(p,sec){ return (p.sections[sec]||[]).reduce((a,gr)=>a+gr.items.length,0) }
 
 /* Ảnh bìa Unit: khoá 'lớp-unit' (unit tính từ 1) */
-const COVERS={'1-1':'assets/covers/1-1.webp','1-2':'assets/covers/1-2.webp','1-3':'assets/covers/1-3.webp','1-4':'assets/covers/1-4.webp'};
+const COVERS={'1-1':'assets/covers/1-1.webp','1-2':'assets/covers/1-2.webp','1-3':'assets/covers/1-3.webp','1-4':'assets/covers/1-4.webp','1-5':'assets/covers/1-5.webp'};
 const coverOf=(g,i)=>COVERS[g+'-'+(i+1)];
 const pageCover=(g,i,u)=>coverOf(g,i)?`<img class="page-cover" src="${coverOf(g,i)}" alt="Unit ${i+1}: ${esc(u.t)}">`:'';
 
