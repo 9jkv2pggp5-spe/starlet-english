@@ -759,6 +759,12 @@ details.script p{margin-top:8px;max-width:75ch}
 .lay-onimg .oi-box{position:absolute;transform:translateY(-50%);display:flex;align-items:center}
 .lay-onimg .oi-box .lay-in{width:100%!important;min-width:0;font-size:clamp(11px,2.3cqw,20px);padding:1px 3px;background:rgba(255,255,255,.88);text-align:center;border-radius:6px}
 .lay-onimg .oi-box .lay-fb{position:absolute;right:-1.1em;font-size:clamp(11px,2cqw,16px)}
+.dd-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:900px;margin:8px auto 10px;min-height:44px}
+.dd-chip{background:#3f9c94;color:#fff;border:2px dashed rgba(255,255,255,.75);outline:3px solid #3f9c94;border-radius:8px;padding:6px 14px;font-size:17px;font-weight:600;cursor:grab;touch-action:none;user-select:none}
+.dd-chip.on{outline-color:var(--navy);background:#19244e}.dd-chip.dragging{opacity:.35}
+.dd-ghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.lay-onimg.dd .oi-box{cursor:pointer}.lay-onimg.dd .oi-box .lay-in{cursor:pointer;caret-color:transparent}
+.lay-onimg.dd .oi-box.hov .lay-in{background:#fff2b2;outline:2px solid #f5c84b}
 .lay-box{display:inline-flex;align-items:center;gap:4px;border-radius:8px}.lay-box.need .lay-in{border-bottom-color:#f5c84b;background:#fff7d6}
 .lay-fb{font-weight:800;font-size:15px;min-width:.8em}.lay-fb.ok{color:#1e9e6a}.lay-fb.no{color:#d9534f}
 .lay-two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;align-items:start}
@@ -1335,22 +1341,23 @@ football / plays / He / on / Monday.|He plays football on Monday./On Monday, he 
 and / sister / her / Vinh / on / TV / watch / Friday|Vinh and her sister watch TV on Friday./On Friday, Vinh and her sister watch TV./On Friday Vinh and her sister watch TV.|Vinh and her sister watch TV on Friday.
 does / on / she / do / Saturday / What / ?|What does she do on Saturday?|What does she do on Saturday?
 # fill Exercise 4: Put the words in the correct column.
-@layout onimg
+@layout onimgdrag
 @pics assets/l4u3/cot.webp
-8.9,55.4,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
-8.9,61.6,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
-8.9,67.8,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
-8.9,74.0,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
-8.9,80.1,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
-8.9,86.3,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
-8.9,92.5,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
-58.2,55.4,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
-58.2,61.6,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
-58.2,67.8,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
-58.2,74.0,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
-58.2,80.1,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
-58.2,86.3,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
-58.2,92.5,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
+@example play football|Monday|go swimming|watch TV|Wednesday|study at school|Thursday|do housework|listen to music|Sunday|Saturday|Friday|do homework|Tuesday
+8.9,24.5,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
+8.9,35.0,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
+8.9,45.5,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
+8.9,55.9,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
+8.9,66.4,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
+8.9,76.8,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
+8.9,87.3,36,d|Monday/Tuesday/Wednesday/Thursday/Friday/Saturday/Sunday|Days of the week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
+58.2,26.0,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
+58.2,36.5,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
+58.2,47.0,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
+58.2,57.4,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
+58.2,67.9,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
+58.2,78.3,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
+58.2,88.8,36,a|play football/go swimming/watch TV/study at school/do housework/listen to music/do homework|Activities: play football, go swimming, watch TV, study at school, do housework, listen to music, do homework.
 ## Luyện nói
 # speak Nhìn tờ lịch, nghe cô giáo hỏi rồi ghi âm câu trả lời.
 assets/l4u3/thu-1.webp|What day is it today?|It's Monday./It is Monday./Today is Monday.|
@@ -8798,13 +8805,34 @@ function layoutHtml(gr,gi){
       <div class="ya"><b>Your answer:</b>${gr.items.map((it,k)=>`<span class="ya-i">${esc(it.q)} - <span class="lay-box" data-g="${gi}" data-i="${k}">${inp1(3,'Câu '+it.q)}<span class="lay-fb"></span></span></span>`).join('')}</div>`; }
   if(L==='readans'){
     return `<div class="lay-two rd">${passageHtml(gr)}<ol class="lay-lines sm">${gr.items.map((it,k)=>`<li><p>${fmtQ(it.q)}</p><span class="lay-box wide" data-g="${gi}" data-i="${k}">${inp1(20,'Câu '+(k+1))}<span class="lay-fb"></span></span></li>`).join('')}</ol></div>`; }
-  if(L==='onimg'){
-    return `<div class="lay-onimg"><img src="${esc(gr.pics[0])}" alt="">${gr.items.map((it,k)=>{ const [x,y,w]=it.q.split(',');
+  if(L==='onimg'||L==='onimgdrag'){
+    return `${L==='onimgdrag'?`<p class="mt-tip">Kéo thẻ từ thả vào đúng cột (hoặc chạm thẻ rồi chạm vào dòng). Chạm vào dòng đã có từ để lấy thẻ ra.</p><div class="dd-chips" data-g="${gi}">${gr.example.map((w,k)=>`<button type="button" class="dd-chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''}<div class="lay-onimg${L==='onimgdrag'?' dd':''}"><img src="${esc(gr.pics[0])}" alt="">${gr.items.map((it,k)=>{ const [x,y,w]=it.q.split(',');
       return `<span class="lay-box oi-box" data-g="${gi}" data-i="${k}" style="left:${x}%;top:${y}%;width:${w}%">${inp1(1,'Ô '+(k+1))}<span class="lay-fb"></span></span>` }).join('')}</div>`; }
   if(L==='pics'){
     return `<ol class="lay-pics">${gr.example?`<li class="ex"><span class="lay-line ex">${esc(gr.example[0])}</span><img src="${esc(gr.example[1])}" alt=""></li>`:''}${gr.items.map((it,k)=>{ const m=it.q.match(/\[img:([^\]]+)\]/);
       return `<li><span class="lay-box wide" data-g="${gi}" data-i="${k}">${inp1(20,'Câu '+(k+2))}<span class="lay-fb"></span></span>${m?`<img src="${esc(m[1])}" alt="Tranh ${k+2}">`:''}</li>` }).join('')}</ol>`; }
   return '';
+}
+function ddBind(gr,gi,out){ /* kéo thả thẻ từ vào ô trên ảnh */
+  const P=$('#panel'), wrap=P.querySelector(`.dd-chips[data-g="${gi}"]`), chips=[...wrap.querySelectorAll('.dd-chip')];
+  const boxes=out.map(c=>c.li), inps=boxes.map(b=>b.querySelector('input'));
+  inps.forEach(x=>{ x.readOnly=true; x.tabIndex=-1 });
+  let pick=null;
+  const sync=()=>{ const used=inps.map(x=>x.value); chips.forEach(c=>{ const n=used.filter(v=>v===c.dataset.w).length; c.hidden=n>0; c.classList.toggle('on',c===pick) }) };
+  const put=(k,w)=>{ const c=out[k]; if(c.locked) return; inps[k].value=w; inps[k].dispatchEvent(new Event('input')); pick=null; sync() };
+  const take=k=>{ if(out[k].locked||!inps[k].value) return; inps[k].value=''; inps[k].dispatchEvent(new Event('input')); sync() };
+  boxes.forEach((b,k)=>b.addEventListener('click',()=>{ if(pick) put(k,pick.dataset.w); else take(k) }));
+  chips.forEach(ch=>{
+    ch.addEventListener('pointerdown',e=>{ e.preventDefault(); const sx=e.clientX, sy=e.clientY; let ghost=null;
+      const mv=ev=>{ if(!ghost && Math.hypot(ev.clientX-sx,ev.clientY-sy)<6) return;
+        if(!ghost){ ghost=ch.cloneNode(true); ghost.className='dd-chip dd-ghost'; document.body.appendChild(ghost); ch.classList.add('dragging') }
+        ghost.style.left=ev.clientX+'px'; ghost.style.top=ev.clientY+'px';
+        const el=document.elementFromPoint(ev.clientX,ev.clientY), bx=el&&el.closest('.oi-box'); boxes.forEach(b=>b.classList.toggle('hov',b===bx)) };
+      const up=ev=>{ removeEventListener('pointermove',mv); removeEventListener('pointerup',up); removeEventListener('pointercancel',up); ch.classList.remove('dragging'); boxes.forEach(b=>b.classList.remove('hov'));
+        if(ghost){ ghost.remove(); const el=document.elementFromPoint(ev.clientX,ev.clientY), bx=el&&el.closest('.oi-box'), k=boxes.indexOf(bx); if(k>=0){ put(k,ch.dataset.w); sfx('ding') } }
+        else { pick = pick===ch ? null : ch; sync() } };
+      addEventListener('pointermove',mv); addEventListener('pointerup',up); addEventListener('pointercancel',up) }) });
+  sync();
 }
 function layoutBind(gr,gi,refresh){
   const P=$('#panel'), out=[];
@@ -8851,7 +8879,8 @@ function layoutBind(gr,gi,refresh){
     return out;
   }
   P.querySelectorAll(`.lay-box[data-g="${gi}"]`).forEach(box=>{ const it=gr.items[+box.dataset.i]; out.push(inlineCtrl(box, box.querySelector('input'), it, refresh)) });
-  if(gr.layout==='onimg'){ /* cùng cột: không được ghi trùng một từ */
+  if(gr.layout==='onimgdrag') ddBind(gr,gi,out);
+  if(gr.layout.startsWith('onimg')){ /* cùng cột: không được ghi trùng một từ */
     const pools={}; gr.items.forEach((it,k)=>{ const pl=it.q.split(',')[3]; if(pl) (pools[pl]=pools[pl]||[]).push(k) });
     Object.values(pools).forEach(ks=>ks.forEach((k,n)=>{ const c=out[k], g0=c.grade.bind(c), inp=c.li.querySelector('input');
       c.grade=()=>{ const v=nrm(inp.value); if(!c.locked && v && ks.slice(0,n).some(j=>nrm(out[j].li.querySelector('input').value)===v)){ c.li.classList.remove('need'); c.li.classList.add('is-bad'); inp.classList.add('bad'); const fb=c.li.querySelector('.lay-fb'); if(fb){ fb.className='lay-fb no'; fb.textContent='✗'; fb.title='Từ này đã ghi ở dòng trên' } return false } return g0() } })) }
