@@ -1633,7 +1633,7 @@ does / on / he / do / Sunday / What / ?|What does he do on Sunday?/What does he 
 37.7,92.8,59.2|December/in December|Duy: December – "…my brother's birthday is in December."
 </script>
 <script type="text/x-starlet" data-unit="4-4">
-@sections Gõ; Từ vựng; Ngữ pháp; Nghe; Luyện nói
+@sections Gõ; Từ vựng; Ngữ pháp; Nghe; Đọc và viết; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -1670,6 +1670,51 @@ She can ___ a bike.|play|swim|ride|2|Đáp án đúng: ride.
 6.3;48.0;6.3;56.7;4.6|can|can't|0|"Yes, he can." → John can skate.
 63.1;48.5;63.1;57.2;4.6|can|can't|1|"No, he can't." → David can't draw a picture.
 34.0;83.3;34.0;92.0;4.6|can|can't|0|"Yes, she can." → Linda can cook.
+## Đọc và viết
+# fill Exercise 2: Choose words to fill in the blanks.
+@layout onimgdrag
+@pics assets/l4u5/dien-1.webp
+@example play|roller|ride|ride|draw|fly
+4.5,43.8,14.7|ride|ride a bike = đi xe đạp.
+40.6,43.5,14.7|fly|fly a kite = thả diều.
+74.3,43.5,13.3|ride|ride a horse = cưỡi ngựa.
+4.7,95.0,14.7|roller|roller skate = trượt pa-tanh.
+38.1,95.0,12.0|play|play the guitar = chơi đàn ghi-ta.
+74.1,94.6,13.3|draw|draw pictures = vẽ tranh.
+# fill Exercise 3: Choose words to fill in the blanks.
+@layout onimgdrag
+@pics assets/l4u5/dien-2.webp
+@example from|How|When's|does|can
+15.7,9.2,31.3|from|She is from Singapore.
+5.5,30.3,31.3|When's|When's his birthday? – It's in May.
+15.4,51.2,31.3|can|What can you do? – I can sing.
+5.5,72.1,31.3|How|How are you? – I'm good. Thank you!
+15.4,93.3,31.3|does|What does she do on Tuesday afternoon?
+# fill Exercise 4: Read and match.
+@layout tblans
+@table No.|Question|Opt.|Answer
+@table 1|What do you do on Tuesday?|A|I play badminton.
+@table 2|When is your birthday?|B|Yes, I can.
+@table 3|Do you play football today?|C|It's in August.
+@table 4|What sport can you play?|D|I can play volleyball.
+@table 5|Can you play the piano?|E|No, I don't. I play the guitar.
+1|A|What do you do on Tuesday? – I play badminton.
+2|C|When is your birthday? – It's in August.
+3|E|Do you play football today? – No, I don't. I play the guitar.
+4|D|What sport can you play? – I can play volleyball.
+5|B|Can you play the piano? – Yes, I can.
+# mcq Exercise 5: Circle the correct answer.
+@layout abcd
+He can play ____.|the piano|guitar|a horse|a ride|0|play + the + nhạc cụ: play the piano.
+Mai can play the ____.|my guitar|guitar|football|volleyball|1|play the guitar.
+Lan can sing. She sings every day. Can you ____ too?|dance|sing|cook|play|1|Lan hát → Can you sing too?
+I can draw. What ____ you do?|are|is|does|can|3|What can you do?
+____ you play the guitar? – No, I can't.|Can|Do|Does|Is|0|Trả lời No, I can't → hỏi Can you…?
+I can ____ a horse.|can|go|ride|play|2|ride a horse = cưỡi ngựa.
+My father is an artist. He can ____ beautiful pictures.|cook|artist|sing|draw|3|draw pictures = vẽ tranh.
+Can you play football? – Yes, ____.|I can|I can't|can not|can't|0|Yes, I can.
+Can you skip, Julia? – No, I ____. I never skip.|can|cant|can't|cans|2|No, I can't.
+Who ____ table tennis?|can play the|can playing|can play|play|2|can + V nguyên mẫu; table tennis không có the → can play.
 ## Luyện nói
 # speak Nhìn tranh (✔ = có, ✘ = không), nghe câu hỏi rồi ghi âm câu trả lời.
 assets/l4u5/can-1.webp|Can you ride a bike?|Yes, I can./Yes, I can ride a bike.|
@@ -8984,7 +9029,7 @@ function ddBind(gr,gi,out){ /* kéo thả thẻ từ vào ô trên ảnh */
   const boxes=out.map(c=>c.li), inps=boxes.map(b=>b.querySelector('input'));
   inps.forEach(x=>{ x.readOnly=true; x.tabIndex=-1 });
   let pick=null;
-  const sync=()=>{ const used=inps.map(x=>x.value); chips.forEach(c=>{ const n=used.filter(v=>v===c.dataset.w).length; c.hidden=n>0; c.classList.toggle('on',c===pick) }) };
+  const sync=()=>{ const used=inps.map(x=>x.value), seen={}; chips.forEach(c=>{ const w=c.dataset.w, n=used.filter(v=>v===w).length; seen[w]=(seen[w]||0)+1; c.hidden=seen[w]<=n; if(c.hidden&&pick===c) pick=null; c.classList.toggle('on',c===pick) }) };
   const put=(k,w)=>{ const c=out[k]; if(c.locked) return; inps[k].value=w; inps[k].dispatchEvent(new Event('input')); pick=null; sync() };
   const take=k=>{ if(out[k].locked||!inps[k].value) return; inps[k].value=''; inps[k].dispatchEvent(new Event('input')); sync() };
   boxes.forEach((b,k)=>b.addEventListener('click',()=>{ if(pick) put(k,pick.dataset.w); else take(k) }));
