@@ -769,6 +769,7 @@ details.script p{margin-top:8px;max-width:75ch}
 .lay-box.wide{display:flex}.lay-box.wide .lay-in{flex:1;text-align:left;font-size:19px}
 @media (max-width:820px){.lay-two{grid-template-columns:minmax(0,1fr)}.lay-pics li{grid-template-columns:minmax(0,1fr);padding-left:66px}.lay-pics img{width:160px}.lay-tf .item{grid-template-columns:minmax(0,1fr)}.lay-tf .item .mc{margin-top:8px}.mt-name{font-size:17px}.mt-board{gap:12%}}
 .grp-img{display:block;max-width:300px;width:100%;margin:12px 0;border-radius:12px;border:1px solid var(--line);background:#fff}
+.lay-abcd .grp-img{max-width:760px}
 .passage{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:16px 20px;margin-top:12px;max-height:360px;overflow:auto}
 .passage h4{font-size:17px;margin-bottom:6px}
 .passage p{margin-top:8px;line-height:1.7;max-width:75ch}
@@ -1273,7 +1274,7 @@ assets/l4u2/tgb-1.webp|Tom|6:15|6:30|7:00|9:30
 assets/l4u2/tgb-2.webp|Mai|6:15|6:30|7:00|9:30
 </script>
 <script type="text/x-starlet" data-unit="4-2">
-@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
+@sections Gõ; Từ vựng; Ngữ pháp; Nghe; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -1296,6 +1297,19 @@ What do you do ___ Saturdays? – I do housework.|in|on|at|1|Đáp án đúng: o
 The day after Monday is ___.|Tuesday|Thursday|Sunday|0|Đáp án đúng: Tuesday.
 I listen ___ music on Sundays.|to|at|on|0|Đáp án đúng: to.
 I ___ at school from Monday to Friday.|do|listen|study|2|Đáp án đúng: study.
+## Nghe
+# mcq Exercise 1: Listen and number.
+@layout abcd
+@image assets/l4u3/nghe-1.webp
+@audio assets/audio/l4u3-nghe1.mp3
+@script 1. What day is it today? It's Monday.
+@script 2. What do you do on Saturdays? I play football on Saturdays.
+@script 3. What do you do on Sundays? I visit my grandparents on Sundays.
+@script 4. What day is it today? It's Thursday.
+Tờ lịch A (Thursday) là số mấy?|Số 1|Số 2|Số 3|Số 4|3|"4. ... It's Thursday." → A là số 4.
+Tờ lịch B (Saturday) là số mấy?|Số 1|Số 2|Số 3|Số 4|1|"2. ... I play football on Saturdays." → B là số 2.
+Tờ lịch C (Monday) là số mấy?|Số 1|Số 2|Số 3|Số 4|0|"1. ... It's Monday." → C là số 1.
+Tờ lịch D (Sunday) là số mấy?|Số 1|Số 2|Số 3|Số 4|2|"3. ... I visit my grandparents on Sundays." → D là số 3.
 ## Luyện nói
 # speak Nhìn tờ lịch, nghe cô giáo hỏi rồi ghi âm câu trả lời.
 assets/l4u3/thu-1.webp|What day is it today?|It's Monday./It is Monday./Today is Monday.|
