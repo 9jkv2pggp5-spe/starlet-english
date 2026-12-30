@@ -1633,7 +1633,7 @@ does / on / he / do / Sunday / What / ?|What does he do on Sunday?/What does he 
 37.7,92.8,59.2|December/in December|Duy: December – "…my brother's birthday is in December."
 </script>
 <script type="text/x-starlet" data-unit="4-4">
-@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
+@sections Gõ; Từ vựng; Ngữ pháp; Nghe; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -1655,6 +1655,21 @@ Can she play the piano? – Yes, she ___.|can|can't|is|0|Đáp án đúng: can.
 He can't cook, ___ he can draw.|but|or|and|0|Đáp án đúng: but.
 I can play ___ guitar.|the|a|an|0|Đáp án đúng: the.
 She can ___ a bike.|play|swim|ride|2|Đáp án đúng: ride.
+## Nghe
+# mcq Exercise 1: Listen and tick in the correct box.
+@layout onimgtick
+@pics assets/l4u5/nghe-1.webp
+@audio assets/audio/l4u5-nghe1.mp3
+@script 1. Can Jane dance? Yes, she can. Jane can dance.
+@script 2. Can Tom play chess? No, he can't. Tom can't play chess.
+@script 3. Can John skate? Yes, he can. John can skate.
+@script 4. Can David draw a picture? No, he can't. David can't draw a picture.
+@script 5. Can Linda cook? Yes, she can. Linda can cook.
+7.0;14.4;7.0;23.1;4.6|can|can't|0|"Yes, she can." → Jane can dance.
+62.4;16.1;62.4;24.8;4.6|can|can't|1|"No, he can't." → Tom can't play chess.
+6.3;48.0;6.3;56.7;4.6|can|can't|0|"Yes, he can." → John can skate.
+63.1;48.5;63.1;57.2;4.6|can|can't|1|"No, he can't." → David can't draw a picture.
+34.0;83.3;34.0;92.0;4.6|can|can't|0|"Yes, she can." → Linda can cook.
 ## Luyện nói
 # speak Nhìn tranh (✔ = có, ✘ = không), nghe câu hỏi rồi ghi âm câu trả lời.
 assets/l4u5/can-1.webp|Can you ride a bike?|Yes, I can./Yes, I can ride a bike.|
@@ -8942,7 +8957,7 @@ function layoutHtml(gr,gi){
     return `<div class="lay-two rd">${passageHtml(gr)}<ol class="lay-lines sm">${gr.items.map((it,k)=>`<li><p>${fmtQ(it.q)}</p><span class="lay-box wide" data-g="${gi}" data-i="${k}">${inp1(20,'Câu '+(k+1))}<span class="lay-fb"></span></span></li>`).join('')}</ol></div>`; }
   if(L==='onimgtick'){
     return `<p class="mt-tip">Nghe rồi bấm vào ô để đánh dấu ✓ đáp án đúng.</p><div class="lay-onimg tk">${gr.pics[0]?`<img src="${esc(gr.pics[0])}" alt="">`:''}${gr.items.map((it,k)=>{ const c=it.q.split(';');
-      return [0,1].map(o=>`<button type="button" class="tk-box" data-g="${gi}" data-i="${k}" data-o="${o}" aria-label="Câu ${k+1} ${'AB'[o]}: ${esc(it.opts[o])}" style="left:${c[o*2]}%;top:${c[o*2+1]}%"></button>`).join('') }).join('')}</div>`; }
+      return [0,1].map(o=>`<button type="button" class="tk-box" data-g="${gi}" data-i="${k}" data-o="${o}" aria-label="Câu ${k+1} ${'AB'[o]}: ${esc(it.opts[o])}" style="left:${c[o*2]}%;top:${c[o*2+1]}%${c[4]?`;width:${c[4]}%`:''}"></button>`).join('') }).join('')}</div>`; }
   if(L==='onimg'||L==='onimgdrag'){
     return `${L==='onimgdrag'?`<p class="mt-tip">Kéo thẻ từ thả vào đúng cột (hoặc chạm thẻ rồi chạm vào dòng). Chạm vào dòng đã có từ để lấy thẻ ra.</p><div class="dd-chips" data-g="${gi}">${gr.example.map((w,k)=>`<button type="button" class="dd-chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''}<div class="lay-onimg${L==='onimgdrag'?' dd':''}"><img src="${esc(gr.pics[0])}" alt="">${gr.items.map((it,k)=>{ const [x,y,w]=it.q.split(',');
       return `<span class="lay-box oi-box" data-g="${gi}" data-i="${k}" style="left:${x}%;top:${y}%;width:${w}%">${inp1(1,'Ô '+(k+1))}<span class="lay-fb"></span></span>` }).join('')}</div>`; }
