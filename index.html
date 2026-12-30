@@ -759,6 +759,11 @@ details.script p{margin-top:8px;max-width:75ch}
 .lay-onimg .oi-box{position:absolute;transform:translateY(-50%);display:flex;align-items:center}
 .lay-onimg .oi-box .lay-in{width:100%!important;min-width:0;font-size:clamp(11px,2.3cqw,20px);padding:1px 3px;background:rgba(255,255,255,.88);text-align:center;border-radius:6px}
 .lay-onimg .oi-box .lay-fb{position:absolute;right:-1.1em;font-size:clamp(11px,2cqw,16px)}
+.lay-onimg .tk-box{position:absolute;width:3.2%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:transparent;border-radius:6px;cursor:pointer;padding:0}
+.lay-onimg .tk-box:hover{background:rgba(255,242,178,.6)}
+.lay-onimg .tk-box.on::after{content:'✓';position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:clamp(16px,4.2cqw,40px);font-weight:900;color:#19244e;line-height:1}
+.lay-onimg .tk-box.is-ok::after{color:#1e9e6a}.lay-onimg .tk-box.is-bad::after{color:#d9534f}
+.lay-onimg .tk-box.is-bad{outline:3px solid #d9534f}.lay-onimg .tk-box.need{outline:3px solid #f5c84b}
 .dd-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:900px;margin:8px auto 10px;min-height:44px}
 .dd-chip{background:#3f9c94;color:#fff;border:2px dashed rgba(255,255,255,.75);outline:3px solid #3f9c94;border-radius:8px;padding:6px 14px;font-size:17px;font-weight:600;cursor:grab;touch-action:none;user-select:none}
 .dd-chip.on{outline-color:var(--navy);background:#19244e}.dd-chip.dragging{opacity:.35}
@@ -1437,7 +1442,7 @@ music|listen to music|listen to music|Nghe nhạc (listen to music)|music|assets
 home|stay at home|stay at home|Ở nhà (stay at home)|stay,home|assets/l4u3/wk-b-door.webp|assets/l4u3/wk-g-door.webp
 </script>
 <script type="text/x-starlet" data-unit="4-3">
-@sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
+@sections Gõ; Từ vựng; Ngữ pháp; Nghe; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -1462,6 +1467,34 @@ What do you want to ___? – I want some chips.|play|eat|drink|1|Đáp án đún
 What do you want to drink? – I want some ___.|grapes|chips|lemonade|2|Đáp án đúng: lemonade.
 The month after January is ___.|April|February|March|1|Đáp án đúng: February.
 – What do you want to eat? – ___|I want some water.|It's in April.|I want some grapes.|2|Đáp án đúng: I want some grapes..
+## Nghe
+# mcq Exercise 1: Listen and tick the box.
+@layout onimgtick
+@pics assets/l4u4/nghe-1.webp
+@audio assets/audio/l4u4-nghe1.mp3
+@script 1. When is your birthday? It's on the first of March.
+@script 2. When is your birthday? It's in July.
+@script 3. When is your sister's birthday? It's in May.
+@script 4. When is your father's birthday? It's in December.
+@script 5. When is your mother's birthday? It's in September.
+24.9;28.3;38.0;28.3|March 1|April 3|0|"It's on the first of March." → A.
+24.9;56.4;38.0;56.4|June 5|July 5|1|"It's in July." → B.
+24.9;84.4;38.0;84.4|September 2|May 2|1|"It's in May." → B.
+76.1;44.1;89.2;44.1|December 3|October 4|0|"It's in December." → A.
+75.9;69.1;89.0;69.1|September 10|May 12|0|"It's in September." → A.
+# mcq Exercise 2: Listen and circle the correct answer.
+@layout ab
+@audio assets/audio/l4u4-nghe2.mp3
+@script 1. What day is it today? It's Monday.
+@script 2. When is your birthday? It's in July.
+@script 3. I study from seven thirty to ten thirty, and then I have lunch at eleven o'clock.
+@script 4. Is your mother's birthday in June? Yes, it is.
+@script 5. Today is my mother's birthday. It's in August.
+What day is it today? It's ________.|Tuesday|Monday|1|"It's Monday." → Monday.
+When is your birthday? It's in ________.|July|June|0|"It's in July." → July.
+I study from 7:30 to 10:30 and then I have lunch at ________.|11:30|11:00|1|"...I have lunch at eleven o'clock." → 11:00.
+Is your ________'s birthday in June? – Yes, it is.|father|mother|1|"Is your mother's birthday in June?" → mother.
+Today is my mother's birthday. It's in ________.|August|September|0|"It's in August." → August.
 ## Luyện nói
 # speak Nhìn tranh, nghe câu hỏi rồi ghi âm câu trả lời.
 assets/l4u4/thang-1.webp|When's your birthday?|It's in January./It is in January./In January.|
@@ -1496,6 +1529,20 @@ What do you want to ___? – I want some water.|drink|Đáp án: drink.
 I want some ___. (khoai tây rán)|chips|Đáp án: chips.
 What do you ___ to eat? – I want some grapes.|want|Đáp án: want.
 The first month of the year is ___.|January|Đáp án: January.
+## Nghe
+# mcq Exercise 1: Listen and circle TRUE or FALSE.
+@layout tf
+@audio assets/audio/l4u4-nghe3.mp3
+@script Hi! My name's Jenny. This is my family.
+@script My father's birthday is in March.
+@script My mother's birthday is in June.
+@script My grandmother is sixty years old.
+@script I have got two sisters, Mary and Anna.
+My name is Jenny.|True|False|0|"Hi! My name's Jenny." → Đúng.
+My father's birthday is in May.|True|False|1|"My father's birthday is in March." → Sinh nhật bố vào tháng Ba.
+My mother's birthday is in June.|True|False|0|"My mother's birthday is in June." → Đúng.
+My grandmother is 70 years old.|True|False|1|"My grandmother is sixty years old." → Bà 60 tuổi.
+I have got two sisters.|True|False|0|"I have got two sisters, Mary and Anna." → Đúng.
 </script>
 <script type="text/x-starlet" data-unit="4-4">
 @sections Gõ; Từ vựng; Ngữ pháp; Luyện nói
@@ -8805,6 +8852,9 @@ function layoutHtml(gr,gi){
       <div class="ya"><b>Your answer:</b>${gr.items.map((it,k)=>`<span class="ya-i">${esc(it.q)} - <span class="lay-box" data-g="${gi}" data-i="${k}">${inp1(3,'Câu '+it.q)}<span class="lay-fb"></span></span></span>`).join('')}</div>`; }
   if(L==='readans'){
     return `<div class="lay-two rd">${passageHtml(gr)}<ol class="lay-lines sm">${gr.items.map((it,k)=>`<li><p>${fmtQ(it.q)}</p><span class="lay-box wide" data-g="${gi}" data-i="${k}">${inp1(20,'Câu '+(k+1))}<span class="lay-fb"></span></span></li>`).join('')}</ol></div>`; }
+  if(L==='onimgtick'){
+    return `<p class="mt-tip">Nghe rồi bấm vào ô để đánh dấu ✓ đáp án đúng.</p><div class="lay-onimg tk">${gr.pics[0]?`<img src="${esc(gr.pics[0])}" alt="">`:''}${gr.items.map((it,k)=>{ const c=it.q.split(';');
+      return [0,1].map(o=>`<button type="button" class="tk-box" data-g="${gi}" data-i="${k}" data-o="${o}" aria-label="Câu ${k+1} ${'AB'[o]}: ${esc(it.opts[o])}" style="left:${c[o*2]}%;top:${c[o*2+1]}%"></button>`).join('') }).join('')}</div>`; }
   if(L==='onimg'||L==='onimgdrag'){
     return `${L==='onimgdrag'?`<p class="mt-tip">Kéo thẻ từ thả vào đúng cột (hoặc chạm thẻ rồi chạm vào dòng). Chạm vào dòng đã có từ để lấy thẻ ra.</p><div class="dd-chips" data-g="${gi}">${gr.example.map((w,k)=>`<button type="button" class="dd-chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''}<div class="lay-onimg${L==='onimgdrag'?' dd':''}"><img src="${esc(gr.pics[0])}" alt="">${gr.items.map((it,k)=>{ const [x,y,w]=it.q.split(',');
       return `<span class="lay-box oi-box" data-g="${gi}" data-i="${k}" style="left:${x}%;top:${y}%;width:${w}%">${inp1(1,'Ô '+(k+1))}<span class="lay-fb"></span></span>` }).join('')}</div>`; }
@@ -8879,6 +8929,14 @@ function layoutBind(gr,gi,refresh){
     return out;
   }
   P.querySelectorAll(`.lay-box[data-g="${gi}"]`).forEach(box=>{ const it=gr.items[+box.dataset.i]; out.push(inlineCtrl(box, box.querySelector('input'), it, refresh)) });
+  if(gr.layout==='onimgtick'){
+    gr.items.forEach((it,k)=>{ const bs=[...P.querySelectorAll(`.tk-box[data-g="${gi}"][data-i="${k}"]`)]; let sel=null;
+      const c={ locked:false, li:bs[0], answered:()=>sel!=null,
+        grade(){ const ok=it.opts[sel]===it.a; bs.forEach(b=>b.classList.remove('need')); bs[sel].classList.add(ok?'is-ok':'is-bad'); if(ok){ c.locked=true; bs.forEach(b=>b.disabled=true) } return ok } };
+      bs.forEach((b,o)=>b.onclick=()=>{ if(c.locked) return; sel=o; sfx('ding'); bs.forEach((x,j)=>{ x.classList.toggle('on',j===o); x.classList.remove('is-bad','need') }); refresh() });
+      out.push(c) });
+    return out;
+  }
   if(gr.layout==='onimgdrag') ddBind(gr,gi,out);
   if(gr.layout.startsWith('onimg')){ /* cùng cột: không được ghi trùng một từ */
     const pools={}; gr.items.forEach((it,k)=>{ const pl=it.q.split(',')[3]; if(pl) (pools[pl]=pools[pl]||[]).push(k) });
