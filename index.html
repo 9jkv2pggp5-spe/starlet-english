@@ -769,7 +769,7 @@ details.script p{margin-top:8px;max-width:75ch}
 .lay-box.wide{display:flex}.lay-box.wide .lay-in{flex:1;text-align:left;font-size:19px}
 @media (max-width:820px){.lay-two{grid-template-columns:minmax(0,1fr)}.lay-pics li{grid-template-columns:minmax(0,1fr);padding-left:66px}.lay-pics img{width:160px}.lay-tf .item{grid-template-columns:minmax(0,1fr)}.lay-tf .item .mc{margin-top:8px}.mt-name{font-size:17px}.mt-board{gap:12%}}
 .grp-img{display:block;max-width:300px;width:100%;margin:12px 0;border-radius:12px;border:1px solid var(--line);background:#fff}
-.lay-abcd .grp-img{max-width:760px}
+.lay-abcd .grp-img,.lay-lines2 .grp-img{max-width:760px}
 .passage{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:16px 20px;margin-top:12px;max-height:360px;overflow:auto}
 .passage h4{font-size:17px;margin-bottom:6px}
 .passage p{margin-top:8px;line-height:1.7;max-width:75ch}
@@ -1274,7 +1274,7 @@ assets/l4u2/tgb-1.webp|Tom|6:15|6:30|7:00|9:30
 assets/l4u2/tgb-2.webp|Mai|6:15|6:30|7:00|9:30
 </script>
 <script type="text/x-starlet" data-unit="4-2">
-@sections Gõ; Từ vựng; Ngữ pháp; Nghe; Luyện nói
+@sections Gõ; Từ vựng; Ngữ pháp; Nghe; Đọc và viết; Luyện nói
 === Luyện tập 1
 ## Từ vựng
 # mcq Chọn nghĩa đúng của từ.
@@ -1310,6 +1310,41 @@ Tờ lịch A (Thursday) là số mấy?|Số 1|Số 2|Số 3|Số 4|3|"4. ... I
 Tờ lịch B (Saturday) là số mấy?|Số 1|Số 2|Số 3|Số 4|1|"2. ... I play football on Saturdays." → B là số 2.
 Tờ lịch C (Monday) là số mấy?|Số 1|Số 2|Số 3|Số 4|0|"1. ... It's Monday." → C là số 1.
 Tờ lịch D (Sunday) là số mấy?|Số 1|Số 2|Số 3|Số 4|2|"3. ... I visit my grandparents on Sundays." → D là số 3.
+## Đọc và viết
+# fill Exercise 2: Unscramble.
+@layout lines2
+@image assets/l4u3/bong.webp
+n w d s e a e y d|Wednesday|Wednesday (thứ Tư).
+a f r y i d|Friday|Friday (thứ Sáu).
+d y u a s n|Sunday|Sunday (Chủ Nhật).
+a o n d m y|Monday|Monday (thứ Hai).
+t d u a r y s h|Thursday|Thursday (thứ Năm).
+r d s a a t y u|Saturday|Saturday (thứ Bảy).
+e t y d u s a|Tuesday|Tuesday (thứ Ba).
+# fill Exercise 3: Reorder the words to make the sentences.
+@layout lines
+it / What / is / today? / day|What day is it today?|What day is it today?
+is / It / Monday / .|It is Monday./It's Monday.|It is Monday.
+do / What / on / do / Thursday? / you|What do you do on Thursday?|What do you do on Thursday?
+football / plays / He / on / Monday.|He plays football on Monday./On Monday, he plays football./On Monday he plays football.|He plays football on Monday.
+and / sister / her / Vinh / on / TV / watch / Friday|Vinh and her sister watch TV on Friday./On Friday, Vinh and her sister watch TV./On Friday Vinh and her sister watch TV.|Vinh and her sister watch TV on Friday.
+does / on / she / do / Saturday / What / ?|What does she do on Saturday?|What does she do on Saturday?
+# mcq Exercise 4: Put the words in the correct column.
+@layout ab
+play football|Days of the week|Activities|1|play football → hoạt động (activities).
+Monday|Days of the week|Activities|0|Monday → ngày trong tuần (days of the week).
+go swimming|Days of the week|Activities|1|go swimming → hoạt động (activities).
+watch TV|Days of the week|Activities|1|watch TV → hoạt động (activities).
+Wednesday|Days of the week|Activities|0|Wednesday → ngày trong tuần (days of the week).
+study at school|Days of the week|Activities|1|study at school → hoạt động (activities).
+Thursday|Days of the week|Activities|0|Thursday → ngày trong tuần (days of the week).
+do housework|Days of the week|Activities|1|do housework → hoạt động (activities).
+listen to music|Days of the week|Activities|1|listen to music → hoạt động (activities).
+Sunday|Days of the week|Activities|0|Sunday → ngày trong tuần (days of the week).
+Saturday|Days of the week|Activities|0|Saturday → ngày trong tuần (days of the week).
+Friday|Days of the week|Activities|0|Friday → ngày trong tuần (days of the week).
+do homework|Days of the week|Activities|1|do homework → hoạt động (activities).
+Tuesday|Days of the week|Activities|0|Tuesday → ngày trong tuần (days of the week).
 ## Luyện nói
 # speak Nhìn tờ lịch, nghe cô giáo hỏi rồi ghi âm câu trả lời.
 assets/l4u3/thu-1.webp|What day is it today?|It's Monday./It is Monday./Today is Monday.|
@@ -1345,6 +1380,41 @@ I listen to ___ on Saturdays.|music|Đáp án: music.
 What do you do ___ Thursdays? – I study at school.|on|Đáp án: on.
 The day before Sunday is ___.|Saturday|Đáp án: Saturday.
 It's ___ today. (thứ Năm)|Thursday|Đáp án: Thursday.
+## Đọc và viết
+# mcq Exercise 1: Circle the correct answer.
+@layout abcd
+____, Tuesday, Wednesday.|Monday|Sunday|Tuesday|Friday|0|Thứ tự: Monday, Tuesday, Wednesday.
+Tuesday, Wednesday, ____, Friday.|Sunday|Saturday|Thursday|Friday|2|Sau Wednesday là Thursday.
+What ____ she do on Monday?|do|is|does|are|2|Chủ ngữ she → What does she do…?
+I ____ at school on Friday.|study|walk|go|football|0|study at school = học ở trường.
+Wednesday, Thursday, ____.|Sunday|Monday|Friday|Saturday|2|Sau Thursday là Friday.
+____ do you do on Tuesday? – I listen to music.|When|How|What|Why|2|Hỏi làm gì → What do you do…?
+Where is he ____?|jump|from|go|is|1|Where is he from? = Bạn ấy đến từ đâu?
+What's your favorite ____? – I like chicken.|drink|pizza|food|apples|2|chicken là món ăn → favorite food.
+____ do you get up? – I get up at 5:30.|What|How|What time|Why|2|Hỏi giờ → What time…?
+What time is ____?|are|on|it|is|2|What time is it? = Mấy giờ rồi?
+What time ____ she go to school?|are|does|do|is|1|Chủ ngữ she → What time does she…?
+# fill Exercise 2: Read and match.
+@layout tblans
+@table No.|Question|Opt.|Answer
+@table 1|My favorite food is|A|is it today?
+@table 2|I go to school|B|on Monday.
+@table 3|What day|C|every Sunday afternoon.
+@table 4|I play badminton|D|bread.
+@table 5|I do not go to school|E|on Saturdays and Sundays.
+1|D|My favorite food is bread.
+2|B|I go to school on Monday.
+3|A|What day is it today?
+4|C|I play badminton every Sunday afternoon.
+5|E|I do not go to school on Saturdays and Sundays.
+# fill Exercise 3: Translate these sentences into English.
+@layout lines
+Hôm nay là thứ mấy? – Thứ Năm.|What day is it today? – It's Thursday./What day is it today? – It is Thursday./What day is it today? – Thursday.|What day is it today? – It's Thursday.
+Bạn đi học vào lúc mấy giờ?|What time do you go to school?|What time do you go to school?
+Bạn làm gì vào thứ Hai? – Mình học ở trường.|What do you do on Monday? – I study at school./What do you do on Monday? – I study at school on Monday./What do you do on Monday? – I study at school on Mondays./What do you do on Mondays? – I study at school./What do you do on Mondays? – I study at school on Monday./What do you do on Mondays? – I study at school on Mondays.|What do you do on Mondays? – I study at school.
+Anh ấy làm gì vào Chủ nhật? – Anh ấy đi bơi.|What does he do on Sunday? – He goes swimming./What does he do on Sunday? – He goes swimming on Sunday./What does he do on Sunday? – He goes swimming on Sundays./What does he do on Sundays? – He goes swimming./What does he do on Sundays? – He goes swimming on Sunday./What does he do on Sundays? – He goes swimming on Sundays.|What does he do on Sundays? – He goes swimming.
+Cô ấy đến từ đâu? – Cô ấy đến từ nước Anh.|Where is she from? – She is from Britain./Where is she from? – She's from Britain./Where is she from? – She is from England./Where is she from? – She's from England./Where is she from? – She is from the UK./Where is she from? – She's from the UK./Where's she from? – She is from Britain./Where's she from? – She's from Britain./Where's she from? – She is from England./Where's she from? – She's from England./Where's she from? – She is from the UK./Where's she from? – She's from the UK.|Where is she from? – She is from Britain.
+Bạn làm gì vào thứ Ba? – Mình nghe nhạc.|What do you do on Tuesday? – I listen to music./What do you do on Tuesday? – I listen to music on Tuesday./What do you do on Tuesday? – I listen to music on Tuesdays./What do you do on Tuesdays? – I listen to music./What do you do on Tuesdays? – I listen to music on Tuesday./What do you do on Tuesdays? – I listen to music on Tuesdays.|What do you do on Tuesdays? – I listen to music.
 ## Luyện nói
 # week Làm thời gian biểu một tuần rồi kể cho cô nghe.
 school|go to school|go to school|Đi học (go to school)|school|assets/l4u3/wk-b-school.webp|assets/l4u3/wk-g-school.webp
