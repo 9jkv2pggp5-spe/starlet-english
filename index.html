@@ -760,7 +760,15 @@ section.grp[class*="lay-onimg"]{overflow:visible}
 .lay-onimg .oi-box{position:absolute;transform:translateY(-50%);display:flex;align-items:center}
 .lay-onimg .oi-box .lay-in{width:100%!important;min-width:0;font-size:clamp(11px,2.3cqw,20px);padding:1px 3px;background:rgba(255,255,255,.88);text-align:center;border-radius:6px}
 .lay-onimg .oi-box .lay-fb{position:absolute;right:-1.1em;font-size:clamp(11px,2cqw,16px)}
-.lay-onimg .tk-box{position:absolute;width:3.2%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:transparent;border-radius:6px;cursor:pointer;padding:0}
+.lay-onimg .mm-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mm-lines line{stroke:#19244e;stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.mm-lines line.ok{stroke:#1e9e6a}.mm-lines line.bad{stroke:#d9534f}
+.mm-dot{position:absolute;width:2.8%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #2b8a8a;background:rgba(255,255,255,.55);cursor:pointer;padding:0;transition:transform .12s}
+.mm-dot:hover{transform:translate(-50%,-50%) scale(1.15);background:rgba(255,242,178,.9)}
+.mm-dot.on{background:#f5c84b;border-color:#19244e;box-shadow:0 0 0 5px rgba(245,200,75,.35)}
+.mm-dot.done{border-color:#19244e}
+.mm-dot.need{outline:3px solid #f5c84b;outline-offset:2px}
+.tk-box{position:absolute;width:3.2%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:transparent;border-radius:6px;cursor:pointer;padding:0}
 .lay-onimg .tk-box:hover{background:rgba(255,242,178,.6)}
 .lay-onimg .tk-box.on::after{content:'✓';position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:clamp(16px,4.2cqw,40px);font-weight:900;color:#19244e;line-height:1}
 .lay-onimg .tk-box.is-ok::after{color:#1e9e6a}.lay-onimg .tk-box.is-bad::after{color:#d9534f}
@@ -8613,13 +8621,13 @@ My uncle / have / three / child||My uncle has three children
 1.4,59.2,12.4|dancing|I like swimming and dancing.
 42.5,59.2,12.4|play|play badminton = chơi cầu lông.
 76.6,59.2,12.4|chat|chat with my friends = trò chuyện với bạn.
-# fill Task 4: Read and match. There is one example.
-@layout onimg
+# mcq Task 4: Read and match. There is one example.
+@layout onimgmatch
 @pics assets/rv3hk1/doc-4.webp
-55.6,29.7,5.0|c/C|I like walking → tranh c (bạn đang đi bộ).
-55.6,49.9,5.0|d/D|It's Nam → tranh d (bạn nam).
-55.6,70.1,5.0|a/A|It's a mouth → tranh a.
-55.6,90.4,5.0|e/E|Is this your school? → tranh e.
+49.6;29.6;66.4;9.4;66.4;29.6;66.4;49.9;66.4;70.1;66.4;90.4|a|b|c|d|e|2|I like walking → tranh c (bạn đang đi bộ).
+49.6;49.9;66.4;9.4;66.4;29.6;66.4;49.9;66.4;70.1;66.4;90.4|a|b|c|d|e|3|It's Nam → tranh d (bạn nam).
+49.6;70.1;66.4;9.4;66.4;29.6;66.4;49.9;66.4;70.1;66.4;90.4|a|b|c|d|e|0|It's a mouth → tranh a.
+49.6;90.4;66.4;9.4;66.4;29.6;66.4;49.9;66.4;70.1;66.4;90.4|a|b|c|d|e|4|Is this your school? → tranh e.
 # fill Task 5: Rearrange the words to make the correct sentences.
 @layout lines
 hobby / what / your / is / ?|What is your hobby?/What's your hobby?|What is your hobby?
@@ -8674,13 +8682,13 @@ What colour is it? – It's ___.|black|It's black.
 49.7;43.8;49.7;49.6;49.7;55.5|a. blue|b. red|c. black|1|Hai bút chì màu đỏ → They're red. → b.
 49.7;64.0;49.7;69.9;49.7;75.7|a. art room|b. gym|c. music room|1|Phòng có rổ bóng rổ → gym → b.
 49.7;84.3;49.7;90.1;49.7;96.0|a. basketball|b. football|c. chess|2|Hai bạn chơi cờ → I play chess. → c.
-# fill Task 2: Read and match. There is one example.
-@layout onimg
+# mcq Task 2: Read and match. There is one example.
+@layout onimgmatch
 @pics assets/rv3hk1t2/doc-2.webp
-57.8,29.7,5.0|a/A|I play badminton at break time.
-51.4,49.9,5.0|e/E|It isn't Tom. It's Tony.
-56.2,70.1,5.0|b/B|My hobby is singing.
-55.6,90.4,5.0|c/C|I have a pen.
+49.6;29.6;66.4;9.4;66.4;29.6;66.4;49.9;66.4;70.1;66.4;90.4|a|b|c|d|e|0|I play badminton at break time.
+49.6;49.9;66.4;9.4;66.4;29.6;66.4;49.9;66.4;70.1;66.4;90.4|a|b|c|d|e|4|It isn't Tom. It's Tony.
+49.6;70.1;66.4;9.4;66.4;29.6;66.4;49.9;66.4;70.1;66.4;90.4|a|b|c|d|e|1|My hobby is singing.
+49.6;90.4;66.4;9.4;66.4;29.6;66.4;49.9;66.4;70.1;66.4;90.4|a|b|c|d|e|2|I have a pen.
 # mcq Task 3: Read and circle. There is one example.
 @layout onimgtick
 @pics assets/rv3hk1t2/doc-3.webp
@@ -10454,6 +10462,9 @@ function layoutHtml(gr,gi){
       <div class="ya"><b>Your answer:</b>${gr.items.map((it,k)=>`<span class="ya-i">${esc(it.q)} - <span class="lay-box" data-g="${gi}" data-i="${k}">${inp1(3,'Câu '+it.q)}<span class="lay-fb"></span></span></span>`).join('')}</div>`; }
   if(L==='readans'){
     return `<div class="lay-two rd">${passageHtml(gr)}<ol class="lay-lines sm">${gr.items.map((it,k)=>`<li><p>${fmtQ(it.q)}</p><span class="lay-box wide" data-g="${gi}" data-i="${k}">${inp1(20,'Câu '+(k+1))}<span class="lay-fb"></span></span></li>`).join('')}</ol></div>`; }
+  if(L==='onimgmatch'){ const rc=gr.items[0].q.split(';').slice(2);
+    return `<p class="mt-tip">Bấm vào chấm bên trái, rồi bấm vào chấm bên phải để nối. Bấm lại chấm bên trái để nối lại.</p><div class="lay-onimg mm" data-g="${gi}"><img src="${esc(gr.pics[0])}" alt=""><svg class="mm-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>${gr.items.map((it,k)=>{ const c=it.q.split(';');
+      return `<button type="button" class="mm-dot l" data-i="${k}" aria-label="Câu ${k+1}" style="left:${c[0]}%;top:${c[1]}%"></button>` }).join('')}${gr.items[0].opts.map((o,j)=>`<button type="button" class="mm-dot r" data-o="${esc(o)}" aria-label="${esc(o)}" style="left:${rc[j*2]}%;top:${rc[j*2+1]}%"></button>`).join('')}</div><div class="mt-fb feedback" aria-live="polite"></div>`; }
   if(L==='onimgtick'){
     return `<p class="mt-tip">${gr.audio?'Nghe rồi bấm':'Đọc rồi bấm'} vào ô để đánh dấu ✓ đáp án đúng.</p><div class="lay-onimg tk">${gr.pics[0]?`<img src="${esc(gr.pics[0])}" alt="">`:''}${gr.items.map((it,k)=>{ const c=it.q.split(';'), n=it.opts.length, w=c[n*2];
       return it.opts.map((_,o)=>`<button type="button" class="tk-box" data-g="${gi}" data-i="${k}" data-o="${o}" aria-label="Câu ${k+1} ${'ABCD'[o]}: ${esc(it.opts[o])}" style="left:${c[o*2]}%;top:${c[o*2+1]}%${w?`;width:${w}%`:''}"></button>`).join('') }).join('')}</div>`; }
@@ -10531,6 +10542,24 @@ function layoutBind(gr,gi,refresh){
     return out;
   }
   P.querySelectorAll(`.lay-box[data-g="${gi}"]`).forEach(box=>{ const it=gr.items[+box.dataset.i]; out.push(inlineCtrl(box, box.querySelector('input'), it, refresh)) });
+  if(gr.layout==='onimgmatch'){
+    const bd=P.querySelector(`.mm[data-g="${gi}"]`), svg=bd.querySelector('.mm-lines'), fbx=bd.nextElementSibling;
+    const L=[...bd.querySelectorAll('.mm-dot.l')], R=[...bd.querySelectorAll('.mm-dot.r')], links={}, ctr={}; let pick=null;
+    const xy=el=>[parseFloat(el.style.left),parseFloat(el.style.top)];
+    const draw=()=>{ svg.innerHTML=Object.entries(links).map(([k,o])=>{ const a=xy(L[k]), z=xy(R.find(r=>r.dataset.o===o));
+      return `<line x1="${a[0]}" y1="${a[1]}" x2="${z[0]}" y2="${z[1]}" class="${ctr[k].state||''}"/>` }).join('');
+      L.forEach((d,k)=>d.classList.toggle('done',links[k]!=null)); R.forEach(r=>r.classList.toggle('done',Object.values(links).includes(r.dataset.o))) };
+    const sel=k=>{ pick=k; L.forEach((d,j)=>d.classList.toggle('on',j===k)) };
+    gr.items.forEach((it,k)=>{ const c=ctr[k]={ locked:false, li:L[k], state:'', answered:()=>links[k]!=null,
+        grade(){ const ok=links[k]===it.a; L[k].classList.remove('need'); c.state=ok?'ok':'bad'; if(ok){ c.locked=true; L[k].disabled=true } draw(); return ok } };
+      out.push(c);
+      L[k].onclick=()=>{ if(c.locked) return; if(links[k]!=null){ delete links[k]; c.state='' } sel(k); draw(); refresh() } });
+    R.forEach(r=>r.onclick=()=>{ if(pick==null){ fbx.className='mt-fb feedback no'; fbx.textContent='Con hãy bấm vào chấm bên trái trước nhé.'; return }
+      fbx.textContent=''; for(const k in links) if(links[k]===r.dataset.o&&!ctr[k].locked){ delete links[k]; ctr[k].state='' }
+      links[pick]=r.dataset.o; ctr[pick].state=''; L[pick].classList.remove('need'); sfx('ding');
+      const nx=gr.items.findIndex((_,j)=>links[j]==null&&!ctr[j].locked); sel(nx<0?null:nx); draw(); refresh() });
+    return out;
+  }
   if(gr.layout==='onimgtick'){
     gr.items.forEach((it,k)=>{ const bs=[...P.querySelectorAll(`.tk-box[data-g="${gi}"][data-i="${k}"]`)]; let sel=null;
       const c={ locked:false, li:bs[0], answered:()=>sel!=null,
