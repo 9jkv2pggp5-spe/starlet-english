@@ -10083,6 +10083,7 @@ function renderFlashcards(g,i,L){
   document.querySelectorAll('#panel [data-say]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); speak(b.dataset.say) });
   const fc=$('#fc');
   if(fc){
+    if(g>=1&&g<=5) setTimeout(()=>{ if($('#fc')===fc) speak(cur[0]) },250);
     const flip=()=>fc.classList.toggle('flip');
     fc.onclick=e=>{ if(!e.target.closest('.say')) flip() };
     fc.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip() } };
