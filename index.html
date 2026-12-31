@@ -878,6 +878,7 @@ img[src*="mascot"]{background:none!important;border-radius:0!important;box-shado
 .sp-mic.on{background:#d9534f;animation:spPulse 1s ease-in-out infinite}
 .sp-mic.ok{background:#1e9e6a}
 @keyframes spPulse{50%{box-shadow:0 0 0 8px rgba(217,83,79,.25)}}
+.sp-h{margin:18px 2px 0;font-size:1.02rem}
 .sp-tip{margin:10px 2px 0;color:#4a5578;font-size:.95rem}
 .sp-status{margin-top:10px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 6px rgba(25,36,78,.07)}
 .sp-now{font-size:1.05rem;margin-bottom:4px}
@@ -5196,7 +5197,7 @@ It's in the ___. (lều)|tent|Đáp án: tent.
 <script type="application/json" class="starlet-learn" data-unit="1-15">{"vocab": [["wash", "v", "/wɒʃ/", "lau, rửa", "assets/l1u16/wash.webp"], ["water", "n", "/ˈwɔːtə(r)/", "nước", "assets/l1u16/water.webp"], ["window", "n", "/ˈwɪndəʊ/", "cửa sổ", "assets/l1u16/window.webp"], ["Wendy", "n", "/ˈwendi/", "Wendy (tên bạn nữ)", "assets/l1u16/wendy.webp"], ["six", "num", "/sɪks/", "sáu (6)"], ["seven", "num", "/ˈsevn/", "bảy (7)"], ["eight", "num", "/eɪt/", "tám (8)"], ["nine", "num", "/naɪn/", "chín (9)"], ["ten", "num", "/ten/", "mười (10)"]], "grammar": "<h3>1. Mẫu câu: hỏi nhìn thấy bao nhiêu</h3><div class=\"formula\">How many + vật can you see? – I can see + số.</div><p class=\"ex\"><b>Ex:</b> How many windows can you see? – I can see six.</p><p class=\"ex\"><b>Ex:</b> How many windows can you see? – I can see ten.</p><h3>Phát âm</h3><ul><li>Chữ <b>Ww</b> đọc là <b>/w/</b>: <b>wash</b>, <b>water</b>, <b>window</b>.</li></ul>"}</script>
 <script type="text/x-starlet" data-unit="1-0">
 @sections Vocabulary; Grammar; Reading; Writing; Speaking
-=== Luyện tập 1
+=== Luyện tập
 ## Vocabulary
 # mcq Chọn nghĩa đúng của từ.
 "ball" nghĩa là gì?|quả bóng|quyển sách|xe đạp|0|ball /bɔːl/: quả bóng.
@@ -5224,8 +5225,6 @@ a ___ (xe đạp)|bike|Đáp án: bike.
 @layer assets/l1u1/noi-ban.webp|74.15,35.44,19.9
 48.9,29.6;21,13.4,25.5,29.8|Hi, I'm Bill.|Hi, I'm Bill./Hi, I am Bill./Hi I'm Bill|assets/audio/l1u1-noi-hi.mp3
 86.4,23.1;63.8,8.5,20.1,29.3|Bye, Bill.|Bye, Bill./Bye Bill./Bye bye, Bill.|assets/audio/l1u1-noi-bye.mp3
-=== Luyện tập 2
-## Speaking
 # speakpic Bấm vào khung lời thoại để nghe câu mẫu. Bấm micro rồi nói câu đó với tên của em hoặc tên bạn.
 @image assets/l1u1/lt2-bg.webp
 @layer assets/l1u1/lt2-a.webp|3.0,41.07,18.3
@@ -10402,32 +10401,36 @@ function renderSpeak(g,i,n,sec,gr){
 
 /* ===== NÓI THEO TRANH: nhân vật lắc lư, bấm khung thoại để nghe, bấm micro để nói ===== */
 let spAudio=null;
-function renderSpeakPic(g,i,n,sec,gr){
-  const P=$('#panel'), items=gr.items, st=items.map(()=>({done:false,tries:0})); let cur=-1;
+function renderSpeakPic(g,i,n,sec,grs){
+  const P=$('#panel'), items=[]; grs.forEach((gr,gi)=>gr.items.forEach((it,j)=>items.push({...it, gi, wi:j})));
+  const st=items.map(()=>({done:false,tries:0})); let cur=-1;
   const total=items.length, right=()=>st.filter(s=>s.done&&!s.tries).length, doneN=()=>st.filter(s=>s.done).length;
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition, canRec=()=>!!DICT||(!!SR&&!SR_BLOCKED);
-  const talk=k=>{ P.querySelectorAll('.sp-layer').forEach((l,j)=>l.classList.toggle('talk',j===k)) };
+  const again=()=>renderSpeakPic(g,i,n,sec,grs);
+  const talk=(gi,w)=>{ P.querySelectorAll('.sp-scene').forEach((sc,x)=>sc.querySelectorAll('.sp-layer').forEach((l,j)=>l.classList.toggle('talk',x===gi&&j===w))) };
   const play=k=>{ const it=items[k]; try{ speechSynthesis.cancel() }catch(e){} try{ voiceAudio?.pause(); spAudio?.pause() }catch(e){}
-    talk(it.who??k); P.querySelectorAll('.sp-bub').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));
-    const end=()=>{ talk(-1); P.querySelectorAll('.sp-bub').forEach(b=>b.classList.remove('on')) };
+    talk(it.gi, it.who??it.wi);
+    P.querySelectorAll('.sp-bub').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));
+    const end=()=>{ talk(-1,-1); P.querySelectorAll('.sp-bub').forEach(b=>b.classList.remove('on')) };
     if(it.audio){ spAudio=new Audio(it.audio); spAudio.onended=end; spAudio.play().catch(()=>{ end(); speak(it.say) }) } else { speak(it.say); setTimeout(end,1600) } };
   const finish=()=>{
     const r=right(), sc=Math.round(r/total*100); saveSec(g,i,n,sec,sc);
     const opts={primary:nextAfter(g,i,n,sec), secondary:exitTo(g)};
     if(sc===100) celebrate({sticker:'reo-mung', sound:'fanfare', confetti:true, title:'Bạn nói giỏi quá!', msg:`Nói đúng hết <b>${r}/${total}</b> câu ngay lần đầu.`, ...opts});
     else if(sc>=70) celebrate({sticker:'like', sound:'done', title:'Làm tốt lắm!', msg:`Bạn nói đúng ngay lần đầu <b>${r}/${total}</b> câu (${sc}%).`, ...opts});
-    else celebrate({sticker:'suy-nghi', sound:'oops', title:'Cố gắng thêm nhé!', msg:`Bạn nói đúng ngay lần đầu <b>${r}/${total}</b> câu (${sc}%). Luyện nói thêm một lượt nhé!`, primary:{label:'Luyện lại', onClick:()=>renderSpeakPic(g,i,n,sec,gr)}, secondary:exitTo(g)});
+    else celebrate({sticker:'suy-nghi', sound:'oops', title:'Cố gắng thêm nhé!', msg:`Bạn nói đúng ngay lần đầu <b>${r}/${total}</b> câu (${sc}%). Luyện nói thêm một lượt nhé!`, primary:{label:'Luyện lại', onClick:again}, secondary:exitTo(g)});
     const dot=document.querySelector(`[data-sec="${sec}"] .dot`); if(dot) dot.classList.add('on');
     const pc=practicePct(g,i,n); $('#lt-bar').style.width=pc+'%'; $('#lt-pct').textContent=pc+'%';
   };
-  P.innerHTML=`<div class="card sec-score"><div><b>${esc(sec)}</b><small>${esc(gr.title)}</small></div><div class="bar gold"><i id="sp-bar" style="width:0%"></i></div><span class="pct tnum" id="sp-cnt">0/${total}</span></div>
-    <div class="sp-scene">
+  const scene=(gr,gi)=>{ const ks=items.map((it,k)=>it.gi===gi?k:-1).filter(k=>k>=0);
+    return `${grs.length>1?`<h3 class="sp-h">Bài ${gi+1}. ${esc(gr.title)}</h3>`:''}<div class="sp-scene" data-gi="${gi}">
       <img class="sp-bg" src="${esc(gr.image)}" alt="">
       ${(gr.layers||[]).map((l,j)=>`<img class="sp-layer" src="${esc(l.src)}" alt="" style="left:${l.pos[0]}%;top:${l.pos[1]}%;width:${l.pos[2]}%;animation-delay:${-j*1.3}s">`).join('')}
-      ${items.map((it,k)=>(it.box?`<button type="button" class="sp-bub" data-k="${k}" style="left:${it.box[0]}%;top:${it.box[1]}%;width:${it.box[2]}%;height:${it.box[3]}%" aria-label="Nghe: ${esc(it.say)}"></button>`:'')
-        +`<button type="button" class="sp-mic" data-k="${k}" style="left:${it.mic[0]}%;top:${it.mic[1]}%" aria-label="Ghi âm câu ${k+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg><span class="sp-lab" hidden></span></button>`).join('')}
-    </div>
-    <p class="sp-tip">Bấm vào <b>khung lời thoại</b> để nghe bạn nói. Bấm <b>micro</b> cạnh khung rồi nói theo.</p>
+      ${ks.map(k=>{ const it=items[k]; return (it.box?`<button type="button" class="sp-bub" data-k="${k}" style="left:${it.box[0]}%;top:${it.box[1]}%;width:${it.box[2]}%;height:${it.box[3]}%" aria-label="Nghe: ${esc(it.say)}"></button>`:'')
+        +`<button type="button" class="sp-mic" data-k="${k}" style="left:${it.mic[0]}%;top:${it.mic[1]}%" aria-label="Ghi âm câu ${k+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg><span class="sp-lab" hidden></span></button>` }).join('')}
+    </div>` };
+  P.innerHTML=`<div class="card sec-score"><div><b>${esc(sec)}</b><small>${grs.length>1?'Bấm khung lời thoại để nghe, bấm micro rồi nói.':esc(grs[0].title)}</small></div><div class="bar gold"><i id="sp-bar" style="width:0%"></i></div><span class="pct tnum" id="sp-cnt">0/${total}</span></div>
+    ${grs.map(scene).join('')}
     <div class="sp-status" id="sp-status" hidden><div class="sp-now" id="sp-now"></div><div class="go-heard" id="sp-heard" hidden></div><div class="feedback" id="sp-fb" aria-live="polite"></div><div class="go-actions" id="sp-act"></div></div>`;
   const upd=()=>{ $('#sp-bar').style.width=doneN()/total*100+'%'; $('#sp-cnt').textContent=`${doneN()}/${total}` };
   P.querySelectorAll('.sp-bub').forEach(b=>b.onclick=()=>play(+b.dataset.k));
@@ -10437,7 +10440,8 @@ function renderSpeakPic(g,i,n,sec,gr){
       if(doneN()===total) setTimeout(finish,1400) }
     else { s.tries++; sfx('bad'); fb.className='feedback no'; fb.textContent='Chưa đúng lắm. Bấm khung lời thoại nghe lại, rồi bấm micro nói lại nhé.' } };
   P.querySelectorAll('.sp-mic').forEach(btn=>{ const k=+btn.dataset.k, it=items[k];
-    const select=()=>{ if(cur!==k){ try{ DICT?.stop() }catch(e){} } cur=k; $('#sp-status').hidden=false;
+    const select=()=>{ if(cur!==k){ try{ DICT?.stop() }catch(e){} } cur=k; const box=$('#sp-status'); box.hidden=false;
+      P.querySelector(`.sp-scene[data-gi="${it.gi}"]`).insertAdjacentElement('afterend',box);
       P.querySelectorAll('.sp-mic').forEach(x=>x.classList.toggle('cur',x===btn));
       $('#sp-now').innerHTML=`Câu ${k+1}: <b>${esc(it.say)}</b>${it.ans.some(a=>a.includes('*'))?' <small>(nói kèm một cái tên)</small>':''}`; $('#sp-heard').hidden=true; $('#sp-fb').textContent=''; $('#sp-act').innerHTML='' };
     if(!canRec()){ btn.onclick=()=>{ if(st[k].done) return; select(); play(k);
@@ -10447,7 +10451,7 @@ function renderSpeakPic(g,i,n,sec,gr){
     const lab=btn.querySelector('.sp-lab');
     btn.onclick=()=>{ if(st[k].done) return; select();
       if(DICT) dictRecord(it.ans.map(plainWord), btn, lab, $('#sp-fb'), $('#sp-heard'), ok=>result(k,ok));
-      else srAnswer(it.ans.map(plainWord), btn, lab, $('#sp-fb'), $('#sp-heard'), ok=>result(k,ok), ()=>renderSpeakPic(g,i,n,sec,gr));
+      else srAnswer(it.ans.map(plainWord), btn, lab, $('#sp-fb'), $('#sp-heard'), ok=>result(k,ok), again);
       btn.onclick() };
   });
 }
@@ -10724,7 +10728,7 @@ function viewPractice(g,i,n){
   }
   if(groups[0]?.type==='go') return renderGo(g,i,n,groups[0].items);
   if(groups[0]?.type==='speak') return renderSpeak(g,i,n,secTab,groups[0]);
-  if(groups[0]?.type==='speakpic') return renderSpeakPic(g,i,n,secTab,groups[0]);
+  if(groups[0]?.type==='speakpic') return renderSpeakPic(g,i,n,secTab,groups.filter(x=>x.type==='speakpic'));
   if(groups[0]?.type==='intro') return renderIntro(g,i,n,secTab,groups[0]);
   if(groups[0]?.type==='routine') return renderRoutine(g,i,n,secTab,groups[0]);
   if(groups[0]?.type==='week') return renderWeek(g,i,n,secTab,groups[0]);
