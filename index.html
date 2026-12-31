@@ -878,7 +878,12 @@ img[src*="mascot"]{background:none!important;border-radius:0!important;box-shado
 .sp-mic.on{background:#d9534f;animation:spPulse 1s ease-in-out infinite}
 .sp-mic.ok{background:#1e9e6a}
 @keyframes spPulse{50%{box-shadow:0 0 0 8px rgba(217,83,79,.25)}}
-.sp-h{margin:18px 2px 0;font-size:1.02rem}
+.sp-h{margin:14px 2px 0;font-size:1.02rem}
+.sp-steps{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sp-sn{border:2px solid #e6dcc0;background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-weight:600;cursor:pointer;color:#19244e}
+.sp-sn.on{background:#19244e;color:#fff;border-color:#19244e}
+.sp-sn.ok::after{content:" ✓";color:#1e9e6a}
+.sp-sn.on.ok::after{color:#8ee6bf}
 .sp-tip{margin:10px 2px 0;color:#4a5578;font-size:.95rem}
 .sp-status{margin-top:10px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 6px rgba(25,36,78,.07)}
 .sp-now{font-size:1.05rem;margin-bottom:4px}
@@ -10423,21 +10428,29 @@ function renderSpeakPic(g,i,n,sec,grs){
     const pc=practicePct(g,i,n); $('#lt-bar').style.width=pc+'%'; $('#lt-pct').textContent=pc+'%';
   };
   const scene=(gr,gi)=>{ const ks=items.map((it,k)=>it.gi===gi?k:-1).filter(k=>k>=0);
-    return `${grs.length>1?`<h3 class="sp-h">Bài ${gi+1}. ${esc(gr.title)}</h3>`:''}<div class="sp-scene" data-gi="${gi}">
+    return `<div class="sp-step" data-gi="${gi}"${gi?' hidden':''}>${grs.length>1?`<h3 class="sp-h">Speaking ${gi+1}. ${esc(gr.title)}</h3>`:''}<div class="sp-scene" data-gi="${gi}">
       <img class="sp-bg" src="${esc(gr.image)}" alt="">
       ${(gr.layers||[]).map((l,j)=>`<img class="sp-layer" src="${esc(l.src)}" alt="" style="left:${l.pos[0]}%;top:${l.pos[1]}%;width:${l.pos[2]}%;animation-delay:${-j*1.3}s">`).join('')}
       ${ks.map(k=>{ const it=items[k]; return (it.box?`<button type="button" class="sp-bub" data-k="${k}" style="left:${it.box[0]}%;top:${it.box[1]}%;width:${it.box[2]}%;height:${it.box[3]}%" aria-label="Nghe: ${esc(it.say)}"></button>`:'')
         +`<button type="button" class="sp-mic" data-k="${k}" style="left:${it.mic[0]}%;top:${it.mic[1]}%" aria-label="Ghi âm câu ${k+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg><span class="sp-lab" hidden></span></button>` }).join('')}
-    </div>` };
+    </div></div>` };
   P.innerHTML=`<div class="card sec-score"><div><b>${esc(sec)}</b><small>${grs.length>1?'Bấm khung lời thoại để nghe, bấm micro rồi nói.':esc(grs[0].title)}</small></div><div class="bar gold"><i id="sp-bar" style="width:0%"></i></div><span class="pct tnum" id="sp-cnt">0/${total}</span></div>
+    ${grs.length>1?`<div class="sp-steps" role="tablist">${grs.map((_,gi)=>`<button type="button" class="sp-sn${gi?'':' on'}" data-gi="${gi}">Speaking ${gi+1}</button>`).join('')}</div>`:''}
     ${grs.map(scene).join('')}
     <div class="sp-status" id="sp-status" hidden><div class="sp-now" id="sp-now"></div><div class="go-heard" id="sp-heard" hidden></div><div class="feedback" id="sp-fb" aria-live="polite"></div><div class="go-actions" id="sp-act"></div></div>`;
-  const upd=()=>{ $('#sp-bar').style.width=doneN()/total*100+'%'; $('#sp-cnt').textContent=`${doneN()}/${total}` };
+  const step=gi=>{ try{ DICT?.stop() }catch(e){} cur=-1; $('#sp-status').hidden=true;
+    P.querySelectorAll('.sp-step').forEach(x=>x.hidden=+x.dataset.gi!==gi); P.querySelectorAll('.sp-sn').forEach(x=>x.classList.toggle('on',+x.dataset.gi===gi));
+    P.querySelectorAll('.sp-mic').forEach(x=>x.classList.remove('cur')); P.querySelector('.sp-steps')?.scrollIntoView({block:'nearest',behavior:'smooth'}) };
+  P.querySelectorAll('.sp-sn').forEach(b=>b.onclick=()=>step(+b.dataset.gi));
+  const upd=()=>{ P.querySelectorAll('.sp-sn').forEach(b=>{ const gi=+b.dataset.gi; b.classList.toggle('ok',items.every((it,k)=>it.gi!==gi||st[k].done)) });
+    $('#sp-bar').style.width=doneN()/total*100+'%'; $('#sp-cnt').textContent=`${doneN()}/${total}` };
   P.querySelectorAll('.sp-bub').forEach(b=>b.onclick=()=>play(+b.dataset.k));
   const result=(k,ok)=>{ const s=st[k], fb=$('#sp-fb');
     if(ok){ s.done=true; sfx('ok'); fb.className='feedback ok'; fb.textContent=s.tries?'Đúng rồi!':'Giỏi quá! Nói đúng ngay lần đầu.';
       const m=P.querySelector(`.sp-mic[data-k="${k}"]`); m.classList.add('ok'); m.classList.remove('on'); upd(); $('#sp-act').innerHTML='';
-      if(doneN()===total) setTimeout(finish,1400) }
+      const gi=items[k].gi, nx=grs.findIndex((_,x)=>items.some((it,j)=>it.gi===x&&!st[j].done));
+      if(doneN()===total) setTimeout(finish,1400);
+      else if(items.every((it,j)=>it.gi!==gi||st[j].done)){ fb.textContent+=` Xong Speaking ${gi+1}! Sang Speaking ${nx+1} nhé.`; setTimeout(()=>step(nx),1800) } }
     else { s.tries++; sfx('bad'); fb.className='feedback no'; fb.textContent='Chưa đúng lắm. Bấm khung lời thoại nghe lại, rồi bấm micro nói lại nhé.' } };
   P.querySelectorAll('.sp-mic').forEach(btn=>{ const k=+btn.dataset.k, it=items[k];
     const select=()=>{ if(cur!==k){ try{ DICT?.stop() }catch(e){} } cur=k; const box=$('#sp-status'); box.hidden=false;
