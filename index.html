@@ -5196,7 +5196,7 @@ It's in the ___. (lều)|tent|Đáp án: tent.
 <script type="application/json" class="starlet-learn" data-unit="1-15">{"vocab": [["wash", "v", "/wɒʃ/", "lau, rửa", "assets/l1u16/wash.webp"], ["water", "n", "/ˈwɔːtə(r)/", "nước", "assets/l1u16/water.webp"], ["window", "n", "/ˈwɪndəʊ/", "cửa sổ", "assets/l1u16/window.webp"], ["Wendy", "n", "/ˈwendi/", "Wendy (tên bạn nữ)", "assets/l1u16/wendy.webp"], ["six", "num", "/sɪks/", "sáu (6)"], ["seven", "num", "/ˈsevn/", "bảy (7)"], ["eight", "num", "/eɪt/", "tám (8)"], ["nine", "num", "/naɪn/", "chín (9)"], ["ten", "num", "/ten/", "mười (10)"]], "grammar": "<h3>1. Mẫu câu: hỏi nhìn thấy bao nhiêu</h3><div class=\"formula\">How many + vật can you see? – I can see + số.</div><p class=\"ex\"><b>Ex:</b> How many windows can you see? – I can see six.</p><p class=\"ex\"><b>Ex:</b> How many windows can you see? – I can see ten.</p><h3>Phát âm</h3><ul><li>Chữ <b>Ww</b> đọc là <b>/w/</b>: <b>wash</b>, <b>water</b>, <b>window</b>.</li></ul>"}</script>
 <script type="text/x-starlet" data-unit="1-0">
 @sections Vocabulary; Grammar; Reading; Writing; Speaking
-=== Luyện tập
+=== Luyện tập 1
 ## Vocabulary
 # mcq Chọn nghĩa đúng của từ.
 "ball" nghĩa là gì?|quả bóng|quyển sách|xe đạp|0|ball /bɔːl/: quả bóng.
@@ -5224,6 +5224,16 @@ a ___ (xe đạp)|bike|Đáp án: bike.
 @layer assets/l1u1/noi-ban.webp|74.15,35.44,19.9
 48.9,29.6;21,13.4,25.5,29.8|Hi, I'm Bill.|Hi, I'm Bill./Hi, I am Bill./Hi I'm Bill|assets/audio/l1u1-noi-hi.mp3
 86.4,23.1;63.8,8.5,20.1,29.3|Bye, Bill.|Bye, Bill./Bye Bill./Bye bye, Bill.|assets/audio/l1u1-noi-bye.mp3
+=== Luyện tập 2
+## Speaking
+# speakpic Bấm vào khung lời thoại để nghe câu mẫu. Bấm micro rồi nói câu đó với tên của em hoặc tên bạn.
+@image assets/l1u1/lt2-bg.webp
+@layer assets/l1u1/lt2-a.webp|3.0,41.07,18.3
+@layer assets/l1u1/lt2-b.webp|33.45,46.94,15.65
+@layer assets/l1u1/lt2-c.webp|53.25,43.55,16.05
+@layer assets/l1u1/lt2-d.webp|77.5,45.76,15.0
+38,34.5;10.75,5.5,28.25,31.3|Hi, I'm ___.|Hi, I'm */Hi, I am */Hi I'm *|assets/audio/l1u1-noi-hi.mp3|0
+88,34.5;60.9,5.5,28.35,31.3|Bye, ___.|Bye, */Bye bye, *|assets/audio/l1u1-noi-bye.mp3|3
 </script>
 <script type="text/x-starlet" data-unit="1-1">
 @sections Vocabulary; Grammar; Reading; Writing
@@ -9827,7 +9837,7 @@ function parsePractice(txt){
     else if(grp.type==='week'){ grp.acts=grp.acts||{}; grp.acts[p[0]]={label:p[1], say:p[2], vi:p[3], key:p[4].split(',').map(x=>x.trim()), boy:p[5], girl:p[6]}; grp.items.push(p[0]) }
     else if(grp.type==='routine') grp.items.push({img:p[0], name:p[1], times:p.slice(2,6)});
     else if(grp.type==='intro') grp.items.push({img:p[0], name:p[1], pr:p[2], age:p[3], country:p[4]});
-    else if(grp.type==='speakpic'){ const [mic,box]=p[0].split(';'); grp.items.push({mic:mic.split(',').map(Number), box:box?box.split(',').map(Number):null, say:p[1], ans:p[2].split('/').map(x=>x.trim()), audio:p[3]||''}) }
+    else if(grp.type==='speakpic'){ const [mic,box]=p[0].split(';'); grp.items.push({mic:mic.split(',').map(Number), box:box?box.split(',').map(Number):null, say:p[1], ans:p[2].split('/').map(x=>x.trim()), audio:p[3]||'', who:p[4]!==undefined&&p[4]!==''?+p[4]:null}) }
     else if(grp.type==='speak') grp.items.push({img:p[0], q:p[1], ans:p[2].split('/').map(x=>x.trim()), ex:p[3]||''});
     else if(grp.type==='rewrite') grp.items.push({q:p[0], start:p[1], ans:p[2].split('/').map(x=>x.trim()), ex:p[3]||''});
   });
@@ -10287,7 +10297,9 @@ const norm = t => t.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').tri
 const NUM20=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
 const numWord = n => n<20?NUM20[n]:['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'][Math.floor(n/10)]+(n%10?' '+NUM20[n%10]:'');
 const spellNums = t => String(t).replace(/\b(\d{1,2})[,.\s]?000\b/g,(m,d)=>numWord(+d)+' thousand').replace(/\b(\d{1,2})[:.](\d{2})\b/g,(m,h,mi)=>numWord(+h)+' '+(+mi===0?"o'clock":numWord(+mi))).replace(/\b(\d{1,2})\b/g,(m,d)=>numWord(+d)).replace(/-/g,' ');
-function ansScore(said, t){ said=spellNums(said); t=spellNums(t); const a=pron(said), b=pron(t), sc=similarity(said,t), key=norm(t).split(' ').pop();
+function ansScore(said, t){ if(t.includes('*')){ const pre=t.split('*')[0], np=norm(pre).split(' ').filter(Boolean).length, w=norm(said).split(' ').filter(Boolean);
+    if(w.length<=np) return Math.min(ansScore(said,pre),40); let best=0; for(let k=np-1;k<=np+1;k++) if(k>0&&w.length>k) best=Math.max(best,ansScore(w.slice(0,k).join(' '),pre)); return best }
+  said=spellNums(said); t=spellNums(t); const a=pron(said), b=pron(t), sc=similarity(said,t), key=norm(t).split(' ').pop();
   if(a&&b&&a!==b) return Math.min(sc,40);
   if(key && !norm(said).replace(/ /g,'').includes(key)) return Math.min(sc,40);
   const vb=(norm(t).match(/^i (\w+)/)||[])[1]; if(vb && vb!=='am' && !norm(said).split(' ').includes(vb)) return Math.min(sc,40);
@@ -10396,7 +10408,7 @@ function renderSpeakPic(g,i,n,sec,gr){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition, canRec=()=>!!DICT||(!!SR&&!SR_BLOCKED);
   const talk=k=>{ P.querySelectorAll('.sp-layer').forEach((l,j)=>l.classList.toggle('talk',j===k)) };
   const play=k=>{ const it=items[k]; try{ speechSynthesis.cancel() }catch(e){} try{ voiceAudio?.pause(); spAudio?.pause() }catch(e){}
-    talk(k); P.querySelectorAll('.sp-bub').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));
+    talk(it.who??k); P.querySelectorAll('.sp-bub').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));
     const end=()=>{ talk(-1); P.querySelectorAll('.sp-bub').forEach(b=>b.classList.remove('on')) };
     if(it.audio){ spAudio=new Audio(it.audio); spAudio.onended=end; spAudio.play().catch(()=>{ end(); speak(it.say) }) } else { speak(it.say); setTimeout(end,1600) } };
   const finish=()=>{
@@ -10427,7 +10439,7 @@ function renderSpeakPic(g,i,n,sec,gr){
   P.querySelectorAll('.sp-mic').forEach(btn=>{ const k=+btn.dataset.k, it=items[k];
     const select=()=>{ if(cur!==k){ try{ DICT?.stop() }catch(e){} } cur=k; $('#sp-status').hidden=false;
       P.querySelectorAll('.sp-mic').forEach(x=>x.classList.toggle('cur',x===btn));
-      $('#sp-now').innerHTML=`Câu ${k+1}: <b>${esc(it.say)}</b>`; $('#sp-heard').hidden=true; $('#sp-fb').textContent=''; $('#sp-act').innerHTML='' };
+      $('#sp-now').innerHTML=`Câu ${k+1}: <b>${esc(it.say)}</b>${it.ans.some(a=>a.includes('*'))?' <small>(nói kèm một cái tên)</small>':''}`; $('#sp-heard').hidden=true; $('#sp-fb').textContent=''; $('#sp-act').innerHTML='' };
     if(!canRec()){ btn.onclick=()=>{ if(st[k].done) return; select(); play(k);
         $('#sp-fb').className='feedback'; $('#sp-fb').textContent='Thiết bị này chưa chấm được giọng nói (cần Chrome hoặc Edge). Bạn nói to câu trên rồi tự đánh giá nhé.';
         $('#sp-act').innerHTML=`<button class="btn sm" type="button" id="sp-yes">Mình nói được rồi</button><button class="btn ghost sm" type="button" id="sp-no">Nghe lại</button>`;
