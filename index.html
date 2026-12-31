@@ -861,6 +861,26 @@ img[src*="mascot"]{background:none!important;border-radius:0!important;box-shado
   .footer dd{margin-bottom:6px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.sp-scene{position:relative;border-radius:18px;overflow:hidden;background:#bde4f9;box-shadow:0 2px 10px rgba(25,36,78,.08);margin-top:12px}
+.sp-scene .sp-bg{display:block;width:100%;height:auto}
+.sp-layer{position:absolute;height:auto;transform-origin:50% 100%;animation:spSway 3.4s ease-in-out infinite;pointer-events:none}
+.sp-layer.talk{animation:spTalk .55s ease-in-out infinite}
+@keyframes spSway{0%,100%{transform:skewX(-1.6deg)}50%{transform:skewX(1.6deg)}}
+@keyframes spTalk{0%,100%{transform:skewX(-2deg) scaleY(1)}50%{transform:skewX(2deg) scaleY(1.025)}}
+@media (prefers-reduced-motion:reduce){.sp-layer,.sp-layer.talk{animation:none}}
+.sp-bub{position:absolute;background:transparent;border:0;border-radius:50%;cursor:pointer;padding:0}
+.sp-bub:hover,.sp-bub.on{background:rgba(255,214,90,.22)}
+.sp-bub:focus-visible{outline:3px solid #19244e}
+.sp-mic{position:absolute;transform:translate(-50%,-50%);width:3.6%;min-width:24px;aspect-ratio:1;border-radius:50%;border:2px solid #fff;background:#1f9aa8;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.sp-mic svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sp-mic svg rect{fill:currentColor}
+.sp-mic.cur{outline:3px solid #ffd65a}
+.sp-mic.on{background:#d9534f;animation:spPulse 1s ease-in-out infinite}
+.sp-mic.ok{background:#1e9e6a}
+@keyframes spPulse{50%{box-shadow:0 0 0 8px rgba(217,83,79,.25)}}
+.sp-tip{margin:10px 2px 0;color:#4a5578;font-size:.95rem}
+.sp-status{margin-top:10px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 6px rgba(25,36,78,.07)}
+.sp-now{font-size:1.05rem;margin-bottom:4px}
 </style>
 
 <!-- ===== Đăng nhập ===== -->
@@ -5175,7 +5195,7 @@ It's in the ___. (lều)|tent|Đáp án: tent.
 <script type="application/json" class="starlet-learn" data-unit="1-14">{"vocab": [["face", "n", "/feɪs/", "mặt", "assets/l1u15/face.webp"], ["father", "n", "/ˈfɑːðə(r)/", "bố", "assets/l1u15/father.webp"], ["foot", "n", "/fʊt/", "bàn chân", "assets/l1u15/foot.webp"], ["football", "n", "/ˈfʊtbɔːl/", "bóng đá", "assets/l1u15/football.webp"]], "grammar": "<h3>1. Mẫu câu: bảo bạn chỉ vào</h3><div class=\"formula\">Point to your + bộ phận cơ thể.</div><p class=\"ex\"><b>Ex:</b> Point to your hand.</p><p class=\"ex\"><b>Ex:</b> Point to your face.</p><h3>Phát âm</h3><ul><li>Chữ <b>Ff</b> đọc là <b>/f/</b>: <b>face</b>, <b>father</b>, <b>foot</b>, <b>football</b>.</li></ul>"}</script>
 <script type="application/json" class="starlet-learn" data-unit="1-15">{"vocab": [["wash", "v", "/wɒʃ/", "lau, rửa", "assets/l1u16/wash.webp"], ["water", "n", "/ˈwɔːtə(r)/", "nước", "assets/l1u16/water.webp"], ["window", "n", "/ˈwɪndəʊ/", "cửa sổ", "assets/l1u16/window.webp"], ["Wendy", "n", "/ˈwendi/", "Wendy (tên bạn nữ)", "assets/l1u16/wendy.webp"], ["six", "num", "/sɪks/", "sáu (6)"], ["seven", "num", "/ˈsevn/", "bảy (7)"], ["eight", "num", "/eɪt/", "tám (8)"], ["nine", "num", "/naɪn/", "chín (9)"], ["ten", "num", "/ten/", "mười (10)"]], "grammar": "<h3>1. Mẫu câu: hỏi nhìn thấy bao nhiêu</h3><div class=\"formula\">How many + vật can you see? – I can see + số.</div><p class=\"ex\"><b>Ex:</b> How many windows can you see? – I can see six.</p><p class=\"ex\"><b>Ex:</b> How many windows can you see? – I can see ten.</p><h3>Phát âm</h3><ul><li>Chữ <b>Ww</b> đọc là <b>/w/</b>: <b>wash</b>, <b>water</b>, <b>window</b>.</li></ul>"}</script>
 <script type="text/x-starlet" data-unit="1-0">
-@sections Vocabulary; Grammar; Reading; Writing
+@sections Vocabulary; Grammar; Reading; Writing; Speaking
 === Luyện tập
 ## Vocabulary
 # mcq Chọn nghĩa đúng của từ.
@@ -5197,6 +5217,13 @@ ___, I'm Bill. (xin chào)|Hi|Đáp án: Hi.
 Hi, ___ Bill.|I'm|Đáp án: I'm.
 ___, Bill. (tạm biệt)|Bye|Đáp án: Bye.
 a ___ (xe đạp)|bike|Đáp án: bike.
+## Speaking
+# speakpic Bấm vào khung lời thoại để nghe, rồi bấm micro và nói theo.
+@image assets/l1u1/noi-bg.webp
+@layer assets/l1u1/noi-bill.webp|2.55,27.96,25.5
+@layer assets/l1u1/noi-ban.webp|74.15,35.44,19.9
+48.9,29.6;21,13.4,25.5,29.8|Hi, I'm Bill.|Hi, I'm Bill./Hi, I am Bill./Hi I'm Bill|assets/audio/l1u1-noi-hi.mp3
+86.4,23.1;63.8,8.5,20.1,29.3|Bye, Bill.|Bye, Bill./Bye Bill./Bye bye, Bill.|assets/audio/l1u1-noi-bye.mp3
 </script>
 <script type="text/x-starlet" data-unit="1-1">
 @sections Vocabulary; Grammar; Reading; Writing
@@ -9784,6 +9811,7 @@ function parsePractice(txt){
     if(l.startsWith('# ')){ const m=l.slice(2).match(/^(\w+)\s+(.*)$/); grp={type:m[1], title:m[2], items:[]}; cur.sections[sec].push(grp); return }
     if(l.startsWith('@audio ')){ grp.audio=l.slice(7).trim(); return }
     if(l.startsWith('@image ')){ grp.image=l.slice(7).trim(); return }
+    if(l.startsWith('@layer ')){ const q=l.slice(7).split('|').map(x=>x.trim()); (grp.layers=grp.layers||[]).push({src:q[0], pos:q[1].split(',').map(Number)}); return }
     if(l.startsWith('@layout ')){ grp.layout=l.slice(8).trim(); return }
     if(l.startsWith('@sub ')){ grp.sub=l.slice(5).trim(); return }
     if(l.startsWith('@pics ')){ grp.pics=l.slice(6).split(',').map(x=>x.trim()); return }
@@ -9799,6 +9827,7 @@ function parsePractice(txt){
     else if(grp.type==='week'){ grp.acts=grp.acts||{}; grp.acts[p[0]]={label:p[1], say:p[2], vi:p[3], key:p[4].split(',').map(x=>x.trim()), boy:p[5], girl:p[6]}; grp.items.push(p[0]) }
     else if(grp.type==='routine') grp.items.push({img:p[0], name:p[1], times:p.slice(2,6)});
     else if(grp.type==='intro') grp.items.push({img:p[0], name:p[1], pr:p[2], age:p[3], country:p[4]});
+    else if(grp.type==='speakpic'){ const [mic,box]=p[0].split(';'); grp.items.push({mic:mic.split(',').map(Number), box:box?box.split(',').map(Number):null, say:p[1], ans:p[2].split('/').map(x=>x.trim()), audio:p[3]||''}) }
     else if(grp.type==='speak') grp.items.push({img:p[0], q:p[1], ans:p[2].split('/').map(x=>x.trim()), ex:p[3]||''});
     else if(grp.type==='rewrite') grp.items.push({q:p[0], start:p[1], ans:p[2].split('/').map(x=>x.trim()), ex:p[3]||''});
   });
@@ -10359,6 +10388,58 @@ function renderSpeak(g,i,n,sec,gr){
   show();
 }
 
+/* ===== NÓI THEO TRANH: nhân vật lắc lư, bấm khung thoại để nghe, bấm micro để nói ===== */
+let spAudio=null;
+function renderSpeakPic(g,i,n,sec,gr){
+  const P=$('#panel'), items=gr.items, st=items.map(()=>({done:false,tries:0})); let cur=-1;
+  const total=items.length, right=()=>st.filter(s=>s.done&&!s.tries).length, doneN=()=>st.filter(s=>s.done).length;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition, canRec=()=>!!DICT||(!!SR&&!SR_BLOCKED);
+  const talk=k=>{ P.querySelectorAll('.sp-layer').forEach((l,j)=>l.classList.toggle('talk',j===k)) };
+  const play=k=>{ const it=items[k]; try{ speechSynthesis.cancel() }catch(e){} try{ voiceAudio?.pause(); spAudio?.pause() }catch(e){}
+    talk(k); P.querySelectorAll('.sp-bub').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));
+    const end=()=>{ talk(-1); P.querySelectorAll('.sp-bub').forEach(b=>b.classList.remove('on')) };
+    if(it.audio){ spAudio=new Audio(it.audio); spAudio.onended=end; spAudio.play().catch(()=>{ end(); speak(it.say) }) } else { speak(it.say); setTimeout(end,1600) } };
+  const finish=()=>{
+    const r=right(), sc=Math.round(r/total*100); saveSec(g,i,n,sec,sc);
+    const opts={primary:nextAfter(g,i,n,sec), secondary:exitTo(g)};
+    if(sc===100) celebrate({sticker:'reo-mung', sound:'fanfare', confetti:true, title:'Bạn nói giỏi quá!', msg:`Nói đúng hết <b>${r}/${total}</b> câu ngay lần đầu.`, ...opts});
+    else if(sc>=70) celebrate({sticker:'like', sound:'done', title:'Làm tốt lắm!', msg:`Bạn nói đúng ngay lần đầu <b>${r}/${total}</b> câu (${sc}%).`, ...opts});
+    else celebrate({sticker:'suy-nghi', sound:'oops', title:'Cố gắng thêm nhé!', msg:`Bạn nói đúng ngay lần đầu <b>${r}/${total}</b> câu (${sc}%). Luyện nói thêm một lượt nhé!`, primary:{label:'Luyện lại', onClick:()=>renderSpeakPic(g,i,n,sec,gr)}, secondary:exitTo(g)});
+    const dot=document.querySelector(`[data-sec="${sec}"] .dot`); if(dot) dot.classList.add('on');
+    const pc=practicePct(g,i,n); $('#lt-bar').style.width=pc+'%'; $('#lt-pct').textContent=pc+'%';
+  };
+  P.innerHTML=`<div class="card sec-score"><div><b>${esc(sec)}</b><small>${esc(gr.title)}</small></div><div class="bar gold"><i id="sp-bar" style="width:0%"></i></div><span class="pct tnum" id="sp-cnt">0/${total}</span></div>
+    <div class="sp-scene">
+      <img class="sp-bg" src="${esc(gr.image)}" alt="">
+      ${(gr.layers||[]).map((l,j)=>`<img class="sp-layer" src="${esc(l.src)}" alt="" style="left:${l.pos[0]}%;top:${l.pos[1]}%;width:${l.pos[2]}%;animation-delay:${-j*1.3}s">`).join('')}
+      ${items.map((it,k)=>(it.box?`<button type="button" class="sp-bub" data-k="${k}" style="left:${it.box[0]}%;top:${it.box[1]}%;width:${it.box[2]}%;height:${it.box[3]}%" aria-label="Nghe: ${esc(it.say)}"></button>`:'')
+        +`<button type="button" class="sp-mic" data-k="${k}" style="left:${it.mic[0]}%;top:${it.mic[1]}%" aria-label="Ghi âm câu ${k+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg><span class="sp-lab" hidden></span></button>`).join('')}
+    </div>
+    <p class="sp-tip">Bấm vào <b>khung lời thoại</b> để nghe bạn nói. Bấm <b>micro</b> cạnh khung rồi nói theo.</p>
+    <div class="sp-status" id="sp-status" hidden><div class="sp-now" id="sp-now"></div><div class="go-heard" id="sp-heard" hidden></div><div class="feedback" id="sp-fb" aria-live="polite"></div><div class="go-actions" id="sp-act"></div></div>`;
+  const upd=()=>{ $('#sp-bar').style.width=doneN()/total*100+'%'; $('#sp-cnt').textContent=`${doneN()}/${total}` };
+  P.querySelectorAll('.sp-bub').forEach(b=>b.onclick=()=>play(+b.dataset.k));
+  const result=(k,ok)=>{ const s=st[k], fb=$('#sp-fb');
+    if(ok){ s.done=true; sfx('ok'); fb.className='feedback ok'; fb.textContent=s.tries?'Đúng rồi!':'Giỏi quá! Nói đúng ngay lần đầu.';
+      const m=P.querySelector(`.sp-mic[data-k="${k}"]`); m.classList.add('ok'); m.classList.remove('on'); upd(); $('#sp-act').innerHTML='';
+      if(doneN()===total) setTimeout(finish,1400) }
+    else { s.tries++; sfx('bad'); fb.className='feedback no'; fb.textContent='Chưa đúng lắm. Bấm khung lời thoại nghe lại, rồi bấm micro nói lại nhé.' } };
+  P.querySelectorAll('.sp-mic').forEach(btn=>{ const k=+btn.dataset.k, it=items[k];
+    const select=()=>{ if(cur!==k){ try{ DICT?.stop() }catch(e){} } cur=k; $('#sp-status').hidden=false;
+      P.querySelectorAll('.sp-mic').forEach(x=>x.classList.toggle('cur',x===btn));
+      $('#sp-now').innerHTML=`Câu ${k+1}: <b>${esc(it.say)}</b>`; $('#sp-heard').hidden=true; $('#sp-fb').textContent=''; $('#sp-act').innerHTML='' };
+    if(!canRec()){ btn.onclick=()=>{ if(st[k].done) return; select(); play(k);
+        $('#sp-fb').className='feedback'; $('#sp-fb').textContent='Thiết bị này chưa chấm được giọng nói (cần Chrome hoặc Edge). Bạn nói to câu trên rồi tự đánh giá nhé.';
+        $('#sp-act').innerHTML=`<button class="btn sm" type="button" id="sp-yes">Mình nói được rồi</button><button class="btn ghost sm" type="button" id="sp-no">Nghe lại</button>`;
+        $('#sp-yes').onclick=()=>result(k,true); $('#sp-no').onclick=()=>{ st[k].tries++; play(k) } }; return }
+    const lab=btn.querySelector('.sp-lab');
+    btn.onclick=()=>{ if(st[k].done) return; select();
+      if(DICT) dictRecord(it.ans.map(plainWord), btn, lab, $('#sp-fb'), $('#sp-heard'), ok=>result(k,ok));
+      else srAnswer(it.ans.map(plainWord), btn, lab, $('#sp-fb'), $('#sp-heard'), ok=>result(k,ok), ()=>renderSpeakPic(g,i,n,sec,gr));
+      btn.onclick() };
+  });
+}
+
 /* ===== NÓI GIỚI THIỆU: chọn 2 bạn trong thẻ rồi giới thiệu ===== */
 function recLong(btn, lab, heard, fb, onDone, show){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null, timer=null;
@@ -10631,6 +10712,7 @@ function viewPractice(g,i,n){
   }
   if(groups[0]?.type==='go') return renderGo(g,i,n,groups[0].items);
   if(groups[0]?.type==='speak') return renderSpeak(g,i,n,secTab,groups[0]);
+  if(groups[0]?.type==='speakpic') return renderSpeakPic(g,i,n,secTab,groups[0]);
   if(groups[0]?.type==='intro') return renderIntro(g,i,n,secTab,groups[0]);
   if(groups[0]?.type==='routine') return renderRoutine(g,i,n,secTab,groups[0]);
   if(groups[0]?.type==='week') return renderWeek(g,i,n,secTab,groups[0]);
