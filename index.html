@@ -756,7 +756,7 @@ details.script p{margin-top:8px;max-width:75ch}
 .lay-in.good{border-bottom-color:#1e9e6a;color:#157a52;font-weight:700}.lay-in.bad{border-bottom-color:#d9534f;color:#c0392b}
 .lay-onimg{position:relative;max-width:900px;margin:8px auto 4px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;container-type:inline-size}
 .lay-onimg>img{display:block;width:100%;height:auto}
-section.grp.lay-onimg{overflow:visible}
+section.grp[class*="lay-onimg"]{overflow:visible}
 .lay-onimg .oi-box{position:absolute;transform:translateY(-50%);display:flex;align-items:center}
 .lay-onimg .oi-box .lay-in{width:100%!important;min-width:0;font-size:clamp(11px,2.3cqw,20px);padding:1px 3px;background:rgba(255,255,255,.88);text-align:center;border-radius:6px}
 .lay-onimg .oi-box .lay-fb{position:absolute;right:-1.1em;font-size:clamp(11px,2cqw,16px)}
@@ -8547,6 +8547,86 @@ My uncle / have / three / child||My uncle has three children
 === Luyện tập 5
 </script>
 
+<script type="text/x-starlet-test" data-test="3-hk1">
+@sections Nghe; Đọc và viết
+=== Test 1
+## Nghe
+# mcq Task 1: Listen and tick. There is one example.
+@layout onimgtick
+@pics assets/rv3hk1/nghe-1.webp
+@audio assets/audio/rv3-hk1-t1-nghe1.mp3
+@script 0. Is this our playground? – Yes, it is.
+@script 1. Do you have a pencil case? – Yes, I do.
+@script 2. What's your hobby? – Swimming.
+@script 3. Hi, I'm Linh. I play volleyball at break time.
+@script 4. What colour is it? – My eraser? It's yellow.
+20.4;31.2;51.8;31.2;83.2;31.2|a. pencil case|b. pencil|c. eraser|0|"Do you have a pencil case? – Yes, I do." → a.
+20.4;48.1;51.8;48.1;83.2;48.1|a. dancing|b. swimming|c. singing|1|"What's your hobby? – Swimming." → b.
+20.4;72.9;51.8;72.9;83.2;72.9|a. badminton|b. volleyball|c. chess|1|"I play volleyball at break time." → b.
+20.4;98.1;51.8;98.1;83.2;98.1|a. blue|b. pink|c. yellow|2|"My eraser? It's yellow." → c.
+# fill Task 2: Listen and number. There is one example.
+@layout onimg
+@pics assets/rv3hk1/nghe-2.webp
+@audio assets/audio/rv3-hk1-t1-nghe2.mp3
+@script 0. What's this? – It's a nose. (c)
+@script 1. I like drawing. – Me too. Let's go to the art room.
+@script 2. Open your mouth.
+@script 3. May I open the book? – Yes, you can.
+@script 4. Ben, that's Ms Hoa. – Hello, Ms Hoa.
+8.2,90.8,2.7|4|Tranh a: chào cô Hoa → câu 4.
+28.4,90.8,2.7|2|Tranh b: cái miệng → "Open your mouth." → câu 2.
+68.8,90.8,2.7|1|Tranh d: phòng mĩ thuật → "Let's go to the art room." → câu 1.
+89.0,90.8,2.7|3|Tranh e: bạn giơ tay xin mở sách → câu 3.
+# mcq Task 3: Listen and circle. There is one example.
+@layout onimgtick
+@pics assets/rv3hk1/nghe-3.webp
+@audio assets/audio/rv3-hk1-t1-nghe3.mp3
+@script 0. Hello, I'm Ben. I play basketball at break time.
+@script 1. Let's go to the playground.
+@script 2. Do you have a ruler? – No, I don't.
+@script 3. This is Mary. – Hi, Mary.
+@script 4. What's your hobby? – It's drawing.
+5.0;23.6;5.0;32.6;2.4|a. playground|b. classroom|0|"Let's go to the playground." → a.
+5.0;43.9;5.0;52.9;2.4|a. pencil|b. ruler|1|"Do you have a ruler?" → b.
+5.0;64.1;5.0;73.1;2.4|a. Lucy|b. Mary|1|"This is Mary. – Hi, Mary." → b.
+5.0;84.4;5.0;93.4;2.4|a. drawing|b. running|0|"It's drawing." → a.
+## Đọc và viết
+# fill Task 1: Look and write. There is one example.
+@layout onimg
+@pics assets/rv3hk1/doc-1.webp
+38.9,38.7,8.1|colour/color|What colour are they? – They're yellow.
+76.1,43.4,8.2|library|Phòng có nhiều giá sách → library (thư viện).
+9.8,94.1,9.8|drawing|Bạn đang vẽ → My hobby is drawing.
+42.5,94.1,9.7|mouth|Hình cái miệng → Open your mouth.
+# mcq Task 2: Look, read and tick. There is one example.
+@layout onimgtick
+@pics assets/rv3hk1/doc-2.webp
+20.4;31.2;51.8;31.2;83.2;31.2|a. hair|b. eye|c. ear|2|ear = cái tai → c.
+20.4;48.1;51.8;48.1;83.2;48.1|a. eraser|b. pencil|c. school bag|0|eraser = cục tẩy → a.
+20.4;72.9;51.8;72.9;83.2;72.9|a. opening the book|b. closing the book|c. sitting down|1|Close your book → bạn đang gấp sách → b.
+20.4;98.1;51.8;98.1;83.2;98.1|a. blue|b. red|c. yellow|0|It's blue → bút chì xanh dương → a.
+# fill Task 3: Complete the sentences with words from the box. There is one example.
+@layout onimgdrag
+@pics assets/rv3hk1/doc-3.webp
+@example play|dancing|they|chat
+43.9,50.4,12.4|they/They|three pencils → They are yellow.
+1.4,59.2,12.4|dancing|I like swimming and dancing.
+42.5,59.2,12.4|play|play badminton = chơi cầu lông.
+76.6,59.2,12.4|chat|chat with my friends = trò chuyện với bạn.
+# fill Task 4: Read and match. There is one example.
+@layout onimg
+@pics assets/rv3hk1/doc-4.webp
+55.6,29.7,5.0|c/C|I like walking → tranh c (bạn đang đi bộ).
+55.6,49.9,5.0|d/D|It's Nam → tranh d (bạn nam).
+55.6,70.1,5.0|a/A|It's a mouth → tranh a.
+55.6,90.4,5.0|e/E|Is this your school? → tranh e.
+# fill Task 5: Rearrange the words to make the correct sentences.
+@layout lines
+hobby / what / your / is / ?|What is your hobby?/What's your hobby?|What is your hobby?
+and / I / pencil case / pencil / have / a / a / .|I have a pencil and a pencil case./I have a pencil case and a pencil.|I have a pencil and a pencil case.
+time / what / do / break / do / at / you / ?|What do you do at break time?|What do you do at break time?
+this / what's / ? / – a / it's / nose / .|What's this? – It's a nose./What's this? It's a nose./What is this? – It's a nose./What is this? It is a nose./What's this? - It's a nose.|What's this? – It's a nose.
+</script>
 <script type="text/x-starlet" data-unit="11-3">
 === Luyện tập 1
 ## Từ vựng
@@ -10299,8 +10379,8 @@ function layoutHtml(gr,gi){
   if(L==='readans'){
     return `<div class="lay-two rd">${passageHtml(gr)}<ol class="lay-lines sm">${gr.items.map((it,k)=>`<li><p>${fmtQ(it.q)}</p><span class="lay-box wide" data-g="${gi}" data-i="${k}">${inp1(20,'Câu '+(k+1))}<span class="lay-fb"></span></span></li>`).join('')}</ol></div>`; }
   if(L==='onimgtick'){
-    return `<p class="mt-tip">Nghe rồi bấm vào ô để đánh dấu ✓ đáp án đúng.</p><div class="lay-onimg tk">${gr.pics[0]?`<img src="${esc(gr.pics[0])}" alt="">`:''}${gr.items.map((it,k)=>{ const c=it.q.split(';');
-      return [0,1].map(o=>`<button type="button" class="tk-box" data-g="${gi}" data-i="${k}" data-o="${o}" aria-label="Câu ${k+1} ${'AB'[o]}: ${esc(it.opts[o])}" style="left:${c[o*2]}%;top:${c[o*2+1]}%${c[4]?`;width:${c[4]}%`:''}"></button>`).join('') }).join('')}</div>`; }
+    return `<p class="mt-tip">${gr.audio?'Nghe rồi bấm':'Đọc rồi bấm'} vào ô để đánh dấu ✓ đáp án đúng.</p><div class="lay-onimg tk">${gr.pics[0]?`<img src="${esc(gr.pics[0])}" alt="">`:''}${gr.items.map((it,k)=>{ const c=it.q.split(';'), n=it.opts.length, w=c[n*2];
+      return it.opts.map((_,o)=>`<button type="button" class="tk-box" data-g="${gi}" data-i="${k}" data-o="${o}" aria-label="Câu ${k+1} ${'ABCD'[o]}: ${esc(it.opts[o])}" style="left:${c[o*2]}%;top:${c[o*2+1]}%${w?`;width:${w}%`:''}"></button>`).join('') }).join('')}</div>`; }
   if(L==='onimg'||L==='onimgdrag'){
     return `${L==='onimgdrag'?`<p class="mt-tip">Kéo thẻ từ thả vào đúng cột (hoặc chạm thẻ rồi chạm vào dòng). Chạm vào dòng đã có từ để lấy thẻ ra.</p><div class="dd-chips" data-g="${gi}">${gr.example.map((w,k)=>`<button type="button" class="dd-chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''}<div class="lay-onimg${L==='onimgdrag'?' dd':''}"><img src="${esc(gr.pics[0])}" alt="">${gr.items.map((it,k)=>{ const [x,y,w]=it.q.split(',');
       return `<span class="lay-box oi-box" data-g="${gi}" data-i="${k}" style="left:${x}%;top:${y}%;width:${w}%">${inp1(1,'Ô '+(k+1))}<span class="lay-fb"></span></span>` }).join('')}</div>`; }
